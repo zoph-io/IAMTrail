@@ -37,11 +37,31 @@
                             "aws:ResourceAccount": "${aws:PrincipalAccount}"
                         }
                     }
+                },
+                {
+                    "Sid": "ECRPublicPremiumAuth",
+                    "Effect": "Allow",
+                    "Action": [
+                        "ecr-public:GetAuthorizationToken",
+                        "sts:GetServiceBearerToken"
+                    ],
+                    "Resource": "*",
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
+                },
+                {
+                    "Sid": "ECRPublicPremiumPull",
+                    "Effect": "Allow",
+                    "Action": "ecr-public:GetPremiumImage",
+                    "Resource": "arn:aws:ecr-public:::entitled-repository/*"
                 }
             ]
         },
-        "VersionId": "v4",
+        "VersionId": "v5",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-05-12T18:12:08+00:00"
+        "CreateDate": "2026-11-29T20:07:08+00:00"
     }
 }
