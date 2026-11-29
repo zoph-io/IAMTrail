@@ -518,11 +518,17 @@
                             "iam:PassedToService": "malware-protection.guardduty.amazonaws.com"
                         }
                     }
+                },
+                {
+                    "Sid": "AwsBackupExternalAllAccessPermissions",
+                    "Effect": "Allow",
+                    "Action": "backup-external:*",
+                    "Resource": "*"
                 }
             ]
         },
-        "VersionId": "v31",
+        "VersionId": "v32",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-05T18:57:07+00:00"
+        "CreateDate": "2026-11-29T18:17:07+00:00"
     }
 }
