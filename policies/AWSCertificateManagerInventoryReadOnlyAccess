@@ -1,0 +1,41 @@
+{
+    "PolicyVersion": {
+        "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "CertificateManagerInventoryReadOnly",
+                    "Effect": "Allow",
+                    "Action": [
+                        "acm:GetInventoryConfiguration",
+                        "acm:GetInventoryInsights",
+                        "acm:ListInventoryFindings",
+                        "acm:ListInventoryRelatedResources",
+                        "acm:ListInventoryUsages",
+                        "acm:SearchInventory"
+                    ],
+                    "Resource": "*"
+                },
+                {
+                    "Sid": "ReadOrganization",
+                    "Effect": "Allow",
+                    "Action": [
+                        "organizations:DescribeAccount",
+                        "organizations:DescribeOrganization",
+                        "organizations:DescribeOrganizationalUnit",
+                        "organizations:ListAccounts",
+                        "organizations:ListAccountsForParent",
+                        "organizations:ListAWSServiceAccessForOrganization",
+                        "organizations:ListDelegatedAdministrators",
+                        "organizations:ListOrganizationalUnitsForParent",
+                        "organizations:ListRoots"
+                    ],
+                    "Resource": "*"
+                }
+            ]
+        },
+        "VersionId": "v1",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-11-29T20:27:07+00:00"
+    }
+}
