@@ -261,13 +261,13 @@
                     ],
                     "Resource": "arn:aws:kms:*:*:key/*",
                     "Condition": {
+                        "ForAnyValue:StringEquals": {
+                            "kms:EncryptionContextKeys": "aws:ebs:id"
+                        },
                         "StringLike": {
                             "kms:ViaService": [
                                 "ec2.*.amazonaws.com"
                             ]
-                        },
-                        "ForAnyValue:StringEquals": {
-                            "kms:EncryptionContextKeys": "aws:ebs:id"
                         }
                     }
                 },
@@ -562,13 +562,13 @@
                     ],
                     "Resource": "*",
                     "Condition": {
+                        "ForAnyValue:StringEquals": {
+                            "kms:EncryptionContextKeys": "aws:dsql:ClusterId"
+                        },
                         "StringLike": {
                             "kms:ViaService": [
                                 "dsql.*.amazonaws.com"
                             ]
-                        },
-                        "ForAnyValue:StringEquals": {
-                            "kms:EncryptionContextKeys": "aws:dsql:ClusterId"
                         }
                     }
                 },
@@ -612,8 +612,8 @@
                     "Resource": "arn:aws:eks:*:*:access-entry/*",
                     "Condition": {
                         "StringEquals": {
-                            "eks:policyArn": "arn:aws:eks::aws:cluster-access-policy/AWSBackupFullAccessPolicyForBackup",
-                            "eks:accessScope": "cluster"
+                            "eks:accessScope": "cluster",
+                            "eks:policyArn": "arn:aws:eks::aws:cluster-access-policy/AWSBackupFullAccessPolicyForBackup"
                         }
                     }
                 },
@@ -636,11 +636,22 @@
                             "iam:PassedToService": "malware-protection.guardduty.amazonaws.com"
                         }
                     }
+                },
+                {
+                    "Sid": "BackupExternalJobPermissions",
+                    "Effect": "Allow",
+                    "Action": [
+                        "backup-external:StartBackupJob",
+                        "backup-external:StartCopyJob",
+                        "backup-external:ListResourceTargets",
+                        "backup-external:ListTags"
+                    ],
+                    "Resource": "*"
                 }
             ]
         },
-        "VersionId": "v30",
+        "VersionId": "v31",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-02-23T19:42:11+00:00"
+        "CreateDate": "2026-11-29T18:17:08+00:00"
     }
 }
