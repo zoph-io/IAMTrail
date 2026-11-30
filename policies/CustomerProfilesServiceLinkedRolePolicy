@@ -37,14 +37,15 @@
                         "profile:BatchGetProfile",
                         "profile:GetRecommender",
                         "profile:GetCalculatedAttributeForProfile",
-                        "profile:GetProfileRecommendations"
+                        "profile:GetProfileRecommendations",
+                        "profile:BatchGetIntentForProfile"
                     ],
                     "Resource": "*"
                 }
             ]
         },
-        "VersionId": "v3",
+        "VersionId": "v4",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-03-05T21:12:08+00:00"
+        "CreateDate": "2026-11-30T04:57:08+00:00"
     }
 }
