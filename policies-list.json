@@ -2825,12 +2825,12 @@
             "PolicyId": "ANPAJNZGDEOD7MISOVSVI",
             "Arn": "arn:aws:iam::aws:policy/AWSGlueConsoleFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v15",
+            "DefaultVersionId": "v16",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2017-08-14T13:37:39+00:00",
-            "UpdateDate": "2026-09-10T20:27:08+00:00"
+            "UpdateDate": "2026-11-29T22:47:08+00:00"
         },
         {
             "PolicyName": "AWSGlueServiceNotebookRole",
@@ -5249,12 +5249,12 @@
             "PolicyId": "ANPAIOOYZSLZZXWFJJ5N2",
             "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup",
             "Path": "/service-role/",
-            "DefaultVersionId": "v30",
+            "DefaultVersionId": "v31",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-01-10T21:01:28+00:00",
-            "UpdateDate": "2026-02-23T19:42:11+00:00"
+            "UpdateDate": "2026-11-29T18:17:08+00:00"
         },
         {
             "PolicyName": "AWSElasticBeanstalkMaintenance",
@@ -5273,12 +5273,12 @@
             "PolicyId": "ANPAJZCCL6F2WPVOUXZKI",
             "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores",
             "Path": "/service-role/",
-            "DefaultVersionId": "v36",
+            "DefaultVersionId": "v37",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-01-12T00:23:54+00:00",
-            "UpdateDate": "2026-08-27T23:57:07+00:00"
+            "UpdateDate": "2026-11-29T18:17:07+00:00"
         },
         {
             "PolicyName": "AWSTransferLoggingAccess",
@@ -6065,12 +6065,12 @@
             "PolicyId": "ANPAZKAPJZG4OWCH3ENIA",
             "Arn": "arn:aws:iam::aws:policy/AWSLakeFormationDataAdmin",
             "Path": "/",
-            "DefaultVersionId": "v6",
+            "DefaultVersionId": "v7",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-08-08T17:33:44+00:00",
-            "UpdateDate": "2026-02-12T18:02:56+00:00"
+            "UpdateDate": "2026-11-29T19:27:07+00:00"
         },
         {
             "PolicyName": "AWSIQContractServiceRolePolicy",
@@ -6449,24 +6449,24 @@
             "PolicyId": "ANPAZKAPJZG4LL52EIPJX",
             "Arn": "arn:aws:iam::aws:policy/AWSBackupFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v31",
+            "DefaultVersionId": "v32",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-11-18T22:21:52+00:00",
-            "UpdateDate": "2026-11-05T18:57:07+00:00"
+            "UpdateDate": "2026-11-29T18:17:07+00:00"
         },
         {
             "PolicyName": "AWSBackupOperatorAccess",
             "PolicyId": "ANPAZKAPJZG4KHXVYMY4O",
             "Arn": "arn:aws:iam::aws:policy/AWSBackupOperatorAccess",
             "Path": "/",
-            "DefaultVersionId": "v29",
+            "DefaultVersionId": "v30",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-11-18T22:23:17+00:00",
-            "UpdateDate": "2026-11-05T18:57:08+00:00"
+            "UpdateDate": "2026-11-29T18:17:07+00:00"
         },
         {
             "PolicyName": "AWSTrustedAdvisorReportingServiceRolePolicy",
@@ -10469,12 +10469,12 @@
             "PolicyId": "ANPAZKAPJZG4G6RNU4BVN",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSECRPullThroughCache_ServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2021-11-26T21:51:09+00:00",
-            "UpdateDate": "2026-05-12T18:12:08+00:00"
+            "UpdateDate": "2026-11-29T20:07:08+00:00"
         },
         {
             "PolicyName": "AmazonGrafanaRedshiftAccess",
@@ -12269,12 +12269,12 @@
             "PolicyId": "ANPAZKAPJZG4GN7CNQPYF",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/CustomerProfilesServiceLinkedRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-03-07T22:56:52+00:00",
-            "UpdateDate": "2026-03-05T21:12:08+00:00"
+            "UpdateDate": "2026-11-30T04:57:08+00:00"
         },
         {
             "PolicyName": "AWSDataSyncDiscoveryServiceRolePolicy",
@@ -19571,6 +19571,162 @@
             "IsAttachable": true,
             "CreateDate": "2026-11-25T22:47:08+00:00",
             "UpdateDate": "2026-11-25T22:47:08+00:00"
+        },
+        {
+            "PolicyName": "AWSBackupServiceRolePolicyForBackupAppliance",
+            "PolicyId": "ANPAZKAPJZG4HNRVU22LN",
+            "Arn": "arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackupAppliance",
+            "Path": "/service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T18:27:08+00:00",
+            "UpdateDate": "2026-11-29T18:27:08+00:00"
+        },
+        {
+            "PolicyName": "AmazonSageMakerAICoreAccess",
+            "PolicyId": "ANPAZKAPJZG4BSKSZNF34",
+            "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T19:07:08+00:00",
+            "UpdateDate": "2026-11-29T19:07:08+00:00"
+        },
+        {
+            "PolicyName": "AmazonSageMakerAIModelMonitoringAccess",
+            "PolicyId": "ANPAZKAPJZG4IOBARGMA5",
+            "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAIModelMonitoringAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T19:17:07+00:00",
+            "UpdateDate": "2026-11-29T19:17:07+00:00"
+        },
+        {
+            "PolicyName": "SSEConnectServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4FL5PUOWDJ",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/SSEConnectServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T19:57:08+00:00",
+            "UpdateDate": "2026-11-29T19:57:08+00:00"
+        },
+        {
+            "PolicyName": "AWSCertificateManagerInventoryReadOnlyAccess",
+            "PolicyId": "ANPAZKAPJZG4LBVWYHT7T",
+            "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerInventoryReadOnlyAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T20:27:07+00:00",
+            "UpdateDate": "2026-11-29T20:27:07+00:00"
+        },
+        {
+            "PolicyName": "AWSCertificateManagerInventoryFullAccess",
+            "PolicyId": "ANPAZKAPJZG4EEIGPFWLV",
+            "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerInventoryFullAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T20:37:07+00:00",
+            "UpdateDate": "2026-11-29T20:37:07+00:00"
+        },
+        {
+            "PolicyName": "AmazonElasticFileSystemEndpointClientReadWriteAccess",
+            "PolicyId": "ANPAZKAPJZG4KF2X7BIV7",
+            "Arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemEndpointClientReadWriteAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:07+00:00",
+            "UpdateDate": "2026-11-29T22:07:07+00:00"
+        },
+        {
+            "PolicyName": "AmazonS3FilesEndpointClientFullAccess",
+            "PolicyId": "ANPAZKAPJZG4FXPEYW4Q3",
+            "Arn": "arn:aws:iam::aws:policy/AmazonS3FilesEndpointClientFullAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:08+00:00",
+            "UpdateDate": "2026-11-29T22:07:08+00:00"
+        },
+        {
+            "PolicyName": "AmazonS3FilesEndpointClientReadWriteAccess",
+            "PolicyId": "ANPAZKAPJZG4F45QDONLS",
+            "Arn": "arn:aws:iam::aws:policy/AmazonS3FilesEndpointClientReadWriteAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:08+00:00",
+            "UpdateDate": "2026-11-29T22:07:08+00:00"
+        },
+        {
+            "PolicyName": "AmazonElasticFileSystemEndpointClientReadOnlyAccess",
+            "PolicyId": "ANPAZKAPJZG4H7DVTSEAO",
+            "Arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemEndpointClientReadOnlyAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:08+00:00",
+            "UpdateDate": "2026-11-29T22:07:08+00:00"
+        },
+        {
+            "PolicyName": "AmazonElasticFileSystemEndpointClientFullAccess",
+            "PolicyId": "ANPAZKAPJZG4KSHA36E5N",
+            "Arn": "arn:aws:iam::aws:policy/AmazonElasticFileSystemEndpointClientFullAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:09+00:00",
+            "UpdateDate": "2026-11-29T22:07:09+00:00"
+        },
+        {
+            "PolicyName": "AmazonS3FilesEndpointClientReadOnlyAccess",
+            "PolicyId": "ANPAZKAPJZG4MC2QAMLWX",
+            "Arn": "arn:aws:iam::aws:policy/AmazonS3FilesEndpointClientReadOnlyAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-29T22:07:09+00:00",
+            "UpdateDate": "2026-11-29T22:07:09+00:00"
+        },
+        {
+            "PolicyName": "IAMCredentialBrokerFullAccess",
+            "PolicyId": "ANPAZKAPJZG4BBMB7SRAD",
+            "Arn": "arn:aws:iam::aws:policy/IAMCredentialBrokerFullAccess",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-11-30T00:37:07+00:00",
+            "UpdateDate": "2026-11-30T00:37:07+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",
