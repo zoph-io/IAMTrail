@@ -178,11 +178,43 @@
                         "bedrock-agentcore:GatewayListResourcesForWebACL"
                     ],
                     "Resource": "*"
+                },
+                {
+                    "Sid": "AllowReadActionsForELBProxy",
+                    "Effect": "Allow",
+                    "Action": [
+                        "elasticloadbalancing:GetProxyWafAssociation"
+                    ],
+                    "Resource": "*"
+                },
+                {
+                    "Sid": "AllowListActionsForELBProxy",
+                    "Effect": "Allow",
+                    "Action": [
+                        "elasticloadbalancing:ListProxyWafAssociations"
+                    ],
+                    "Resource": "*"
+                },
+                {
+                    "Sid": "AllowGetActionForAmplifyGen3",
+                    "Effect": "Allow",
+                    "Action": [
+                        "amplifygen3:GetWebACLForResource"
+                    ],
+                    "Resource": "arn:aws:amplifygen3:*:*:app/*"
+                },
+                {
+                    "Sid": "AllowListActionsForAmplifyGen3",
+                    "Effect": "Allow",
+                    "Action": [
+                        "amplifygen3:ListResourcesForWebACL"
+                    ],
+                    "Resource": "*"
                 }
             ]
         },
-        "VersionId": "v13",
+        "VersionId": "v14",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-07-01T04:27:31+00:00"
+        "CreateDate": "2026-11-30T20:47:08+00:00"
     }
 }
