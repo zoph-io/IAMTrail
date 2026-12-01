@@ -13,13 +13,15 @@
                     "acm-pca:GetCertificate",
                     "acm-pca:GetPolicy",
                     "acm-pca:ListPermissions",
-                    "acm-pca:ListTags"
+                    "acm-pca:ListTags",
+                    "acm-pca:ListCertificateAuthorityReplicas",
+                    "acm-pca:ListCertificateAuthorityAssociations"
                 ],
                 "Resource": "*"
             }
         },
-        "VersionId": "v3",
+        "VersionId": "v4",
         "IsDefaultVersion": true,
-        "CreateDate": "2020-08-17T22:54:22+00:00"
+        "CreateDate": "2026-12-01T14:27:07+00:00"
     }
 }
