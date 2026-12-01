@@ -36,7 +36,9 @@
                     "Action": [
                         "acm-pca:RevokeCertificate",
                         "acm-pca:GetCertificate",
-                        "acm-pca:ListPermissions"
+                        "acm-pca:ListPermissions",
+                        "acm-pca:ListCertificateAuthorityReplicas",
+                        "acm-pca:ListCertificateAuthorityAssociations"
                     ],
                     "Resource": "arn:aws:acm-pca:*:*:certificate-authority/*"
                 },
@@ -49,8 +51,8 @@
                 }
             ]
         },
-        "VersionId": "v7",
+        "VersionId": "v8",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-02-12T17:58:48+00:00"
+        "CreateDate": "2026-12-01T14:27:08+00:00"
     }
 }
