@@ -76,11 +76,19 @@
                             "sts:TransitiveTagKeys": "SourceInstanceARN"
                         }
                     }
+                },
+                {
+                    "Sid": "DRSEc2InstancePolicy6",
+                    "Effect": "Allow",
+                    "Action": [
+                        "drs:RebindSourceServer"
+                    ],
+                    "Resource": "arn:aws:drs:*:*:source-server/*"
                 }
             ]
         },
-        "VersionId": "v5",
+        "VersionId": "v6",
         "IsDefaultVersion": true,
-        "CreateDate": "2023-11-27T13:39:44+00:00"
+        "CreateDate": "2026-12-01T00:57:09+00:00"
     }
 }
