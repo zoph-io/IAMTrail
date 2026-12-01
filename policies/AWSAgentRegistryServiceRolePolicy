@@ -91,11 +91,79 @@
                             "aws:ResourceAccount": "${aws:PrincipalAccount}"
                         }
                     }
+                },
+                {
+                    "Sid": "AllowAgentRuntimeQuarantine",
+                    "Effect": "Allow",
+                    "Action": [
+                        "bedrock-agentcore:GetAgentRuntime",
+                        "bedrock-agentcore:QuarantineAgentRuntime",
+                        "bedrock-agentcore:UnquarantineAgentRuntime"
+                    ],
+                    "Resource": "arn:aws:bedrock-agentcore:*:*:runtime/*",
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
+                },
+                {
+                    "Sid": "AllowEksClusterList",
+                    "Effect": "Allow",
+                    "Action": [
+                        "eks:ListClusters"
+                    ],
+                    "Resource": "*"
+                },
+                {
+                    "Sid": "AllowEksPodIdentityAssociationList",
+                    "Effect": "Allow",
+                    "Action": [
+                        "eks:ListPodIdentityAssociations"
+                    ],
+                    "Resource": [
+                        "arn:aws:eks:*:*:cluster/*"
+                    ],
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
+                },
+                {
+                    "Sid": "AllowEksPodIdentityAssociationDescribe",
+                    "Effect": "Allow",
+                    "Action": [
+                        "eks:DescribePodIdentityAssociation"
+                    ],
+                    "Resource": [
+                        "arn:aws:eks:*:*:podidentityassociation/*/*"
+                    ],
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
+                },
+                {
+                    "Sid": "AllowBedrockAgentCoreGatewayRead",
+                    "Effect": "Allow",
+                    "Action": [
+                        "bedrock-agentcore:GetGateway"
+                    ],
+                    "Resource": [
+                        "arn:aws:bedrock-agentcore:*:*:gateway/*"
+                    ],
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
                 }
             ]
         },
-        "VersionId": "v2",
+        "VersionId": "v3",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-08-21T16:57:22+00:00"
+        "CreateDate": "2026-12-01T12:47:07+00:00"
     }
 }
