@@ -1541,24 +1541,24 @@
             "PolicyId": "ANPAINZVDMX2SBF7EU2OC",
             "Arn": "arn:aws:iam::aws:policy/AWSWAFReadOnlyAccess",
             "Path": "/",
-            "DefaultVersionId": "v13",
+            "DefaultVersionId": "v14",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-10-06T20:43:45+00:00",
-            "UpdateDate": "2026-07-01T04:27:31+00:00"
+            "UpdateDate": "2026-11-30T20:47:08+00:00"
         },
         {
             "PolicyName": "AWSWAFFullAccess",
             "PolicyId": "ANPAJMIKIAFXZEGOLRH7C",
             "Arn": "arn:aws:iam::aws:policy/AWSWAFFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v18",
+            "DefaultVersionId": "v19",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-10-06T20:44:00+00:00",
-            "UpdateDate": "2026-11-05T22:17:08+00:00"
+            "UpdateDate": "2026-11-30T20:47:08+00:00"
         },
         {
             "PolicyName": "AmazonInspectorReadOnlyAccess",
@@ -4553,24 +4553,24 @@
             "PolicyId": "ANPAJW77VE4UEBJ4PEXEY",
             "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAAuditor",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2018-10-23T16:51:08+00:00",
-            "UpdateDate": "2020-08-17T22:54:12+00:00"
+            "UpdateDate": "2026-12-01T14:27:08+00:00"
         },
         {
             "PolicyName": "AWSCertificateManagerPrivateCAUser",
             "PolicyId": "ANPAJBXCSJJULLMRWSNII",
             "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAUser",
             "Path": "/",
-            "DefaultVersionId": "v7",
+            "DefaultVersionId": "v8",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2018-10-23T16:53:33+00:00",
-            "UpdateDate": "2026-02-12T17:58:48+00:00"
+            "UpdateDate": "2026-12-01T14:27:08+00:00"
         },
         {
             "PolicyName": "AWSCertificateManagerPrivateCAFullAccess",
@@ -4589,12 +4589,12 @@
             "PolicyId": "ANPAJQAQT3WIXOXY7TD4A",
             "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAReadOnly",
             "Path": "/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2018-10-23T16:57:04+00:00",
-            "UpdateDate": "2020-08-17T22:54:22+00:00"
+            "UpdateDate": "2026-12-01T14:27:07+00:00"
         },
         {
             "PolicyName": "CloudTrailServiceRolePolicy",
@@ -5717,12 +5717,12 @@
             "PolicyId": "ANPAZKAPJZG4EQ6CWU5X5",
             "Arn": "arn:aws:iam::aws:policy/AWSCertificateManagerPrivateCAPrivilegedUser",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-06-20T17:43:13+00:00",
-            "UpdateDate": "2026-02-12T18:00:06+00:00"
+            "UpdateDate": "2026-12-01T14:27:08+00:00"
         },
         {
             "PolicyName": "LakeFormationDataAccessServiceRolePolicy",
@@ -11033,12 +11033,12 @@
             "PolicyId": "ANPAZKAPJZG4DUAC4ANEW",
             "Arn": "arn:aws:iam::aws:policy/service-role/AWSElasticDisasterRecoveryEc2InstancePolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v5",
+            "DefaultVersionId": "v6",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2022-05-26T12:30:18+00:00",
-            "UpdateDate": "2023-11-27T13:39:44+00:00"
+            "UpdateDate": "2026-12-01T00:57:09+00:00"
         },
         {
             "PolicyName": "AWSApplicationMigrationAgentPolicy_v2",
@@ -12149,12 +12149,12 @@
             "PolicyId": "ANPAZKAPJZG4GKEATZA7L",
             "Arn": "arn:aws:iam::aws:policy/AWSPrivateCAUser",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-02-14T18:16:08+00:00",
-            "UpdateDate": "2026-02-12T18:01:42+00:00"
+            "UpdateDate": "2026-12-01T14:27:07+00:00"
         },
         {
             "PolicyName": "AWSPrivateCAFullAccess",
@@ -12173,36 +12173,36 @@
             "PolicyId": "ANPAZKAPJZG4GABX62RMW",
             "Arn": "arn:aws:iam::aws:policy/AWSPrivateCAPrivilegedUser",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-02-14T18:26:02+00:00",
-            "UpdateDate": "2026-02-12T18:00:11+00:00"
+            "UpdateDate": "2026-12-01T14:27:07+00:00"
         },
         {
             "PolicyName": "AWSPrivateCAReadOnly",
             "PolicyId": "ANPAZKAPJZG4PF3O4E3NU",
             "Arn": "arn:aws:iam::aws:policy/AWSPrivateCAReadOnly",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-02-14T18:30:50+00:00",
-            "UpdateDate": "2023-02-14T18:30:50+00:00"
+            "UpdateDate": "2026-12-01T14:27:07+00:00"
         },
         {
             "PolicyName": "AWSPrivateCAAuditor",
             "PolicyId": "ANPAZKAPJZG4O6EOPUK2L",
             "Arn": "arn:aws:iam::aws:policy/AWSPrivateCAAuditor",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-02-14T18:33:44+00:00",
-            "UpdateDate": "2023-02-14T18:33:44+00:00"
+            "UpdateDate": "2026-12-01T14:27:08+00:00"
         },
         {
             "PolicyName": "AmazonOmicsFullAccess",
@@ -17285,12 +17285,12 @@
             "PolicyId": "ANPAZKAPJZG4NGASD5CCH",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSServiceRoleForAIDevOpsPolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-02-16T14:27:07+00:00",
-            "UpdateDate": "2026-11-09T20:07:07+00:00"
+            "UpdateDate": "2026-11-30T20:17:08+00:00"
         },
         {
             "PolicyName": "CloudWatchLogsAPIKeyAccess",
@@ -17501,12 +17501,12 @@
             "PolicyId": "ANPAZKAPJZG4KEX6FTLTS",
             "Arn": "arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy",
             "Path": "/",
-            "DefaultVersionId": "v16",
+            "DefaultVersionId": "v17",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-03-26T03:42:09+00:00",
-            "UpdateDate": "2026-11-14T00:07:09+00:00"
+            "UpdateDate": "2026-11-30T20:27:07+00:00"
         },
         {
             "PolicyName": "AIDevOpsOperatorAppAccessPolicy",
@@ -18017,12 +18017,12 @@
             "PolicyId": "ANPAZKAPJZG4CFKTYWRT7",
             "Arn": "arn:aws:iam::aws:policy/AIDevOpsAgentActionsPolicy",
             "Path": "/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-06-23T22:27:27+00:00",
-            "UpdateDate": "2026-08-19T22:47:28+00:00"
+            "UpdateDate": "2026-11-30T21:37:08+00:00"
         },
         {
             "PolicyName": "AmazonInspector2ThirdPartyServiceRolePolicy",
@@ -18569,12 +18569,12 @@
             "PolicyId": "ANPAZKAPJZG4PFFBTXAWO",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSAgentRegistryServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-08-06T14:27:17+00:00",
-            "UpdateDate": "2026-08-21T16:57:22+00:00"
+            "UpdateDate": "2026-12-01T12:47:07+00:00"
         },
         {
             "PolicyName": "AWSTransformLandingZoneAgentPolicy",

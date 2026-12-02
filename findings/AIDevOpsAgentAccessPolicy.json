@@ -1,6 +1,6 @@
 [
   {
-    "findingDetails": "The 28951 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
+    "findingDetails": "The 29372 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
     "findingType": "WARNING",
     "issueCode": "POLICY_SIZE_EXCEEDS_IDENTITY_POLICY_QUOTA",
     "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-general-warning-policy-size-exceeds-identity-policy-quota",
@@ -15,8 +15,8 @@
           },
           "end": {
             "line": 1,
-            "column": 29995,
-            "offset": 29995
+            "column": 30435,
+            "offset": 30435
           }
         }
       }
@@ -34,7 +34,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -46,13 +46,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29025,
-            "offset": 29025
+            "column": 29465,
+            "offset": 29465
           },
           "end": {
             "line": 1,
-            "column": 29060,
-            "offset": 29060
+            "column": 29500,
+            "offset": 29500
           }
         }
       },
@@ -62,7 +62,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -74,13 +74,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29062,
-            "offset": 29062
+            "column": 29502,
+            "offset": 29502
           },
           "end": {
             "line": 1,
-            "column": 29109,
-            "offset": 29109
+            "column": 29549,
+            "offset": 29549
           }
         }
       },
@@ -90,7 +90,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -102,13 +102,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29111,
-            "offset": 29111
+            "column": 29551,
+            "offset": 29551
           },
           "end": {
             "line": 1,
-            "column": 29160,
-            "offset": 29160
+            "column": 29600,
+            "offset": 29600
           }
         }
       },
@@ -118,7 +118,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -130,13 +130,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29162,
-            "offset": 29162
+            "column": 29602,
+            "offset": 29602
           },
           "end": {
             "line": 1,
-            "column": 29232,
-            "offset": 29232
+            "column": 29672,
+            "offset": 29672
           }
         }
       },
@@ -146,7 +146,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -158,13 +158,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29234,
-            "offset": 29234
+            "column": 29674,
+            "offset": 29674
           },
           "end": {
             "line": 1,
-            "column": 29306,
-            "offset": 29306
+            "column": 29746,
+            "offset": 29746
           }
         }
       },
@@ -174,7 +174,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -186,13 +186,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29308,
-            "offset": 29308
+            "column": 29748,
+            "offset": 29748
           },
           "end": {
             "line": 1,
-            "column": 29350,
-            "offset": 29350
+            "column": 29790,
+            "offset": 29790
           }
         }
       },
@@ -202,7 +202,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -214,13 +214,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29352,
-            "offset": 29352
+            "column": 29792,
+            "offset": 29792
           },
           "end": {
             "line": 1,
-            "column": 29396,
-            "offset": 29396
+            "column": 29836,
+            "offset": 29836
           }
         }
       }
@@ -238,7 +238,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -250,13 +250,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29429,
-            "offset": 29429
+            "column": 29869,
+            "offset": 29869
           },
           "end": {
             "line": 1,
-            "column": 29460,
-            "offset": 29460
+            "column": 29900,
+            "offset": 29900
           }
         }
       },
@@ -266,7 +266,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -278,13 +278,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29462,
-            "offset": 29462
+            "column": 29902,
+            "offset": 29902
           },
           "end": {
             "line": 1,
-            "column": 29505,
-            "offset": 29505
+            "column": 29945,
+            "offset": 29945
           }
         }
       },
@@ -294,7 +294,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -306,13 +306,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29507,
-            "offset": 29507
+            "column": 29947,
+            "offset": 29947
           },
           "end": {
             "line": 1,
-            "column": 29552,
-            "offset": 29552
+            "column": 29992,
+            "offset": 29992
           }
         }
       },
@@ -322,7 +322,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -334,13 +334,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29554,
-            "offset": 29554
+            "column": 29994,
+            "offset": 29994
           },
           "end": {
             "line": 1,
-            "column": 29598,
-            "offset": 29598
+            "column": 30038,
+            "offset": 30038
           }
         }
       },
@@ -350,7 +350,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -362,13 +362,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29600,
-            "offset": 29600
+            "column": 30040,
+            "offset": 30040
           },
           "end": {
             "line": 1,
-            "column": 29646,
-            "offset": 29646
+            "column": 30086,
+            "offset": 30086
           }
         }
       },
@@ -378,7 +378,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -390,13 +390,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29648,
-            "offset": 29648
+            "column": 30088,
+            "offset": 30088
           },
           "end": {
             "line": 1,
-            "column": 29686,
-            "offset": 29686
+            "column": 30126,
+            "offset": 30126
           }
         }
       },
@@ -406,7 +406,7 @@
             "value": "Statement"
           },
           {
-            "index": 2
+            "index": 3
           },
           {
             "value": "Resource"
@@ -418,13 +418,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29688,
-            "offset": 29688
+            "column": 30128,
+            "offset": 30128
           },
           "end": {
             "line": 1,
-            "column": 29728,
-            "offset": 29728
+            "column": 30168,
+            "offset": 30168
           }
         }
       }
