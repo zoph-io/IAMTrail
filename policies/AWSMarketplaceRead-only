@@ -57,7 +57,8 @@
                         "aws-marketplace:ListPurchaseOptions",
                         "aws-marketplace:ListFulfillmentOptions",
                         "aws-marketplace:SearchFacets",
-                        "aws-marketplace:SearchListings"
+                        "aws-marketplace:SearchListings",
+                        "aws-marketplace:ListListingAttributes"
                     ],
                     "Resource": [
                         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
@@ -133,8 +134,8 @@
                 }
             ]
         },
-        "VersionId": "v14",
+        "VersionId": "v15",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-18T17:57:11+00:00"
+        "CreateDate": "2026-12-04T19:27:07+00:00"
     }
 }
