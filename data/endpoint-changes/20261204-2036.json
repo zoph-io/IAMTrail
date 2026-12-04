@@ -1,0 +1,32 @@
+{
+  "detected_at": "2026-12-04T20:36:58.620Z",
+  "botocore_commit": "7cadf7688ccc92030281e4b38bf446e20a08bb44",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/7cadf7688ccc92030281e4b38bf446e20a08bb44",
+  "summary": "1 new service, 1 service expansion",
+  "changes": [
+    {
+      "type": "new_service",
+      "partition": "aws-iso",
+      "id": "identitystore",
+      "description": "identitystore (1 endpoint)",
+      "endpoint_count": 1
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-iso-b",
+      "id": "identitystore",
+      "description": "identitystore (1 endpoint)",
+      "endpoint_count": 1
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws-iso-f",
+      "service": "identitystore",
+      "id": "identitystore",
+      "new_regions": [
+        "us-isof-south-1"
+      ],
+      "description": "identitystore expanded to us-isof-south-1"
+    }
+  ]
+}
