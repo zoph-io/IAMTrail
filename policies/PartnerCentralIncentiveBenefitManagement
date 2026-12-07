@@ -14,6 +14,7 @@
                         "partnercentral:UpdateBenefitApplication",
                         "partnercentral:SubmitBenefitApplication",
                         "partnercentral:GetBenefitApplication",
+                        "partnercentral:GetBenefitQualification",
                         "partnercentral:CancelBenefitApplication",
                         "partnercentral:RecallBenefitApplication",
                         "partnercentral:ListBenefitApplications",
@@ -204,8 +205,8 @@
                 }
             ]
         },
-        "VersionId": "v6",
+        "VersionId": "v7",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-20T04:37:07+00:00"
+        "CreateDate": "2026-12-07T18:17:06+00:00"
     }
 }
