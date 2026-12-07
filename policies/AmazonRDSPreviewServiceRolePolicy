@@ -38,8 +38,14 @@
                         "ec2:DescribeVpcs",
                         "ec2:DisassociateAddress",
                         "ec2:ModifyNetworkInterfaceAttribute",
+                        "ec2:ModifyVpcEndpoint",
                         "ec2:ReleaseAddress",
-                        "ec2:RevokeSecurityGroupIngress"
+                        "ec2:RevokeSecurityGroupIngress",
+                        "ec2:CreateVpcEndpoint",
+                        "ec2:DescribeVpcEndpoints",
+                        "ec2:DeleteVpcEndpoints",
+                        "ec2:AssignPrivateIpAddresses",
+                        "ec2:UnassignPrivateIpAddresses"
                     ],
                     "Resource": "*"
                 },
@@ -125,8 +131,8 @@
                 }
             ]
         },
-        "VersionId": "v9",
+        "VersionId": "v10",
         "IsDefaultVersion": true,
-        "CreateDate": "2024-08-07T01:02:38+00:00"
+        "CreateDate": "2026-12-07T21:17:07+00:00"
     }
 }
