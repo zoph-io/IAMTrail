@@ -1,0 +1,45 @@
+{
+    "PolicyVersion": {
+        "Document": {
+            "Version": "2012-10-17",
+            "Statement": [
+                {
+                    "Sid": "ReadFederatedCatalog",
+                    "Effect": "Allow",
+                    "Action": "glue:GetCatalog",
+                    "Resource": [
+                        "arn:aws:glue:*:*:catalog",
+                        "arn:aws:glue:*:*:catalog/*"
+                    ],
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                        }
+                    }
+                },
+                {
+                    "Sid": "WriteCrawlerLogs",
+                    "Effect": "Allow",
+                    "Action": [
+                        "logs:CreateLogGroup",
+                        "logs:CreateLogStream",
+                        "logs:PutLogEvents"
+                    ],
+                    "Resource": [
+                        "arn:aws:logs:*:*:log-group:/aws-glue/crawlers",
+                        "arn:aws:logs:*:*:log-group:/aws-glue/crawlers:*"
+                    ]
+                },
+                {
+                    "Sid": "PublishLineageEvents",
+                    "Effect": "Allow",
+                    "Action": "glue:PostLineageEvent",
+                    "Resource": "*"
+                }
+            ]
+        },
+        "VersionId": "v1",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-12-07T17:17:08+00:00"
+    }
+}
