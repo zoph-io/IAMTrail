@@ -17261,12 +17261,12 @@
             "PolicyId": "ANPAZKAPJZG4EOKHP6GLY",
             "Arn": "arn:aws:iam::aws:policy/PartnerCentralIncentiveBenefitManagement",
             "Path": "/",
-            "DefaultVersionId": "v6",
+            "DefaultVersionId": "v7",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-02-11T16:42:14+00:00",
-            "UpdateDate": "2026-11-20T04:37:07+00:00"
+            "UpdateDate": "2026-12-07T18:17:06+00:00"
         },
         {
             "PolicyName": "AmazonInspector2ManagedTelemetryPolicy",
@@ -19727,6 +19727,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-11-30T00:37:07+00:00",
             "UpdateDate": "2026-11-30T00:37:07+00:00"
+        },
+        {
+            "PolicyName": "AWSGlueCatalogSyncServiceRole",
+            "PolicyId": "ANPAZKAPJZG4FYLNU7TU6",
+            "Arn": "arn:aws:iam::aws:policy/service-role/AWSGlueCatalogSyncServiceRole",
+            "Path": "/service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-07T17:17:08+00:00",
+            "UpdateDate": "2026-12-07T17:17:08+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",
