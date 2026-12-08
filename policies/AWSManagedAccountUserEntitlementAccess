@@ -9,6 +9,7 @@
                     "identitystore:GetGroupId",
                     "identitystore:GetUserId",
                     "identitystore:CreateGroupMembership",
+                    "identitystore:DescribeIdentityStore",
                     "sso:ListInstances",
                     "sso-directory:ListProvisioningTenants",
                     "account-access:ListApplications",
@@ -18,8 +19,8 @@
                 "Resource": "*"
             }
         },
-        "VersionId": "v1",
+        "VersionId": "v2",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-07-17T21:42:25+00:00"
+        "CreateDate": "2026-12-08T15:07:07+00:00"
     }
 }
