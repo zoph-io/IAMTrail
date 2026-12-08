@@ -9,6 +9,7 @@
                         "cloudfront:GetDistribution",
                         "ec2:DescribeNetworkInterfaces",
                         "ec2:DescribeVpcs",
+                        "ec2:DescribeSecondaryNetworks",
                         "elasticloadbalancing:DescribeLoadBalancers",
                         "workspaces:DescribeWorkspaceDirectories"
                     ],
@@ -40,8 +41,8 @@
                 }
             ]
         },
-        "VersionId": "v2",
+        "VersionId": "v3",
         "IsDefaultVersion": true,
-        "CreateDate": "2023-07-20T04:46:37+00:00"
+        "CreateDate": "2026-12-08T21:17:08+00:00"
     }
 }
