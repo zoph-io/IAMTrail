@@ -11,7 +11,8 @@
                         "account:GetAccountInformation",
                         "account:CloseAccount",
                         "account:SendPhoneNumberVerification",
-                        "account:VerifyPhoneNumber"
+                        "account:VerifyPhoneNumber",
+                        "account:ReopenAccount"
                     ],
                     "Resource": "*"
                 },
@@ -130,8 +131,8 @@
                 }
             ]
         },
-        "VersionId": "v12",
+        "VersionId": "v13",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-10-29T17:37:08+00:00"
+        "CreateDate": "2026-12-08T21:27:07+00:00"
     }
 }
