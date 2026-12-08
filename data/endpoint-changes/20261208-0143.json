@@ -1,0 +1,22 @@
+{
+  "detected_at": "2026-12-08T01:43:56.027Z",
+  "botocore_commit": "bc66ba2f45ab541b5c0a97eb19b2eb3a995e34be",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/bc66ba2f45ab541b5c0a97eb19b2eb3a995e34be",
+  "summary": "2 new services",
+  "changes": [
+    {
+      "type": "new_service",
+      "partition": "aws-eusc",
+      "id": "codecommit",
+      "description": "codecommit (1 endpoint)",
+      "endpoint_count": 1
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-eusc",
+      "id": "resource-explorer-2",
+      "description": "resource-explorer-2 (1 endpoint)",
+      "endpoint_count": 1
+    }
+  ]
+}
