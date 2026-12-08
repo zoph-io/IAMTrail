@@ -4,8 +4,8 @@
   "sourceUrl": "https://github.com/iann0036/iam-dataset",
   "sourceLicense": "MIT",
   "attribution": "Action access levels and service names from iam-dataset (Ian McKay, github.com/iann0036/iam-dataset), MIT license. Derived from the AWS Service Authorization Reference; not guaranteed current.",
-  "generatedAt": "2026-12-05T14:29:42Z",
-  "stats": {"permissionsManagementCount": 592, "serviceNameCount": 472},
+  "generatedAt": "2026-12-08T16:53:11Z",
+  "stats": {"permissionsManagementCount": 592, "serviceNameCount": 473},
   "permissionsManagement": [
     "acm-pca:createpermission",
     "acm-pca:deletepermission",
@@ -689,6 +689,7 @@
     "cleanrooms-ml": "AWS Clean Rooms ML",
     "cloud9": "AWS Cloud9",
     "clouddirectory": "Amazon Cloud Directory",
+    "cloudextensions": "AWS Cloud Extensions",
     "cloudformation": "AWS CloudFormation & Cloud Control API",
     "cloudfront": "Amazon CloudFront",
     "cloudfront-keyvaluestore": "Amazon CloudFront KeyValueStore",
