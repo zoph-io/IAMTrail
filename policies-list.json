@@ -1721,12 +1721,12 @@
             "PolicyId": "ANPAJV7BS425S4PTSSVGK",
             "Arn": "arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole",
             "Path": "/service-role/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-11-11T19:58:29+00:00",
-            "UpdateDate": "2015-11-11T19:58:29+00:00"
+            "UpdateDate": "2026-12-07T19:17:07+00:00"
         },
         {
             "PolicyName": "AmazonAPIGatewayPushToCloudWatchLogs",
@@ -4157,12 +4157,12 @@
             "PolicyId": "ANPAIZHJJBU3675JOUEMQ",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonRDSPreviewServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v9",
+            "DefaultVersionId": "v10",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2018-05-31T18:02:00+00:00",
-            "UpdateDate": "2024-08-07T01:02:38+00:00"
+            "UpdateDate": "2026-12-07T21:17:07+00:00"
         },
         {
             "PolicyName": "AWSApplicationAutoScalingCustomResourcePolicy",
@@ -9269,12 +9269,12 @@
             "PolicyId": "ANPAZKAPJZG4HPQNMM2HL",
             "Arn": "arn:aws:iam::aws:policy/AWSApplicationMigrationFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v15",
+            "DefaultVersionId": "v16",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2021-04-07T06:56:05+00:00",
-            "UpdateDate": "2026-11-09T08:37:08+00:00"
+            "UpdateDate": "2026-12-08T11:57:07+00:00"
         },
         {
             "PolicyName": "AWSApplicationMigrationAgentPolicy",
@@ -13277,12 +13277,12 @@
             "PolicyId": "ANPAZKAPJZG4J2PE2WH3Y",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonConnectSynchronizationServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v8",
+            "DefaultVersionId": "v9",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-10-27T22:38:25+00:00",
-            "UpdateDate": "2026-11-06T19:27:07+00:00"
+            "UpdateDate": "2026-12-08T17:27:08+00:00"
         },
         {
             "PolicyName": "AmazonSageMakerCanvasDataPrepFullAccess",
@@ -15833,12 +15833,12 @@
             "PolicyId": "ANPAZKAPJZG4BS7E5X4LD",
             "Arn": "arn:aws:iam::aws:policy/AWSQuickSetupJITNADeploymentRolePolicy",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-04-17T09:07:06+00:00",
-            "UpdateDate": "2026-09-07T12:27:08+00:00"
+            "UpdateDate": "2026-12-08T15:27:07+00:00"
         },
         {
             "PolicyName": "AmazonTimestreamInfluxDBFullAccessWithoutMarketplaceAccess",
@@ -18221,12 +18221,12 @@
             "PolicyId": "ANPAZKAPJZG4JA4XXIXLY",
             "Arn": "arn:aws:iam::aws:policy/AWSManagedAccountUserEntitlementAccess",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-07-17T21:42:25+00:00",
-            "UpdateDate": "2026-07-17T21:42:25+00:00"
+            "UpdateDate": "2026-12-08T15:07:07+00:00"
         },
         {
             "PolicyName": "AWSBudgetsSpendLimitMemberRolePolicy",
@@ -19739,6 +19739,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-07T17:17:08+00:00",
             "UpdateDate": "2026-12-07T17:17:08+00:00"
+        },
+        {
+            "PolicyName": "AWSPaymentsManagerServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4K3D2QFJFL",
+            "Arn": "arn:aws:iam::aws:policy/service-role/AWSPaymentsManagerServiceRolePolicy",
+            "Path": "/service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-07T18:27:07+00:00",
+            "UpdateDate": "2026-12-07T18:27:07+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",
