@@ -89,6 +89,26 @@ curl -s https://iamtrail.com/api/v1/changes.json \
 
 Fields are added, never removed or repurposed, within a version. A breaking change means a new path under `/api/v2/`.
 
+## Agent Skill
+
+AI coding agents can query the archive through the [`iamtrail` skill](./skills/iamtrail/SKILL.md). It answers what an AWS managed policy grants, how it changed between any two versions, which managed policies grant an action (wildcards included), what is new since a date, and how risky a policy is. It needs no AWS credentials, only Python 3.9+ (standard library) or `curl` and `jq`.
+
+Claude Code:
+
+```bash
+/plugin install iamtrail --marketplace zoph-io/IAMTrail
+```
+
+On Claude Code before 2.1.275, run `/plugin marketplace add zoph-io/IAMTrail` first, then `/plugin install iamtrail@iamtrail`.
+
+Codex, Cursor, Kiro and other agents that read skills:
+
+```bash
+npx skills add zoph-io/IAMTrail
+```
+
+The skill complements AWS's own agent tooling rather than replacing it: use the [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws) for your account's own IAM and for which actions an API operation needs.
+
 ## How It Works
 
 An automated workflow runs every hour, every day:

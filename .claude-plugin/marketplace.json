@@ -1,0 +1,23 @@
+{
+  "name": "iamtrail",
+  "owner": {
+    "name": "zoph.io"
+  },
+  "metadata": {
+    "description": "Agent skills for IAMTrail, the unofficial archive of every AWS managed IAM policy version since 2019.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "iamtrail",
+      "description": "Query AWS managed IAM policies from IAMTrail: current documents, version history and diffs, which policies grant an action (wildcards included), first-seen actions and services, recent changes and risk ratings. No AWS credentials needed.",
+      "source": "./",
+      "strict": false,
+      "homepage": "https://iamtrail.com",
+      "repository": "https://github.com/zoph-io/IAMTrail",
+      "license": "GPL-3.0",
+      "keywords": ["aws", "iam", "managed-policies", "least-privilege", "security", "policy-history"],
+      "skills": ["./skills/iamtrail"]
+    }
+  ]
+}
