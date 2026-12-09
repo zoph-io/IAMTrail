@@ -1,6 +1,6 @@
 [
   {
-    "findingDetails": "The 24707 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
+    "findingDetails": "The 26025 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
     "findingType": "WARNING",
     "issueCode": "POLICY_SIZE_EXCEEDS_IDENTITY_POLICY_QUOTA",
     "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-general-warning-policy-size-exceeds-identity-policy-quota",
@@ -15,8 +15,8 @@
           },
           "end": {
             "line": 1,
-            "column": 25864,
-            "offset": 25864
+            "column": 27251,
+            "offset": 27251
           }
         }
       }
@@ -868,13 +868,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 9912,
-            "offset": 9912
+            "column": 9863,
+            "offset": 9863
           },
           "end": {
             "line": 1,
-            "column": 9946,
-            "offset": 9946
+            "column": 9897,
+            "offset": 9897
           }
         }
       }
@@ -907,13 +907,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 10352,
-            "offset": 10352
+            "column": 10220,
+            "offset": 10220
           },
           "end": {
             "line": 1,
-            "column": 10386,
-            "offset": 10386
+            "column": 10254,
+            "offset": 10254
           }
         }
       }
@@ -946,13 +946,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 10802,
-            "offset": 10802
+            "column": 10678,
+            "offset": 10678
           },
           "end": {
             "line": 1,
-            "column": 10836,
-            "offset": 10836
+            "column": 10712,
+            "offset": 10712
           }
         }
       }
@@ -970,7 +970,7 @@
             "value": "Statement"
           },
           {
-            "index": 26
+            "index": 24
           },
           {
             "value": "Condition"
@@ -985,13 +985,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 11939,
-            "offset": 11939
+            "column": 11118,
+            "offset": 11118
           },
           "end": {
             "line": 1,
-            "column": 11973,
-            "offset": 11973
+            "column": 11152,
+            "offset": 11152
           }
         }
       }
@@ -1009,7 +1009,7 @@
             "value": "Statement"
           },
           {
-            "index": 27
+            "index": 25
           },
           {
             "value": "Condition"
@@ -1024,13 +1024,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 12292,
-            "offset": 12292
+            "column": 11568,
+            "offset": 11568
           },
           "end": {
             "line": 1,
-            "column": 12326,
-            "offset": 12326
+            "column": 11602,
+            "offset": 11602
           }
         }
       }
@@ -1063,13 +1063,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 12698,
-            "offset": 12698
+            "column": 12705,
+            "offset": 12705
           },
           "end": {
             "line": 1,
-            "column": 12732,
-            "offset": 12732
+            "column": 12739,
+            "offset": 12739
           }
         }
       }
@@ -1102,13 +1102,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 13046,
-            "offset": 13046
+            "column": 13058,
+            "offset": 13058
           },
           "end": {
             "line": 1,
-            "column": 13080,
-            "offset": 13080
+            "column": 13092,
+            "offset": 13092
           }
         }
       }
@@ -1141,13 +1141,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 13501,
-            "offset": 13501
+            "column": 13464,
+            "offset": 13464
           },
           "end": {
             "line": 1,
-            "column": 13535,
-            "offset": 13535
+            "column": 13498,
+            "offset": 13498
           }
         }
       }
@@ -1180,13 +1180,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 14086,
-            "offset": 14086
+            "column": 13812,
+            "offset": 13812
           },
           "end": {
             "line": 1,
-            "column": 14120,
-            "offset": 14120
+            "column": 13846,
+            "offset": 13846
           }
         }
       }
@@ -1219,13 +1219,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 14463,
-            "offset": 14463
+            "column": 14267,
+            "offset": 14267
           },
           "end": {
             "line": 1,
-            "column": 14497,
-            "offset": 14497
+            "column": 14301,
+            "offset": 14301
           }
         }
       }
@@ -1258,13 +1258,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 15022,
-            "offset": 15022
+            "column": 14852,
+            "offset": 14852
           },
           "end": {
             "line": 1,
-            "column": 15056,
-            "offset": 15056
+            "column": 14886,
+            "offset": 14886
           }
         }
       }
@@ -1297,13 +1297,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 15558,
-            "offset": 15558
+            "column": 15229,
+            "offset": 15229
           },
           "end": {
             "line": 1,
-            "column": 15592,
-            "offset": 15592
+            "column": 15263,
+            "offset": 15263
           }
         }
       }
@@ -1336,13 +1336,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 15876,
-            "offset": 15876
+            "column": 15788,
+            "offset": 15788
           },
           "end": {
             "line": 1,
-            "column": 15910,
-            "offset": 15910
+            "column": 15822,
+            "offset": 15822
           }
         }
       }
@@ -1375,147 +1375,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 16338,
-            "offset": 16338
+            "column": 16324,
+            "offset": 16324
           },
           "end": {
             "line": 1,
-            "column": 16372,
-            "offset": 16372
-          }
-        }
-      }
-    ]
-  },
-  {
-    "findingDetails": "Using the effect Allow with the condition key aws:ResourceTag/ATWorkspace and actions for services with the following prefixes does not affect the policy: mgn. The actions for the listed service are not allowed by this statement. We recommend that you move these actions to a different statement without this condition key.",
-    "findingType": "SUGGESTION",
-    "issueCode": "ALLOW_WITH_UNSUPPORTED_TAG_CONDITION_KEY_FOR_SERVICE",
-    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-suggestion-allow-with-unsupported-tag-condition-key-for-service",
-    "locations": [
-      {
-        "path": [
-          {
-            "value": "Statement"
-          },
-          {
-            "index": 37
-          },
-          {
-            "value": "Action"
-          },
-          {
-            "index": 5
-          }
-        ],
-        "span": {
-          "start": {
-            "line": 1,
-            "column": 16784,
-            "offset": 16784
-          },
-          "end": {
-            "line": 1,
-            "column": 16809,
-            "offset": 16809
-          }
-        }
-      },
-      {
-        "path": [
-          {
-            "value": "Statement"
-          },
-          {
-            "index": 37
-          },
-          {
-            "value": "Condition"
-          },
-          {
-            "value": "StringEquals"
-          },
-          {
-            "key": "aws:ResourceTag/ATWorkspace"
-          }
-        ],
-        "span": {
-          "start": {
-            "line": 1,
-            "column": 17357,
-            "offset": 17357
-          },
-          "end": {
-            "line": 1,
-            "column": 17386,
-            "offset": 17386
-          }
-        }
-      }
-    ]
-  },
-  {
-    "findingDetails": "Using the effect Allow with the condition key aws:ResourceTag/CreatedBy and actions for services with the following prefixes does not affect the policy: mgn. The actions for the listed service are not allowed by this statement. We recommend that you move these actions to a different statement without this condition key.",
-    "findingType": "SUGGESTION",
-    "issueCode": "ALLOW_WITH_UNSUPPORTED_TAG_CONDITION_KEY_FOR_SERVICE",
-    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-suggestion-allow-with-unsupported-tag-condition-key-for-service",
-    "locations": [
-      {
-        "path": [
-          {
-            "value": "Statement"
-          },
-          {
-            "index": 37
-          },
-          {
-            "value": "Action"
-          },
-          {
-            "index": 5
-          }
-        ],
-        "span": {
-          "start": {
-            "line": 1,
-            "column": 16784,
-            "offset": 16784
-          },
-          "end": {
-            "line": 1,
-            "column": 16809,
-            "offset": 16809
-          }
-        }
-      },
-      {
-        "path": [
-          {
-            "value": "Statement"
-          },
-          {
-            "index": 37
-          },
-          {
-            "value": "Condition"
-          },
-          {
-            "value": "StringEquals"
-          },
-          {
-            "key": "aws:ResourceTag/CreatedBy"
-          }
-        ],
-        "span": {
-          "start": {
-            "line": 1,
-            "column": 17423,
-            "offset": 17423
-          },
-          "end": {
-            "line": 1,
-            "column": 17450,
-            "offset": 17450
+            "column": 16358,
+            "offset": 16358
           }
         }
       }
@@ -1548,13 +1414,186 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 17271,
-            "offset": 17271
+            "column": 16642,
+            "offset": 16642
           },
           "end": {
             "line": 1,
-            "column": 17305,
-            "offset": 17305
+            "column": 16676,
+            "offset": 16676
+          }
+        }
+      }
+    ]
+  },
+  {
+    "findingDetails": "The Region ${aws:PrincipalTag/TargetRegion} is not valid. Update the condition value to a supported Region.",
+    "findingType": "ERROR",
+    "issueCode": "INVALID_REGION",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-error-invalid-region",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 38
+          },
+          {
+            "value": "Condition"
+          },
+          {
+            "value": "StringEquals"
+          },
+          {
+            "value": "aws:RequestedRegion"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 17104,
+            "offset": 17104
+          },
+          "end": {
+            "line": 1,
+            "column": 17138,
+            "offset": 17138
+          }
+        }
+      }
+    ]
+  },
+  {
+    "findingDetails": "Using the effect Allow with the condition key aws:ResourceTag/ATWorkspace and actions for services with the following prefixes does not affect the policy: mgn. The actions for the listed service are not allowed by this statement. We recommend that you move these actions to a different statement without this condition key.",
+    "findingType": "SUGGESTION",
+    "issueCode": "ALLOW_WITH_UNSUPPORTED_TAG_CONDITION_KEY_FOR_SERVICE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-suggestion-allow-with-unsupported-tag-condition-key-for-service",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 39
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 5
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 17550,
+            "offset": 17550
+          },
+          "end": {
+            "line": 1,
+            "column": 17575,
+            "offset": 17575
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 39
+          },
+          {
+            "value": "Condition"
+          },
+          {
+            "value": "StringEquals"
+          },
+          {
+            "key": "aws:ResourceTag/ATWorkspace"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 18123,
+            "offset": 18123
+          },
+          "end": {
+            "line": 1,
+            "column": 18152,
+            "offset": 18152
+          }
+        }
+      }
+    ]
+  },
+  {
+    "findingDetails": "Using the effect Allow with the condition key aws:ResourceTag/CreatedBy and actions for services with the following prefixes does not affect the policy: mgn. The actions for the listed service are not allowed by this statement. We recommend that you move these actions to a different statement without this condition key.",
+    "findingType": "SUGGESTION",
+    "issueCode": "ALLOW_WITH_UNSUPPORTED_TAG_CONDITION_KEY_FOR_SERVICE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-suggestion-allow-with-unsupported-tag-condition-key-for-service",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 39
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 5
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 17550,
+            "offset": 17550
+          },
+          "end": {
+            "line": 1,
+            "column": 17575,
+            "offset": 17575
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 39
+          },
+          {
+            "value": "Condition"
+          },
+          {
+            "value": "StringEquals"
+          },
+          {
+            "key": "aws:ResourceTag/CreatedBy"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 18189,
+            "offset": 18189
+          },
+          "end": {
+            "line": 1,
+            "column": 18216,
+            "offset": 18216
           }
         }
       }
@@ -1587,13 +1626,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 17889,
-            "offset": 17889
+            "column": 18037,
+            "offset": 18037
           },
           "end": {
             "line": 1,
-            "column": 17923,
-            "offset": 17923
+            "column": 18071,
+            "offset": 18071
           }
         }
       }
@@ -1626,13 +1665,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 18378,
-            "offset": 18378
+            "column": 18655,
+            "offset": 18655
           },
           "end": {
             "line": 1,
-            "column": 18412,
-            "offset": 18412
+            "column": 18689,
+            "offset": 18689
           }
         }
       }
@@ -1650,7 +1689,7 @@
             "value": "Statement"
           },
           {
-            "index": 44
+            "index": 43
           },
           {
             "value": "Condition"
@@ -1665,52 +1704,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 19398,
-            "offset": 19398
+            "column": 19144,
+            "offset": 19144
           },
           "end": {
             "line": 1,
-            "column": 19432,
-            "offset": 19432
-          }
-        }
-      }
-    ]
-  },
-  {
-    "findingDetails": "The Region ${aws:PrincipalTag/TargetRegion} is not valid. Update the condition value to a supported Region.",
-    "findingType": "ERROR",
-    "issueCode": "INVALID_REGION",
-    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-error-invalid-region",
-    "locations": [
-      {
-        "path": [
-          {
-            "value": "Statement"
-          },
-          {
-            "index": 45
-          },
-          {
-            "value": "Condition"
-          },
-          {
-            "value": "StringEquals"
-          },
-          {
-            "value": "aws:RequestedRegion"
-          }
-        ],
-        "span": {
-          "start": {
-            "line": 1,
-            "column": 20101,
-            "offset": 20101
-          },
-          "end": {
-            "line": 1,
-            "column": 20135,
-            "offset": 20135
+            "column": 19178,
+            "offset": 19178
           }
         }
       }
@@ -1743,13 +1743,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 20600,
-            "offset": 20600
+            "column": 20164,
+            "offset": 20164
           },
           "end": {
             "line": 1,
-            "column": 20634,
-            "offset": 20634
+            "column": 20198,
+            "offset": 20198
           }
         }
       }
@@ -1782,13 +1782,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 21042,
-            "offset": 21042
+            "column": 20867,
+            "offset": 20867
           },
           "end": {
             "line": 1,
-            "column": 21076,
-            "offset": 21076
+            "column": 20901,
+            "offset": 20901
           }
         }
       }
@@ -1821,13 +1821,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 21424,
-            "offset": 21424
+            "column": 21366,
+            "offset": 21366
           },
           "end": {
             "line": 1,
-            "column": 21458,
-            "offset": 21458
+            "column": 21400,
+            "offset": 21400
           }
         }
       }
@@ -1860,13 +1860,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 21773,
-            "offset": 21773
+            "column": 21808,
+            "offset": 21808
           },
           "end": {
             "line": 1,
-            "column": 21807,
-            "offset": 21807
+            "column": 21842,
+            "offset": 21842
           }
         }
       }
@@ -1899,13 +1899,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 22008,
-            "offset": 22008
+            "column": 22190,
+            "offset": 22190
           },
           "end": {
             "line": 1,
-            "column": 22042,
-            "offset": 22042
+            "column": 22224,
+            "offset": 22224
           }
         }
       }
@@ -1938,13 +1938,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 22377,
-            "offset": 22377
+            "column": 22539,
+            "offset": 22539
           },
           "end": {
             "line": 1,
-            "column": 22411,
-            "offset": 22411
+            "column": 22573,
+            "offset": 22573
           }
         }
       }
@@ -1977,13 +1977,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 22669,
-            "offset": 22669
+            "column": 22774,
+            "offset": 22774
           },
           "end": {
             "line": 1,
-            "column": 22703,
-            "offset": 22703
+            "column": 22808,
+            "offset": 22808
           }
         }
       }

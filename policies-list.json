@@ -29,12 +29,12 @@
             "PolicyId": "ANPAILL3HVNFSB6DCOWYQ",
             "Arn": "arn:aws:iam::aws:policy/ReadOnlyAccess",
             "Path": "/",
-            "DefaultVersionId": "v192",
+            "DefaultVersionId": "v193",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-02-06T18:39:48+00:00",
-            "UpdateDate": "2026-11-13T14:27:09+00:00"
+            "UpdateDate": "2026-12-09T14:47:06+00:00"
         },
         {
             "PolicyName": "AWSCloudFormationReadOnlyAccess",
@@ -701,12 +701,12 @@
             "PolicyId": "ANPAIX2T3QCXHR2OGGCTO",
             "Arn": "arn:aws:iam::aws:policy/SecurityAudit",
             "Path": "/",
-            "DefaultVersionId": "v95",
+            "DefaultVersionId": "v96",
             "AttachmentCount": 3,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-02-06T18:41:01+00:00",
-            "UpdateDate": "2026-11-13T14:07:08+00:00"
+            "UpdateDate": "2026-12-09T15:17:06+00:00"
         },
         {
             "PolicyName": "AmazonSESFullAccess",
@@ -1865,12 +1865,12 @@
             "PolicyId": "ANPAJZLOYLNHESMYOJAFU",
             "Arn": "arn:aws:iam::aws:policy/CloudWatchEventsFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v5",
+            "DefaultVersionId": "v6",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2016-01-14T18:37:08+00:00",
-            "UpdateDate": "2026-02-12T18:00:32+00:00"
+            "UpdateDate": "2026-12-08T21:17:08+00:00"
         },
         {
             "PolicyName": "AWSCertificateManagerFullAccess",
@@ -2129,12 +2129,12 @@
             "PolicyId": "ANPAID22R6XPJATWOFDK6",
             "Arn": "arn:aws:iam::aws:policy/job-function/ViewOnlyAccess",
             "Path": "/job-function/",
-            "DefaultVersionId": "v49",
+            "DefaultVersionId": "v50",
             "AttachmentCount": 1,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2016-11-10T17:20:15+00:00",
-            "UpdateDate": "2026-11-13T15:27:08+00:00"
+            "UpdateDate": "2026-12-09T15:27:07+00:00"
         },
         {
             "PolicyName": "SupportUser",
@@ -2201,12 +2201,12 @@
             "PolicyId": "ANPAIFTHXT6FFMIRT7ZEA",
             "Arn": "arn:aws:iam::aws:policy/job-function/Billing",
             "Path": "/job-function/",
-            "DefaultVersionId": "v32",
+            "DefaultVersionId": "v33",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2016-11-10T17:33:18+00:00",
-            "UpdateDate": "2026-11-20T22:07:07+00:00"
+            "UpdateDate": "2026-12-09T01:17:07+00:00"
         },
         {
             "PolicyName": "IAMUserChangePassword",
@@ -3941,12 +3941,12 @@
             "PolicyId": "ANPAI62NTGYJB446ACUEA",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/FMSServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v37",
+            "DefaultVersionId": "v38",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2018-03-28T23:01:12+00:00",
-            "UpdateDate": "2026-04-06T21:57:08+00:00"
+            "UpdateDate": "2026-12-08T23:57:07+00:00"
         },
         {
             "PolicyName": "AmazonTranscribeReadOnlyAccess",
@@ -7097,12 +7097,12 @@
             "PolicyId": "ANPAZKAPJZG4FI27MEARJ",
             "Arn": "arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess",
             "Path": "/",
-            "DefaultVersionId": "v9",
+            "DefaultVersionId": "v10",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2020-03-07T00:11:02+00:00",
-            "UpdateDate": "2024-11-20T21:08:59+00:00"
+            "UpdateDate": "2026-12-08T22:57:08+00:00"
         },
         {
             "PolicyName": "AWSApplicationAutoscalingCassandraTablePolicy",
@@ -7913,12 +7913,12 @@
             "PolicyId": "ANPAZKAPJZG4LJ3OSZ5SX",
             "Arn": "arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess",
             "Path": "/",
-            "DefaultVersionId": "v30",
+            "DefaultVersionId": "v31",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2020-08-27T20:08:51+00:00",
-            "UpdateDate": "2026-11-20T21:37:08+00:00"
+            "UpdateDate": "2026-12-09T01:17:07+00:00"
         },
         {
             "PolicyName": "ElementalActivationsReadOnlyAccess",
@@ -11789,12 +11789,12 @@
             "PolicyId": "ANPAZKAPJZG4JXY6SBQJJ",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/CloudWatchInternetMonitorServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2022-11-27T17:46:24+00:00",
-            "UpdateDate": "2023-07-20T04:46:37+00:00"
+            "UpdateDate": "2026-12-08T21:17:08+00:00"
         },
         {
             "PolicyName": "AWSWickrFullAccess",
@@ -17129,12 +17129,12 @@
             "PolicyId": "ANPAZKAPJZG4JAHPPZRBR",
             "Arn": "arn:aws:iam::aws:policy/AccountManagementFromVercel",
             "Path": "/",
-            "DefaultVersionId": "v5",
+            "DefaultVersionId": "v6",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-12-11T16:34:19+00:00",
-            "UpdateDate": "2026-10-08T13:47:08+00:00"
+            "UpdateDate": "2026-12-09T14:17:06+00:00"
         },
         {
             "PolicyName": "ConsoleFullAccessFromVercel",
@@ -17165,12 +17165,12 @@
             "PolicyId": "ANPAZKAPJZG4CVFC7PYPE",
             "Arn": "arn:aws:iam::aws:policy/AWSAccountSettingsManagementRole",
             "Path": "/",
-            "DefaultVersionId": "v12",
+            "DefaultVersionId": "v13",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-12-11T17:49:09+00:00",
-            "UpdateDate": "2026-10-29T17:37:08+00:00"
+            "UpdateDate": "2026-12-08T21:27:07+00:00"
         },
         {
             "PolicyName": "AWSUserAttributeCostAllocationPolicy",
@@ -17825,12 +17825,12 @@
             "PolicyId": "ANPAZKAPJZG4NQPHG73TS",
             "Arn": "arn:aws:iam::aws:policy/service-role/AWSApplicationMigrationFSxProxyPolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-05-31T13:12:14+00:00",
-            "UpdateDate": "2026-10-25T09:47:07+00:00"
+            "UpdateDate": "2026-12-09T08:37:07+00:00"
         },
         {
             "PolicyName": "AWSApplicationMigrationFSxProxyVPCPolicy",
@@ -18593,12 +18593,12 @@
             "PolicyId": "ANPAZKAPJZG4KVIHBDOCE",
             "Arn": "arn:aws:iam::aws:policy/AWSTransformServerMigrationAgentPolicy",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-08-06T15:27:14+00:00",
-            "UpdateDate": "2026-11-12T06:37:07+00:00"
+            "UpdateDate": "2026-12-09T07:57:06+00:00"
         },
         {
             "PolicyName": "AWSTransformNetworkMigrationAgentPolicy",
@@ -19751,6 +19751,30 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-07T18:27:07+00:00",
             "UpdateDate": "2026-12-07T18:27:07+00:00"
+        },
+        {
+            "PolicyName": "AWSEC2OrganizationsServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4H4CSPYNJT",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSEC2OrganizationsServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-08T20:07:08+00:00",
+            "UpdateDate": "2026-12-08T20:07:08+00:00"
+        },
+        {
+            "PolicyName": "AWSElasticLoadBalancingProxyBasicRole",
+            "PolicyId": "ANPAZKAPJZG4AZI3FIPUM",
+            "Arn": "arn:aws:iam::aws:policy/AWSElasticLoadBalancingProxyBasicRole",
+            "Path": "/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-09T18:07:07+00:00",
+            "UpdateDate": "2026-12-09T18:07:07+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",
