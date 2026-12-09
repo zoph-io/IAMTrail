@@ -1,0 +1,18 @@
+{
+  "detected_at": "2026-12-09T20:27:12.590Z",
+  "botocore_commit": "1cdbc0124e0ba9e1bb70557115ce003310d89e3c",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/1cdbc0124e0ba9e1bb70557115ce003310d89e3c",
+  "summary": "1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws-iso",
+      "service": "verifiedpermissions",
+      "id": "verifiedpermissions",
+      "new_regions": [
+        "us-iso-west-1"
+      ],
+      "description": "verifiedpermissions expanded to us-iso-west-1"
+    }
+  ]
+}
