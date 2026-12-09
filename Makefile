@@ -37,7 +37,7 @@ help:
 	@echo ""
 	@echo "Data (all of these run automatically; these targets are for local preview only):"
 	@echo "	action-registry - rebuild data/action-registry.json and data/policy-change-deltas.json from git history"
-	@echo "	iam-metadata - refresh data/iam-metadata.json from iam-dataset (access levels, service names)"
+	@echo "	iam-metadata - refresh data/iam-metadata.json from the AWS Service Reference + iam-dataset"
 	@echo ""
 	@echo "Content:"
 	@echo "	monthly-recap - draft the zoph.me monthly post (MONTH=YYYY-MM, default last month; OUT=../weblog/content/posts, default stdout; FORCE=1 to overwrite)"
@@ -204,7 +204,7 @@ action-registry:
 	@python3 automation/scripts/build_action_registry.py
 
 iam-metadata:
-	@echo "📚 Refreshing IAM metadata from iam-dataset..."
+	@echo "📚 Refreshing IAM metadata from the AWS Service Reference and iam-dataset..."
 	@python3 automation/scripts/build_iam_metadata.py
 ####################################################
 

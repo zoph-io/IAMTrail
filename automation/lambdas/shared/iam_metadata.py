@@ -1,7 +1,7 @@
 """Access levels and friendly service names for the notification Lambdas.
 
 The file this reads is built by automation/scripts/build_iam_metadata.py from the
-AWS Service Authorization Reference (via iam-dataset) and shipped inside the
+AWS Service Reference, merged with iam-dataset, and shipped inside the
 Lambda zip, so there is no network call and no cold-start penalty beyond parsing
 about forty kilobytes once per container.
 
@@ -85,7 +85,7 @@ def service_name(prefix):
     """The friendly name for a service prefix, or the prefix itself when unknown.
 
     Falling back to the prefix matters for discoveries: a service AWS has not
-    announced is exactly the case iam-dataset cannot know about yet.
+    announced is exactly the case the reference may not list yet.
     """
     _load()
     return _service_names.get(str(prefix).lower(), prefix)

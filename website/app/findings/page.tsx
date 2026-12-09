@@ -254,8 +254,11 @@ export default function FindingsPage() {
             catalog ({plural(pathfinding.pathsInCatalog, "path")}
             {pathfinding.catalogLastUpdated ? `, updated ${formatDay(pathfinding.catalogLastUpdated)}` : ""}
             ), open source by Datadog under Apache-2.0. Permissions management
-            follows the access levels of the AWS Service Authorization Reference,
-            through{" "}
+            follows the{" "}
+            <a href="https://docs.aws.amazon.com/service-authorization/latest/reference/service-reference.html" target="_blank" rel="noopener noreferrer" className={linkClass}>
+              AWS Service Reference
+            </a>
+            , merged with the access levels in{" "}
             <a href="https://github.com/iann0036/iam-dataset" target="_blank" rel="noopener noreferrer" className={linkClass}>
               iam-dataset
             </a>
