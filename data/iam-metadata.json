@@ -4,8 +4,8 @@
   "sourceUrl": "https://github.com/iann0036/iam-dataset",
   "sourceLicense": "MIT",
   "attribution": "Action access levels and service names from iam-dataset (Ian McKay, github.com/iann0036/iam-dataset), MIT license. Derived from the AWS Service Authorization Reference; not guaranteed current.",
-  "generatedAt": "2026-12-08T16:53:11Z",
-  "stats": {"permissionsManagementCount": 592, "serviceNameCount": 473},
+  "generatedAt": "2026-12-09T19:06:03Z",
+  "stats": {"permissionsManagementCount": 592, "serviceNameCount": 474},
   "permissionsManagement": [
     "acm-pca:createpermission",
     "acm-pca:deletepermission",
@@ -607,6 +607,7 @@
     "access-analyzer": "AWS IAM Access Analyzer",
     "account": "AWS Account Management",
     "account-access": "Account access manager",
+    "account-resolution-center": "AWS Account Resolution Center",
     "acm": "AWS Certificate Manager",
     "acm-pca": "AWS Private Certificate Authority",
     "aco-automation": "AWS Compute Optimizer Automation",
