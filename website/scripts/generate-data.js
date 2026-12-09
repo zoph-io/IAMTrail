@@ -8,6 +8,7 @@ const { generateUsageStats } = require("./generate-usage-stats");
 const wording = require("./change-wording");
 const reinventWindow = require("./reinvent-window");
 const { fetchWhatsNew } = require("./whats-new");
+const { buildActionOperations } = require("./action-operations");
 const { createRiskEngine, diffAssessments, LEVELS } = require("./policy-risk");
 
 const REPO_ROOT = path.join(__dirname, "../..");
@@ -530,6 +531,64 @@ function computeRiskChanges({ historyByPolicy, bulkDays, riskEngine, currentPoli
   }
   changes.sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   return changes;
+}
+
+const SERVICE_REFERENCE_URL = "https://servicereference.us-east-1.amazonaws.com/";
+
+/** GET and parse JSON, failing on a non-2xx and retrying transient errors. */
+async function fetchJson(url, attempts = 4) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "IAMTrail/1.0" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return await res.json();
+    } catch (error) {
+      if (attempt >= attempts) throw error;
+      await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
+    }
+  }
+}
+
+/**
+ * public/data/action-operations.json: for each archived action, the AWS API
+ * operations that need it, from the Operations block of AWS's Service Reference.
+ * Every service file is fetched, since an operation in one service can need
+ * another service's action. One failed file and the whole mapping is marked
+ * unavailable rather than shipped with a service silently missing.
+ */
+async function writeActionOperations(actions) {
+  const out = {
+    schemaVersion: 1,
+    source: "aws-service-reference",
+    sourceUrl: SERVICE_REFERENCE_URL,
+    sourceDocs:
+      "https://docs.aws.amazon.com/service-authorization/latest/reference/service-reference.html",
+    generatedAt: GENERATED_AT,
+    available: false,
+    operations: {},
+  };
+  console.log("🔎 Fetching AWS Service Reference operations...");
+  try {
+    const index = await fetchJson(SERVICE_REFERENCE_URL);
+    const entries = index.filter((e) => e && e.service && e.url);
+    const services = [];
+    for (let i = 0; i < entries.length; i += 16) {
+      const batch = entries.slice(i, i + 16);
+      const docs = await Promise.all(batch.map((e) => fetchJson(e.url)));
+      batch.forEach((e, j) => services.push({ service: e.service, document: docs[j] }));
+    }
+    out.operations = buildActionOperations(services, actions);
+    out.available = true;
+    console.log(
+      `   🔗 API operations: ${Object.keys(out.operations).length} of ${new Set(actions.map((a) => a.toLowerCase())).size} archived actions (case-insensitive) mapped from ${entries.length} services`
+    );
+  } catch (err) {
+    console.warn("⚠️  Could not build action operations:", err.message);
+  }
+  fs.writeFileSync(
+    path.join(OUTPUT_DIR, "action-operations.json"),
+    JSON.stringify(out)
+  );
 }
 
 async function generatePolicyData() {
@@ -1289,6 +1348,8 @@ async function generatePolicyData() {
     path.join(OUTPUT_DIR, "action-definitions.json"),
     JSON.stringify(actionDefinitionsOut)
   );
+
+  await writeActionOperations(Object.keys(actionsOut));
 
   // Write summary data
   const summary = {

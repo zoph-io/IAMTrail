@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookMarked, CalendarClock } from "lucide-react";
+import { BookMarked, CalendarClock, Plug } from "lucide-react";
 import {
   getActionDetail,
   getActionIndex,
@@ -14,6 +14,14 @@ import {
   getActionDefinitionsMeta,
 } from "@/lib/loadActionDefinitions";
 import type { ActionDefinitionRow } from "@/lib/loadActionDefinitions";
+import {
+  getActionOperations,
+  getActionOperationsMeta,
+} from "@/lib/loadActionOperations";
+import type {
+  ActionOperationsEntry,
+  ConditionContext,
+} from "@/lib/loadActionOperations";
 import { iamActionToSlug, iamSlugToAction } from "@/lib/actionSlug";
 import { plural } from "@/lib/changes";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
@@ -103,6 +111,130 @@ function ActionReferenceCard({ def }: { def: ActionDefinitionRow }) {
           </div>
         ) : null}
       </div>
+    </div>
+  );
+}
+
+let spellingByLower: Map<string, string> | undefined;
+
+/**
+ * The page for an action named by AWS: its exact spelling when the archive has
+ * it, else any spelling a policy used, since IAM matches names case-insensitively.
+ * The lowercase map is built once per build, not once per page.
+ */
+function actionPageHref(actions: Record<string, unknown>, name: string): string | null {
+  if (name in actions) return `/actions/${iamActionToSlug(name)}`;
+  if (!spellingByLower) {
+    spellingByLower = new Map();
+    for (const spelling of Object.keys(actions)) {
+      const lower = spelling.toLowerCase();
+      if (!spellingByLower.has(lower)) spellingByLower.set(lower, spelling);
+    }
+  }
+  const spelling = spellingByLower.get(name.toLowerCase());
+  return spelling ? `/actions/${iamActionToSlug(spelling)}` : null;
+}
+
+function contextLabel(context: ConditionContext): string {
+  return Object.entries(context)
+    .map(([key, values]) => `${key} = ${values.join(" | ")}`)
+    .join(", ");
+}
+
+/**
+ * The AWS API calls that need this action, from the mapping AWS publishes in its
+ * Service Reference. Each row names the operation, its boto3 call, the condition
+ * under which it needs the action, and the other actions the same call needs.
+ */
+function ApiOperationsCard({
+  entry,
+  sourceDocs,
+  pageFor,
+}: {
+  entry: ActionOperationsEntry | null;
+  sourceDocs: string;
+  pageFor: (action: string) => string | null;
+}) {
+  return (
+    <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden">
+      <div className="px-5 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center gap-2">
+        <Plug className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
+        <h2 className="text-sm font-semibold font-mono uppercase tracking-wider text-zinc-900 dark:text-white">
+          API operations that need it
+        </h2>
+        <a
+          href={sourceDocs}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 hover:text-red-600 dark:hover:text-red-400 ml-auto"
+        >
+          AWS Service Reference
+        </a>
+      </div>
+      {entry === null ? (
+        <p className="px-5 py-4 text-sm text-zinc-500 dark:text-zinc-400">
+          AWS maps no API operation to this action. It may be used only from
+          the console or only to grant access, or AWS has not mapped this
+          service yet.
+        </p>
+      ) : (
+        <>
+          <ul className="divide-y divide-zinc-100 dark:divide-zinc-800 max-h-[32rem] overflow-y-auto">
+            {entry.operations.map((op) => (
+              <li key={`${op.service}:${op.operation}`} className="px-5 py-3 space-y-1">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-sm font-mono font-semibold text-zinc-900 dark:text-white">
+                    {op.operation}
+                  </span>
+                  {op.sdk.map((s) => (
+                    <code
+                      key={`${s.package}:${s.client}.${s.method}`}
+                      className="text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 px-1 rounded"
+                    >
+                      {s.client}.{s.method}
+                    </code>
+                  ))}
+                </div>
+                {op.context ? (
+                  <p className="text-xs font-mono text-amber-700 dark:text-amber-300">
+                    when {contextLabel(op.context)}
+                  </p>
+                ) : null}
+                {op.alsoRequires.length > 0 ? (
+                  <p className="text-xs font-mono text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    also needs{" "}
+                    {op.alsoRequires.map((other, i) => {
+                      const href = pageFor(other.action);
+                      return (
+                        <span key={`${other.action}:${i}`}>
+                          {i > 0 ? ", " : null}
+                          {href ? (
+                            <Link
+                              href={href}
+                              className="text-zinc-700 dark:text-zinc-300 hover:text-red-600 dark:hover:text-red-400"
+                            >
+                              {other.action}
+                            </Link>
+                          ) : (
+                            other.action
+                          )}
+                          {other.context ? ` (when ${contextLabel(other.context)})` : null}
+                        </span>
+                      );
+                    })}
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+          <p className="px-5 py-2 border-t border-zinc-100 dark:border-zinc-800 text-[10px] font-mono text-zinc-500 dark:text-zinc-400">
+            {entry.total > entry.operations.length
+              ? `First ${entry.operations.length} of ${entry.total} operations, this service's first. `
+              : null}
+            Mapping published by AWS, refreshed on every deploy.
+          </p>
+        </>
+      )}
     </div>
   );
 }
@@ -351,6 +483,9 @@ export default async function ActionDetailPage(props: {
   const idx = getActionIndex();
   const sarDef = getActionDefinition(action);
   const defsMeta = getActionDefinitionsMeta();
+  const operations = getActionOperations(action);
+  const operationsMeta = getActionOperationsMeta();
+  const pageFor = (name: string) => actionPageHref(idx.actions, name);
   const serviceSighting = getServiceFirstSighting(action);
   const allowN = detail.actionAllowPolicies.length;
   const denyN = detail.actionDenyPolicies.length;
@@ -481,6 +616,14 @@ export default async function ActionDetailPage(props: {
       ) : null}
 
       {sarDef ? <ActionReferenceCard def={sarDef} /> : null}
+
+      {operations !== undefined && operationsMeta ? (
+        <ApiOperationsCard
+          entry={operations}
+          sourceDocs={operationsMeta.sourceDocs}
+          pageFor={pageFor}
+        />
+      ) : null}
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden">
