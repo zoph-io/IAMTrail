@@ -106,8 +106,15 @@ export default async function Home() {
   }
 
   const { stats } = summaryData;
+  // The banner promotes the season only until the conference ends; the
+  // season page keeps collecting through December 31 without it.
+  const today = reinvent.generatedAt.slice(0, 10);
   const season = reinvent.currentYear
-    ? reinvent.editions.find((edition) => edition.year === reinvent.currentYear)
+    ? reinvent.editions.find(
+        (edition) =>
+          edition.year === reinvent.currentYear &&
+          (!edition.conference || today <= edition.conference.ends),
+      )
     : null;
   const pre = season ? preReinventionPosts(season) : null;
   const services: DiscoveredService[] = (discoveries?.services ?? []).slice(0, MAX_SERVICES);
