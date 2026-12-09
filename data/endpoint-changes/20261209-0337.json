@@ -1,0 +1,15 @@
+{
+  "detected_at": "2026-12-09T03:37:22.514Z",
+  "botocore_commit": "37ab25c23e838200101ee5b7f7f4551569fce6f9",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/37ab25c23e838200101ee5b7f7f4551569fce6f9",
+  "summary": "1 new service",
+  "changes": [
+    {
+      "type": "new_service",
+      "partition": "aws",
+      "id": "startups",
+      "description": "startups (1 endpoint)",
+      "endpoint_count": 1
+    }
+  ]
+}
