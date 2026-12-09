@@ -668,34 +668,51 @@ export default async function ActionDetailPage(props: {
         </div>
       </div>
 
-      {defsMeta ? (
-        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-5 py-4">
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-            Thanks to{" "}
-            <a
-              href="https://github.com/iann0036"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-red-600 dark:text-red-400 font-medium hover:underline"
-            >
-              Ian McKay
-            </a>{" "}
-            for{" "}
-            <a
-              href={defsMeta.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-red-600 dark:text-red-400 font-medium hover:underline"
-            >
-              iam-dataset
-            </a>{" "}
-            ({defsMeta.sourceLicense}), structured data derived from the AWS
-            Service Authorization Reference. Not maintained by AWS and not
-            guaranteed current. IAMTrail&apos;s managed policy archive is
-            separate.
-          </p>
-          <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-500 mt-2">
-            Definitions bundle regenerated on every deploy
+      {defsMeta || operationsMeta ? (
+        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-5 py-4 space-y-2">
+          {operationsMeta ? (
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              API operations come from the{" "}
+              <a
+                href={operationsMeta.sourceDocs}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-600 dark:text-red-400 font-medium hover:underline"
+              >
+                AWS Service Reference
+              </a>
+              , the machine-readable Service Authorization Reference published
+              by AWS.
+            </p>
+          ) : null}
+          {defsMeta ? (
+            <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              The action reference (description, access level, resource types)
+              comes from{" "}
+              <a
+                href={defsMeta.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-600 dark:text-red-400 font-medium hover:underline"
+              >
+                iam-dataset
+              </a>{" "}
+              ({defsMeta.sourceLicense}), thanks to{" "}
+              <a
+                href="https://github.com/iann0036"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-red-600 dark:text-red-400 font-medium hover:underline"
+              >
+                Ian McKay
+              </a>
+              . It structures the same reference, is not maintained by AWS, and
+              can lag it.
+            </p>
+          ) : null}
+          <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-500">
+            Both refreshed on every deploy. IAMTrail&apos;s managed policy
+            archive is separate.
           </p>
         </div>
       ) : null}

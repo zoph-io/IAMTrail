@@ -303,9 +303,26 @@ export default function AboutPage() {
                 AWS documentation and is not an official AWS product.
               </p>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                The API operations listed on action pages, the service prefixes
+                used to date new AWS services, and permissions-management access
+                levels come from the{" "}
+                <a
+                  href="https://docs.aws.amazon.com/service-authorization/latest/reference/service-reference.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-600 dark:text-red-400 hover:underline font-medium"
+                >
+                  AWS Service Reference
+                </a>
+                , the machine-readable Service Authorization Reference published
+                by AWS. Permissions management also counts the actions
+                iam-dataset classes that way, since AWS&apos;s flag leaves out
+                some, such as iam:PassRole.
+              </p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
                 IAMTrail&apos;s own policy archive (Git history, diffs, and
-                validation) is independent. The iam-dataset material is
-                supplementary context on action pages only.
+                validation) is independent of both. They are supplementary
+                context only.
               </p>
             </div>
           </div>
