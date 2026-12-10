@@ -67,6 +67,7 @@
                         "ec2:DescribeImages",
                         "ec2:DescribeInstances",
                         "ec2:DescribeInstanceAttribute",
+                        "ec2:DescribeInstanceCreditSpecifications",
                         "ec2:DescribeInternetGateways",
                         "ec2:DescribeKeyPairs",
                         "ec2:DescribeLaunchTemplates",
@@ -255,8 +256,8 @@
                 }
             ]
         },
-        "VersionId": "v1",
+        "VersionId": "v2",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-06-17T22:57:15+00:00"
+        "CreateDate": "2026-12-10T19:27:07+00:00"
     }
 }
