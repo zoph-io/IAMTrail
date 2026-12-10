@@ -250,10 +250,14 @@ critical=$(curl -s --compressed ${BASE}/risk.json \\
 
         <div>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Watch only the policies you actually have attached:
+            Watch only the AWS managed policies you actually have attached
+            (your own customer-managed policies are not in the archive, so they
+            are filtered out by ARN):
           </p>
           <Snippet>{`aws iam list-attached-role-policies --role-name my-role \\
-  | jq -r '.AttachedPolicies[].PolicyName' \\
+  | jq -r '.AttachedPolicies[]
+      | select(.PolicyArn | contains(":iam::aws:policy/"))
+      | .PolicyName' \\
   | while read -r name; do
       curl -s --compressed "${BASE}/policies/\${name}.json" \\
         | jq -r '"\\(.name) \\(.versionId) last changed \\(.lastModified)"'
