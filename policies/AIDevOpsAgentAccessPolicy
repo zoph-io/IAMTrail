@@ -673,14 +673,19 @@
                         "network-firewall:Describe*",
                         "network-firewall:List*",
                         "networkflowmonitor:GetMonitor",
+                        "networkflowmonitor:GetMonitorScopeSuggestions",
+                        "networkflowmonitor:GetPerformanceMonitor",
                         "networkflowmonitor:GetQueryResultsMonitorTopContributors",
+                        "networkflowmonitor:GetQueryResultsPerformanceMonitor",
                         "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributors",
                         "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributorsData",
                         "networkflowmonitor:GetQueryStatusMonitorTopContributors",
+                        "networkflowmonitor:GetQueryStatusPerformanceMonitor",
                         "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributors",
                         "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributorsData",
                         "networkflowmonitor:GetScope",
                         "networkflowmonitor:ListMonitors",
+                        "networkflowmonitor:ListPerformanceMonitors",
                         "networkflowmonitor:ListScopes",
                         "networkflowmonitor:ListTagsForResource",
                         "networkmanager:Describe*",
@@ -1071,8 +1076,8 @@
                 }
             ]
         },
-        "VersionId": "v17",
+        "VersionId": "v18",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-30T20:27:07+00:00"
+        "CreateDate": "2026-12-10T19:07:07+00:00"
     }
 }
