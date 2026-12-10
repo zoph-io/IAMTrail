@@ -879,6 +879,35 @@
                     }
                 },
                 {
+                    "Sid": "KmsDecryptForIdentityCenterCMK",
+                    "Effect": "Allow",
+                    "Action": "kms:Decrypt",
+                    "Resource": "arn:aws:kms:*:*:key/*",
+                    "Condition": {
+                        "ForAnyValue:StringEquals": {
+                            "kms:EncryptionContextKeys": [
+                                "aws:sso:instance-arn"
+                            ]
+                        },
+                        "StringLike": {
+                            "kms:ViaService": "sso.*.amazonaws.com"
+                        }
+                    }
+                },
+                {
+                    "Sid": "IdentityCenterRegionValidation",
+                    "Effect": "Allow",
+                    "Action": "sso:ListRegions",
+                    "Resource": "arn:aws:sso:::instance/*",
+                    "Condition": {
+                        "ForAnyValue:StringEquals": {
+                            "aws:CalledVia": [
+                                "cloudwatch.amazonaws.com"
+                            ]
+                        }
+                    }
+                },
+                {
                     "Sid": "SnsTopicDiscoveryForAlerts",
                     "Effect": "Allow",
                     "Action": "sns:ListTopics",
@@ -1049,8 +1078,8 @@
                 }
             ]
         },
-        "VersionId": "v6",
+        "VersionId": "v7",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-25T19:47:07+00:00"
+        "CreateDate": "2026-12-10T20:47:07+00:00"
     }
 }
