@@ -1,6 +1,6 @@
 [
   {
-    "findingDetails": "The 29372 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
+    "findingDetails": "The 29617 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
     "findingType": "WARNING",
     "issueCode": "POLICY_SIZE_EXCEEDS_IDENTITY_POLICY_QUOTA",
     "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-general-warning-policy-size-exceeds-identity-policy-quota",
@@ -15,8 +15,8 @@
           },
           "end": {
             "line": 1,
-            "column": 30435,
-            "offset": 30435
+            "column": 30685,
+            "offset": 30685
           }
         }
       }
@@ -46,13 +46,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29465,
-            "offset": 29465
+            "column": 29715,
+            "offset": 29715
           },
           "end": {
             "line": 1,
-            "column": 29500,
-            "offset": 29500
+            "column": 29750,
+            "offset": 29750
           }
         }
       },
@@ -74,13 +74,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29502,
-            "offset": 29502
+            "column": 29752,
+            "offset": 29752
           },
           "end": {
             "line": 1,
-            "column": 29549,
-            "offset": 29549
+            "column": 29799,
+            "offset": 29799
           }
         }
       },
@@ -102,13 +102,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29551,
-            "offset": 29551
+            "column": 29801,
+            "offset": 29801
           },
           "end": {
             "line": 1,
-            "column": 29600,
-            "offset": 29600
+            "column": 29850,
+            "offset": 29850
           }
         }
       },
@@ -130,13 +130,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29602,
-            "offset": 29602
+            "column": 29852,
+            "offset": 29852
           },
           "end": {
             "line": 1,
-            "column": 29672,
-            "offset": 29672
+            "column": 29922,
+            "offset": 29922
           }
         }
       },
@@ -158,13 +158,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29674,
-            "offset": 29674
+            "column": 29924,
+            "offset": 29924
           },
           "end": {
             "line": 1,
-            "column": 29746,
-            "offset": 29746
+            "column": 29996,
+            "offset": 29996
           }
         }
       },
@@ -186,13 +186,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29748,
-            "offset": 29748
+            "column": 29998,
+            "offset": 29998
           },
           "end": {
             "line": 1,
-            "column": 29790,
-            "offset": 29790
+            "column": 30040,
+            "offset": 30040
           }
         }
       },
@@ -214,13 +214,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29792,
-            "offset": 29792
+            "column": 30042,
+            "offset": 30042
           },
           "end": {
             "line": 1,
-            "column": 29836,
-            "offset": 29836
+            "column": 30086,
+            "offset": 30086
           }
         }
       }
@@ -250,13 +250,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29869,
-            "offset": 29869
+            "column": 30119,
+            "offset": 30119
           },
           "end": {
             "line": 1,
-            "column": 29900,
-            "offset": 29900
+            "column": 30150,
+            "offset": 30150
           }
         }
       },
@@ -278,13 +278,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29902,
-            "offset": 29902
+            "column": 30152,
+            "offset": 30152
           },
           "end": {
             "line": 1,
-            "column": 29945,
-            "offset": 29945
+            "column": 30195,
+            "offset": 30195
           }
         }
       },
@@ -306,13 +306,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29947,
-            "offset": 29947
+            "column": 30197,
+            "offset": 30197
           },
           "end": {
             "line": 1,
-            "column": 29992,
-            "offset": 29992
+            "column": 30242,
+            "offset": 30242
           }
         }
       },
@@ -334,13 +334,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 29994,
-            "offset": 29994
+            "column": 30244,
+            "offset": 30244
           },
           "end": {
             "line": 1,
-            "column": 30038,
-            "offset": 30038
+            "column": 30288,
+            "offset": 30288
           }
         }
       },
@@ -362,13 +362,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 30040,
-            "offset": 30040
+            "column": 30290,
+            "offset": 30290
           },
           "end": {
             "line": 1,
-            "column": 30086,
-            "offset": 30086
+            "column": 30336,
+            "offset": 30336
           }
         }
       },
@@ -390,13 +390,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 30088,
-            "offset": 30088
+            "column": 30338,
+            "offset": 30338
           },
           "end": {
             "line": 1,
-            "column": 30126,
-            "offset": 30126
+            "column": 30376,
+            "offset": 30376
           }
         }
       },
@@ -418,13 +418,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 30128,
-            "offset": 30128
+            "column": 30378,
+            "offset": 30378
           },
           "end": {
             "line": 1,
-            "column": 30168,
-            "offset": 30168
+            "column": 30418,
+            "offset": 30418
           }
         }
       }
