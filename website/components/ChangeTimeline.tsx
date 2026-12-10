@@ -65,7 +65,12 @@ export default function ChangeTimeline({
       if (!q) return true;
       if (c.policyName.toLowerCase().includes(q)) return true;
       if (c.services.some((s) => s.includes(q))) return true;
-      return [...c.actionsAdded, ...c.actionsRemoved].some((a) =>
+      return [
+        ...c.actionsAdded,
+        ...c.actionsRemoved,
+        ...(c.patternsAdded ?? []),
+        ...(c.patternsRemoved ?? []),
+      ].some((a) =>
         a.toLowerCase().includes(q)
       );
     });

@@ -97,6 +97,34 @@ def literal_actions(doc):
     return found
 
 
+def pattern_labels(doc):
+    """Every wildcard pattern a policy document grants or denies, labelled.
+
+    literal_actions leaves wildcards out, which is right for first sightings but
+    hid changes like AWS narrowing ReadOnlyAccess's gamelift:Get* to a single
+    action: four actions stopped being granted and the change read "0 removed".
+    Labels mirror _action_labels in automation/lambdas/shared/policy_diff.py
+    ("Deny s3:*", "NotAction iam:*"), so every channel names a pattern alike.
+    """
+    found = set()
+    for stmt in statements(doc):
+        deny = stmt.get("Effect") == "Deny"
+        for key in ("Action", "NotAction"):
+            values = stmt.get(key)
+            if isinstance(values, str):
+                values = [values]
+            if not isinstance(values, list):
+                continue
+            for value in values:
+                if not isinstance(value, str) or not value or is_literal_action(value):
+                    continue
+                if "*" not in value and "?" not in value:
+                    continue
+                label = value if key == "Action" else f"NotAction {value}"
+                found.add(f"Deny {label}" if deny else label)
+    return found
+
+
 def version_id(doc):
     """The PolicyVersion VersionId, e.g. "v17", or "" when the shape is unexpected."""
     if not isinstance(doc, dict):
@@ -197,6 +225,8 @@ def build():
     # The action set each path carried the last time it was seen, which is what
     # turns a snapshot replay into a stream of diffs.
     previous = {}
+    # Same, for wildcard patterns, kept apart so action counts stay literal.
+    previous_patterns = {}
 
     blob_pairs = [(sha, when, path) for sha, when, status, path in pairs if status != "D"]
     stream = read_blobs(blob_pairs)
@@ -210,6 +240,7 @@ def build():
 
         if status == "D":
             gone = previous.pop(path, {})
+            gone_patterns = previous_patterns.pop(path, {})
             deltas.append({
                 "sha": sha,
                 "date": seen_at,
@@ -218,6 +249,8 @@ def build():
                 "versionId": "",
                 "actionsAdded": [],
                 "actionsRemoved": sorted(gone.values()),
+                "patternsAdded": [],
+                "patternsRemoved": sorted(gone_patterns.values()),
                 "newActions": [],
                 "newServicePrefixes": [],
             })
@@ -262,6 +295,10 @@ def build():
         current = {a.lower(): a for a in actions}
         added, removed = _delta(previous.get(path, {}), current)
         previous[path] = current
+
+        patterns = {p.lower(): p for p in sorted(pattern_labels(doc))}
+        patterns_added, patterns_removed = _delta(previous_patterns.get(path, {}), patterns)
+        previous_patterns[path] = patterns
         deltas.append({
             "sha": sha,
             "date": seen_at,
@@ -270,6 +307,8 @@ def build():
             "versionId": version_id(doc),
             "actionsAdded": added,
             "actionsRemoved": removed,
+            "patternsAdded": patterns_added,
+            "patternsRemoved": patterns_removed,
             "newActions": new_actions,
             "newServicePrefixes": new_prefixes,
         })

@@ -2179,6 +2179,8 @@ function describePolicyChange(policyName, delta, meta) {
 
   const added = delta.actionsAdded || [];
   const removed = delta.actionsRemoved || [];
+  const patternsAdded = delta.patternsAdded || [];
+  const patternsRemoved = delta.patternsRemoved || [];
   const escalations = added.filter((a) =>
     meta.permissionsManagement.has(a.toLowerCase())
   );
@@ -2186,7 +2188,9 @@ function describePolicyChange(policyName, delta, meta) {
 
   const version = delta.versionId ? ` (${escapeXml(delta.versionId)})` : "";
   const lead = `${escapeXml(
-    wording.sentence(wording.actionDeltaPhrase(added, removed))
+    wording.sentence(
+      wording.actionDeltaPhrase(added, removed, patternsAdded, patternsRemoved)
+    )
   )} in ${name}${version}.`;
 
   if (delta.newServicePrefixes && delta.newServicePrefixes.length) {
@@ -2223,6 +2227,12 @@ function describePolicyChange(policyName, delta, meta) {
   }
   if (removed.length) {
     blocks.push(`Actions removed: ${listActions(removed)}`);
+  }
+  if (patternsAdded.length) {
+    blocks.push(`Wildcard patterns added: ${escapeXml(patternsAdded.join(", "))}`);
+  }
+  if (patternsRemoved.length) {
+    blocks.push(`Wildcard patterns removed: ${escapeXml(patternsRemoved.join(", "))}`);
   }
 
   return { lead, details: blocks };
@@ -2301,7 +2311,9 @@ function policyChangeTitle(policyName, delta, meta) {
   const suffix = delta.versionId ? ` (${delta.versionId})` : "";
   const lead = `${policyName}: ${wording.actionDeltaPhrase(
     delta.actionsAdded,
-    delta.actionsRemoved
+    delta.actionsRemoved,
+    delta.patternsAdded,
+    delta.patternsRemoved
   )}${suffix}`;
   if (!escalations.length) return lead;
   return `${lead}. ${wording.sentence(
@@ -2327,6 +2339,8 @@ function normalizeDelta(delta, meta) {
 
   const added = delta.actionsAdded || [];
   const removed = delta.actionsRemoved || [];
+  const patternsAdded = delta.patternsAdded || [];
+  const patternsRemoved = delta.patternsRemoved || [];
   const prefixes = delta.newServicePrefixes || [];
 
   // An action that is new only because its whole service prefix is new is
@@ -2335,8 +2349,18 @@ function normalizeDelta(delta, meta) {
     (a) => !prefixes.includes(a.split(":", 1)[0].toLowerCase())
   );
 
+  // A pattern's label can lead with "Deny " or "NotAction ", and a bare "*"
+  // names no service.
+  const patternServices = [...patternsAdded, ...patternsRemoved]
+    .map((p) => p.split(" ").pop())
+    .filter((p) => p.includes(":"))
+    .map((p) => p.split(":", 1)[0].toLowerCase())
+    .filter((p) => !/[*?]/.test(p));
   const services = [
-    ...new Set([...added, ...removed].map((a) => a.split(":", 1)[0].toLowerCase())),
+    ...new Set([
+      ...[...added, ...removed].map((a) => a.split(":", 1)[0].toLowerCase()),
+      ...patternServices,
+    ]),
   ].sort();
 
   const permissionsManagement = added.filter((a) =>
@@ -2347,7 +2371,7 @@ function normalizeDelta(delta, meta) {
   // page, the API and the feed all read the same words out of change-wording.js
   // instead of each growing its own way of saying the same thing.
   const phrases = {
-    summary: wording.actionDeltaPhrase(added, removed),
+    summary: wording.actionDeltaPhrase(added, removed, patternsAdded, patternsRemoved),
     newService: prefixes.length
       ? wording.sentence(wording.newServicePhrase(prefixes))
       : "",
@@ -2370,6 +2394,8 @@ function normalizeDelta(delta, meta) {
     phrases,
     actionsAdded: added,
     actionsRemoved: removed,
+    patternsAdded,
+    patternsRemoved,
     newActions,
     newServicePrefixes: prefixes,
     permissionsManagement,

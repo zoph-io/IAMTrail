@@ -44,6 +44,16 @@ function ActionList({ actions }: { actions: string[] }) {
   );
 }
 
+/** Wildcard patterns have no action page of their own, so they are plain text. */
+function PatternList({ label, patterns }: { label: string; patterns: string[] }) {
+  return (
+    <span className="font-mono text-xs break-all">
+      <span className="text-zinc-500 dark:text-zinc-400">{label}: </span>
+      {patterns.join(", ")}
+    </span>
+  );
+}
+
 function Callout({
   tone,
   title,
@@ -90,8 +100,14 @@ export default function ChangeCard({
   const [expanded, setExpanded] = useState(false);
   const badge = STATUS_BADGE[change.status] || STATUS_BADGE.modified;
   const { phrases } = change;
+  // Older changes.json files predate the pattern fields.
+  const patternsAdded = change.patternsAdded ?? [];
+  const patternsRemoved = change.patternsRemoved ?? [];
   const hasActionLists =
-    change.actionsAdded.length > 0 || change.actionsRemoved.length > 0;
+    change.actionsAdded.length > 0 ||
+    change.actionsRemoved.length > 0 ||
+    patternsAdded.length > 0 ||
+    patternsRemoved.length > 0;
 
   return (
     <div className="px-5 py-4">
@@ -193,6 +209,22 @@ export default function ChangeCard({
                   <Minus className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-red-600 dark:text-red-400" />
                   <div className="text-zinc-700 dark:text-zinc-300">
                     <ActionList actions={change.actionsRemoved} />
+                  </div>
+                </div>
+              ) : null}
+              {patternsAdded.length > 0 ? (
+                <div className="flex items-start gap-2">
+                  <Plus className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <div className="text-zinc-700 dark:text-zinc-300">
+                    <PatternList label="wildcard" patterns={patternsAdded} />
+                  </div>
+                </div>
+              ) : null}
+              {patternsRemoved.length > 0 ? (
+                <div className="flex items-start gap-2">
+                  <Minus className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-red-600 dark:text-red-400" />
+                  <div className="text-zinc-700 dark:text-zinc-300">
+                    <PatternList label="wildcard" patterns={patternsRemoved} />
                   </div>
                 </div>
               ) : null}

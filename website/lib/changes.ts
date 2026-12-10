@@ -30,6 +30,9 @@ export type PolicyChange = {
   phrases: ChangePhrases;
   actionsAdded: string[];
   actionsRemoved: string[];
+  /** Wildcard patterns, labelled "Deny s3:*" or "NotAction iam:*" where it applies. */
+  patternsAdded: string[];
+  patternsRemoved: string[];
   newActions: string[];
   newServicePrefixes: string[];
   permissionsManagement: string[];

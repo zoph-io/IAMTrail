@@ -45,19 +45,32 @@ function newServicePhrase(prefixes) {
     : `${prefixes.length} new AWS services`;
 }
 
+function countPhrase(added, removed, noun) {
+  const a = added ? added.length : 0;
+  const r = removed ? removed.length : 0;
+  if (a && r) return `${plural(a, noun)} added, ${r} removed`;
+  if (a) return `${plural(a, noun)} added`;
+  if (r) return `${plural(r, noun)} removed`;
+  return "";
+}
+
 /**
  * "3 actions added, 1 removed", or how a change with no action delta reads.
  *
  * AWS reissues a policy version for a Resource or Condition edit far more often
  * than for a permission change, so the no-delta wording is the common case and
  * has to say something truthful rather than imply nothing happened.
+ *
+ * Wildcard patterns are counted apart from actions: when AWS narrowed
+ * ReadOnlyAccess's gamelift:Get* to one action, four actions stopped being
+ * granted, and "scope changed, no action added or removed" said the opposite.
  */
-function actionDeltaPhrase(added, removed) {
-  const a = added ? added.length : 0;
-  const r = removed ? removed.length : 0;
-  if (a && r) return `${plural(a, "action")} added, ${r} removed`;
-  if (a) return `${plural(a, "action")} added`;
-  if (r) return `${plural(r, "action")} removed`;
+function actionDeltaPhrase(added, removed, patternsAdded, patternsRemoved) {
+  const parts = [
+    countPhrase(added, removed, "action"),
+    countPhrase(patternsAdded, patternsRemoved, "wildcard pattern"),
+  ].filter(Boolean);
+  if (parts.length) return parts.join(", ");
   return "scope changed, no action added or removed";
 }
 
