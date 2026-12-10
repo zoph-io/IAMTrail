@@ -64,7 +64,9 @@
                     "Condition": {
                         "StringEquals": {
                             "iam:PassedToService": [
-                                "config.amazonaws.com"
+                                "config.amazonaws.com",
+                                "config.c2s.ic.gov",
+                                "config.amazonaws.com.cn"
                             ]
                         }
                     }
@@ -100,8 +102,8 @@
                 }
             ]
         },
-        "VersionId": "v2",
+        "VersionId": "v3",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-07-14T22:42:17+00:00"
+        "CreateDate": "2026-12-10T22:27:07+00:00"
     }
 }
