@@ -104,7 +104,10 @@
                         "support:DescribeCases",
                         "support:DescribeServices",
                         "support:InitiateChatForCase",
-                        "support:DescribeSupportLevel"
+                        "support:DescribeSupportLevel",
+                        "support:CreateCase",
+                        "support:AddCommunicationToCase",
+                        "support:DescribeSupportedLanguages"
                     ],
                     "Resource": "*",
                     "Condition": {
@@ -142,8 +145,8 @@
                 }
             ]
         },
-        "VersionId": "v13",
+        "VersionId": "v14",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-11T18:07:08+00:00"
+        "CreateDate": "2026-12-10T19:17:07+00:00"
     }
 }
