@@ -3821,6 +3821,261 @@
     "cloud": "aws"
   },
   {
+    "id": "bedrock-008",
+    "name": "bedrock-agentcore:InvokeAgentRuntimeCommandShell",
+    "category": "existing-passrole",
+    "services": [
+      "bedrock-agentcore"
+    ],
+    "permissions": {
+      "required": [
+        {
+          "permission": "bedrock-agentcore:InvokeAgentRuntimeCommandShell",
+          "resourceConstraints": "Target runtime ARN must be in the Resource section and must use IAM as its Inbound Auth type"
+        }
+      ],
+      "additional": [
+        {
+          "permission": "bedrock-agentcore:ListAgentRuntimes",
+          "resourceConstraints": "Discover existing runtimes to target"
+        },
+        {
+          "permission": "bedrock-agentcore:GetAgentRuntime",
+          "resourceConstraints": "Confirm the execution role ARN and Inbound Auth type of the target runtime"
+        }
+      ]
+    },
+    "description": "A principal with `bedrock-agentcore:InvokeAgentRuntimeCommandShell` can open a persistent interactive WebSocket shell session as root inside the Firecracker microVM of an existing AgentCore Runtime, bypassing the agent process, model, and guardrails entirely. The shell uses a binary framing protocol over WebSocket with channel prefixes for stdin, PTY output, diagnostics, status, resize, heartbeat, and close. From within the shell, the attacker reads the execution role temporary credentials from the MicroVM Metadata Service (MMDS) at 169.254.169.254, granting the full permissions of the role already attached to the runtime. Unlike `bedrock-agentcore:InvokeAgentRuntimeCommand` (bedrock-004), which executes a single synchronous command via POST, this opens a full PTY that persists for up to one hour and can be reconnected, making it both a credential exfiltration vector and a persistent foothold inside the microVM. This path does not require `iam:PassRole` because the role is already attached to the existing resource. Only runtimes using IAM as their Inbound Auth type are affected; runtimes configured to use JWT reject the connection. The runtime must have been created or redeployed after June 5, 2026, when CommandShell support was added.",
+    "prerequisites": {
+      "admin": [
+        "An AgentCore Runtime must exist with an IAM execution role attached",
+        "The runtime must use IAM as its Inbound Auth type (runtimes configured to use JWT reject InvokeAgentRuntimeCommandShell)",
+        "The runtime must have been created or redeployed after June 5, 2026, when the CommandShell endpoint was added",
+        "The execution role must have administrative permissions (e.g., AdministratorAccess or an equivalent custom policy)"
+      ],
+      "lateral": [
+        "An AgentCore Runtime must exist with an IAM execution role attached",
+        "The runtime must use IAM as its Inbound Auth type",
+        "The runtime must have been created or redeployed after June 5, 2026"
+      ]
+    },
+    "exploitationSteps": {
+      "awscli": [
+        {
+          "step": 1,
+          "command": "aws bedrock-agentcore list-agent-runtimes\n",
+          "description": "List existing runtimes to find targets with privileged execution roles"
+        },
+        {
+          "step": 2,
+          "command": "aws bedrock-agentcore get-agent-runtime --agent-runtime-id $RUNTIME_ARN",
+          "description": "Check the runtime's execution role ARN and Inbound Auth type to confirm it is exploitable"
+        },
+        {
+          "step": 3,
+          "command": "# Connect to the WebSocket shell endpoint:\n# wss://bedrock-agentcore.<region>.amazonaws.com/runtimes/<url-encoded-runtime-arn>/ws/shells\n# with SigV4-signed upgrade request and X-Bedrock-AgentCore-Session-Id header (>= 33 chars)\n#\n# Send a binary frame with 0x00 (stdin) channel prefix containing the MMDS credential extraction command:\nTOKEN=$(curl -s -X PUT \"http://169.254.169.254/latest/api/token\" \\\n  -H \"X-aws-ec2-metadata-token-ttl-seconds: 21600\") \\\n  && ROLE=$(curl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/) \\\n  && curl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/$ROLE\n#\n# Read the credential JSON from 0x01 (PTY output) frames\n",
+          "description": "Open a WebSocket shell session on the runtime via InvokeAgentRuntimeCommandShell and send a stdin command to extract the execution role credentials from MMDS. The shell uses binary frames with a one-byte channel prefix (0x00 for stdin, 0x01 for PTY output). The connection requires SigV4 auth and a session ID header of at least 33 characters"
+        },
+        {
+          "step": 4,
+          "command": "export AWS_ACCESS_KEY_ID=<AccessKeyId from step 3>\nexport AWS_SECRET_ACCESS_KEY=<SecretAccessKey from step 3>\nexport AWS_SESSION_TOKEN=<Token from step 3>\naws sts get-caller-identity\n",
+          "description": "Export the credentials extracted from the PTY output frames and verify the assumed identity"
+        }
+      ]
+    },
+    "recommendation": "Restrict `bedrock-agentcore:InvokeAgentRuntimeCommandShell` using resource-level constraints, and treat it as a persistent root shell gate on the runtime microVM \u2014 more dangerous than the single-command `InvokeAgentRuntimeCommand` because the WebSocket session persists for up to an hour and can be reconnected.\n\n```json\n{\n  \"Effect\": \"Allow\",\n  \"Action\": \"bedrock-agentcore:InvokeAgentRuntimeCommandShell\",\n  \"Resource\": \"arn:aws:bedrock-agentcore:REGION:ACCOUNT_ID:runtimes/SpecificRuntime\"\n}\n```\n\nIn AWS Organizations, deny the permission org-wide except for an approved allowlist with an SCP:\n\n```json\n{\n  \"Effect\": \"Deny\",\n  \"Action\": \"bedrock-agentcore:InvokeAgentRuntimeCommandShell\",\n  \"Resource\": \"*\",\n  \"Condition\": {\n    \"ArnNotLike\": {\n      \"aws:PrincipalArn\": \"arn:aws:iam::*:role/ApprovedAgentCoreOperators\"\n    }\n  }\n}\n```\n\nAdditional controls:\n- Any policy granting the `bedrock-agentcore:*` wildcard includes this permission, including the AWS managed BedrockAgentCoreFullAccess policy; audit principals that hold it\n- Prefer JWT Inbound Auth over IAM Inbound Auth for runtimes with elevated execution roles \u2014 JWT-authenticated runtimes reject the command shell connection\n- The WebSocket transport makes network-level inspection harder than monitoring HTTP POST request bodies; ensure CloudTrail data events are enabled for `AWS::BedrockAgentCore::Runtime` resource types\n- Alert on `InvokeAgentRuntimeCommandShell` from any principal that does not routinely operate AgentCore \u2014 legitimate operational use of the interactive shell API is rare\n- Scope every AgentCore execution role to least privilege so a stolen role steals nothing it could not already do\n- Regularly audit execution roles attached to existing runtimes, including Console-provisioned default service roles\n",
+    "limitations": "This path provides administrative access only if the target runtime execution role has administrative permissions. The attacker gains whatever permissions the runtime role has. If the role has limited permissions, the attacker gains limited access. However, even limited access may enable multi-hop attacks or access to sensitive data. The WebSocket shell session persists for up to one hour and can be reconnected with the same shell ID, giving the attacker a persistent foothold inside the microVM for enumeration, file inspection, and lateral exploration beyond credential extraction.",
+    "discoveryAttribution": {
+      "firstDocumented": {
+        "author": "Justin Shelton",
+        "organization": "Datadog",
+        "date": 2026
+      },
+      "derivativeOf": {
+        "pathId": "bedrock-004",
+        "modification": "Uses InvokeAgentRuntimeCommandShell to open a persistent interactive WebSocket shell session instead of the single synchronous POST command of InvokeAgentRuntimeCommand. The shell gives the attacker a full PTY with binary stdin/stdout framing, session persistence for up to one hour, and the ability to reconnect, making it both a credential exfiltration vector and a persistent foothold. Only targets Runtimes created or redeployed after June 5, 2026"
+      }
+    },
+    "references": [
+      {
+        "title": "Understanding Credentials Management in Amazon Bedrock AgentCore",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/security-credentials-management.html"
+      },
+      {
+        "title": "AgentCore Runtime Command Shell",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-command-shell.html"
+      },
+      {
+        "title": "AgentCore Harness Command Shell",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/harness-command-shell.html"
+      },
+      {
+        "title": "AgentCore Runtime Security Best Practices",
+        "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-security-best-practices.html"
+      }
+    ],
+    "relatedPaths": [
+      "bedrock-003",
+      "bedrock-004",
+      "bedrock-005",
+      "ec2-002",
+      "lambda-003"
+    ],
+    "learningEnvironments": {
+      "pathfinding-labs": {
+        "type": "open-source",
+        "githubLink": "https://github.com/DataDog/pathfinding-labs",
+        "scenario": "privesc-one-hop/to-admin/bedrockagentcore-invokeagentcommandshell",
+        "description": "Deploy Terraform into your own AWS account to practice this attack path"
+      }
+    },
+    "attackVisualization": {
+      "nodes": [
+        {
+          "id": "start",
+          "label": "Starting Principal",
+          "type": "principal",
+          "description": "The principal with `bedrock-agentcore:InvokeAgentRuntimeCommandShell`. Can be an IAM user or role. This attack targets an existing AgentCore Runtime rather than creating one, so `iam:PassRole` is not required."
+        },
+        {
+          "id": "agent_runtime",
+          "label": "Existing AgentCore Runtime",
+          "type": "resource",
+          "description": "An existing AgentCore Runtime with a privileged execution role already attached, using IAM as its Inbound Auth type. The runtime runs on a Firecracker microVM with access to the MicroVM Metadata Service (MMDS) at 169.254.169.254, AgentCore's equivalent of EC2's IMDS.\n\nThe runtime must have been created or redeployed after June 5, 2026, when the CommandShell endpoint was added. JWT-authenticated runtimes reject the WebSocket shell connection. Unlike bedrock-004 which also targets Harnesses, this path only targets Runtimes.\n"
+        },
+        {
+          "id": "execution_role",
+          "label": "Runtime Execution Role",
+          "type": "principal",
+          "description": "The IAM role attached to the runtime as its execution role. The WebSocket shell session runs as root inside the microVM with this role's credentials available on MMDS at the security-credentials endpoint. This role must trust bedrock-agentcore.amazonaws.com in its trust policy."
+        },
+        {
+          "id": "method_shell",
+          "label": "Method 1: Act directly from the persistent shell",
+          "type": "payload",
+          "color": "#99ccff",
+          "description": "The WebSocket shell provides a full PTY session as root inside the microVM, persisting for up to one hour and reconnectable with the same shell ID. The attacker can run any commands interactively using the execution role credentials already available via MMDS, without needing to exfiltrate them.\n\nCommands are sent as binary WebSocket frames with a 0x00 (stdin) channel prefix and output is received on the 0x01 (PTY output) channel. Example actions from the shell:\n```bash\naws iam attach-user-policy \\\n  --user-name attacker-user \\\n  --policy-arn arn:aws:iam::aws:policy/AdministratorAccess\n```\n\nThe persistent interactive session makes this more powerful than bedrock-004's single synchronous POST command, allowing the attacker to enumerate the environment, inspect files, and chain multiple privileged actions.\n"
+        },
+        {
+          "id": "method_cred_exfil",
+          "label": "Method 2: Exfiltrate credentials via MMDS",
+          "type": "payload",
+          "color": "#99ccff",
+          "description": "The attacker sends a credential extraction command through the WebSocket shell's stdin channel and reads the execution role credentials from the PTY output frames. Since the attacker typically does not know the execution role's alias in advance, the command first queries the security-credentials path with no name to discover it, then fetches the full credential document at the role-specific path.\n\nExample stdin command sent as a binary frame with 0x00 prefix:\n```bash\nTOKEN=$(curl -s -X PUT \"http://169.254.169.254/latest/api/token\" \\\n  -H \"X-aws-ec2-metadata-token-ttl-seconds: 21600\") \\\n  && ROLE=$(curl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/) \\\n  && curl -s -H \"X-aws-ec2-metadata-token: $TOKEN\" \\\n  http://169.254.169.254/latest/meta-data/iam/security-credentials/$ROLE\n```\n\nThe credential JSON (AccessKeyId, SecretAccessKey, Token) arrives in 0x01 PTY output frames. The attacker exports these and operates as the execution role from any location.\n"
+        },
+        {
+          "id": "admin",
+          "label": "Effective Administrator",
+          "type": "outcome",
+          "description": "The runtime execution role has AdministratorAccess or equivalent permissions. Whether acting directly from the persistent shell or using exfiltrated credentials, the attacker gains full administrative access to the AWS account."
+        },
+        {
+          "id": "some_perms",
+          "label": "Some additional access",
+          "type": "outcome",
+          "color": "#ffeb99",
+          "description": "The execution role has some elevated permissions but not full admin. The persistent shell session is particularly useful here for interactive enumeration of available permissions, data access (S3, RDS, DynamoDB), or discovering additional privilege escalation paths."
+        },
+        {
+          "id": "no_access",
+          "label": "No additional access",
+          "type": "outcome",
+          "color": "#cccccc",
+          "description": "The execution role only has minimal permissions (e.g., `logs:PutLogEvents`). Limited usefulness for privilege escalation, though the persistent shell still provides a foothold inside the microVM for file inspection and lateral exploration that the single-command bedrock-004 path does not offer."
+        }
+      ],
+      "edges": [
+        {
+          "from": "start",
+          "to": "agent_runtime",
+          "label": "Target existing runtime",
+          "description": "Identify an existing AgentCore Runtime that has a privileged execution role attached and uses IAM Inbound Auth. Use the list and get control-plane calls to discover candidates. The runtime must have been created or redeployed after June 5, 2026 for the CommandShell endpoint to be available.\n\nCommands:\n```bash\naws bedrock-agentcore list-agent-runtimes\naws bedrock-agentcore get-agent-runtime --agent-runtime-id $RUNTIME_ARN\n```\n"
+        },
+        {
+          "from": "agent_runtime",
+          "to": "execution_role",
+          "label": "bedrock-agentcore:InvokeAgentRuntimeCommandShell",
+          "description": "Open a persistent WebSocket shell session as root inside the runtime's Firecracker microVM. The connection is made to `wss://bedrock-agentcore.<region>.amazonaws.com/runtimes/<url-encoded-arn>/ws/shells` with a SigV4-signed upgrade request and an `X-Bedrock-AgentCore-Session-Id` header of at least 33 characters.\n\nThe shell uses a binary framing protocol over WebSocket with channel prefixes: 0x00 for stdin, 0x01 for PTY output, and additional channels for diagnostics, status, resize, heartbeat, and close. The session persists for up to one hour and can be reconnected with the same shell ID. The shell runs as root, bypassing the agent process, model, and guardrails entirely.\n"
+        },
+        {
+          "from": "execution_role",
+          "to": "method_shell",
+          "label": "Option A",
+          "branch": "A",
+          "description": "The attacker uses the persistent interactive shell to run privileged actions directly from within the microVM, leveraging the execution role credentials already available via MMDS."
+        },
+        {
+          "from": "execution_role",
+          "to": "method_cred_exfil",
+          "label": "Option B",
+          "branch": "B",
+          "description": "The attacker sends a credential extraction command through the shell's stdin channel and reads the execution role credentials from the PTY output frames for use from any location."
+        },
+        {
+          "from": "method_shell",
+          "to": "admin",
+          "label": "If the execution role has admin permissions",
+          "branch": "A1",
+          "condition": "admin",
+          "description": "If the execution role has AdministratorAccess or equivalent, the attacker uses the persistent shell to perform administrative actions directly, such as attaching admin policies or creating admin access keys for the starting principal."
+        },
+        {
+          "from": "method_shell",
+          "to": "some_perms",
+          "label": "If the execution role has some elevated permissions",
+          "branch": "A2",
+          "condition": "some_permissions",
+          "description": "If the execution role has some elevated permissions, the persistent shell allows interactive enumeration and exploitation within the role's permission scope. The hour-long session makes thorough exploration feasible."
+        },
+        {
+          "from": "method_shell",
+          "to": "no_access",
+          "label": "If the execution role has minimal permissions",
+          "branch": "A3",
+          "condition": "no_permissions",
+          "description": "If the execution role only has minimal permissions, the persistent shell provides limited privilege escalation value but still offers a foothold for microVM file inspection and lateral exploration."
+        },
+        {
+          "from": "method_cred_exfil",
+          "to": "admin",
+          "label": "If the execution role has admin permissions",
+          "branch": "B1",
+          "condition": "admin",
+          "description": "If the execution role has AdministratorAccess or equivalent, the exfiltrated credentials give the attacker full administrative access to the AWS account from any location."
+        },
+        {
+          "from": "method_cred_exfil",
+          "to": "some_perms",
+          "label": "If the execution role has some elevated permissions",
+          "branch": "B2",
+          "condition": "some_permissions",
+          "description": "If the execution role has some elevated permissions, the exfiltrated credentials can be used for data access, lateral movement, or additional privilege escalation attempts from the attacker's own environment."
+        },
+        {
+          "from": "method_cred_exfil",
+          "to": "no_access",
+          "label": "If the execution role has minimal permissions",
+          "branch": "B3",
+          "condition": "no_permissions",
+          "description": "If the execution role only has minimal permissions, the exfiltrated credentials provide limited value for privilege escalation."
+        }
+      ]
+    },
+    "gitMetadata": {
+      "created": "2026-12-10T19:32:29Z",
+      "lastUpdated": "2026-12-10T19:32:29Z",
+      "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        }
+      ]
+    },
+    "filePath": "data/paths/aws/bedrock/bedrock-008.yaml",
+    "cloud": "aws"
+  },
+  {
     "id": "braket-001",
     "name": "iam:PassRole + braket:CreateJob",
     "category": "new-passrole",
