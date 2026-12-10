@@ -22,6 +22,7 @@ and the agent never has to read them whole.
 import argparse
 import base64
 import difflib
+import gzip
 import json
 import os
 import re
@@ -48,9 +49,15 @@ def _download(url):
     last = None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            # gzip as the API's fair-use rules ask: actions.json is ~6 MB raw,
+            # a few hundred KB compressed.
+            req = urllib.request.Request(
+                url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=60) as resp:
-                return resp.read()
+                body = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                return body
         except urllib.error.HTTPError as e:
             if e.code in (403, 404):
                 raise NotFound(url) from e

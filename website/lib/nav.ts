@@ -160,7 +160,7 @@ export const MENU_GROUPS: NavGroup[] = [
       {
         href: "/api",
         label: "JSON API",
-        description: "Free static endpoints under /api/v1/",
+        description: "Free endpoints under /api/v1/, plus an AI agent skill",
         icon: Code2,
       },
       {

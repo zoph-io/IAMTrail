@@ -1,17 +1,38 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Braces, Code2, Terminal } from "lucide-react";
+import { Bot, Braces, Code2, Terminal } from "lucide-react";
 import RelatedPages from "@/components/RelatedPages";
 
 export const metadata: Metadata = pageMetadata({
   title: "Free JSON API for AWS Managed IAM Policy Changes",
   description:
-    "A free, versioned JSON API over the IAMTrail archive of AWS Managed IAM Policy changes. No key, no sign-up, served as static files from CloudFront.",
+    "A free JSON API over the IAMTrail archive of AWS managed IAM policy changes, plus an agent skill for Claude Code, Codex and Cursor. No key or AWS credentials.",
   path: "/api",
 });
 
 const BASE = "https://iamtrail.com/api/v1";
+const SKILL_URL = "https://github.com/zoph-io/IAMTrail/blob/main/skills/iamtrail/SKILL.md";
+
+// Questions the skill answers from the archive, each mapped to one command.
+const AGENT_QUESTIONS: { ask: string; answer: string }[] = [
+  {
+    ask: "Is it safe to attach PowerUserAccess to this role?",
+    answer: "risk rating, the signals behind it and privilege-escalation paths",
+  },
+  {
+    ask: "What changed in ReadOnlyAccess this month?",
+    answer: "a diff between any two archived versions, back to 2019",
+  },
+  {
+    ask: "Which AWS managed policies grant iam:PassRole?",
+    answer: "literal grants and wildcard grants, with the pattern that matched",
+  },
+  {
+    ask: "Which new AWS services appeared in IAM since October?",
+    answer: "first sightings of actions and service prefixes",
+  },
+];
 
 type Resource = {
   path: string;
@@ -238,6 +259,82 @@ critical=$(curl -s --compressed ${BASE}/risk.json \\
         | jq -r '"\\(.name) \\(.versionId) last changed \\(.lastModified)"'
     done`}</Snippet>
         </div>
+      </section>
+
+      <section id="agent-skill" className="space-y-4 scroll-mt-20">
+        <div className="flex items-center gap-2">
+          <Bot className="w-5 h-5 text-zinc-500 dark:text-zinc-400" />
+          <h2 className="text-xl font-bold font-mono text-zinc-900 dark:text-white">
+            Use it from an AI agent
+          </h2>
+        </div>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+          Coding agents answer questions about AWS managed policies from
+          memory, and AWS changes these policies several times a week. The{" "}
+          <a
+            href={SKILL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-red-600 dark:text-red-400 hover:underline font-medium"
+          >
+            iamtrail skill
+          </a>{" "}
+          has them query this API instead, and cite the page each answer comes
+          from. It needs no AWS credentials, only Python 3.9 or{" "}
+          <code className="font-mono text-xs">curl</code> and{" "}
+          <code className="font-mono text-xs">jq</code>.
+        </p>
+
+        <div className="grid gap-3 md:grid-cols-2">
+          {AGENT_QUESTIONS.map((q) => (
+            <div
+              key={q.ask}
+              className="border border-zinc-200 dark:border-zinc-800 rounded-lg p-4 bg-white dark:bg-zinc-900"
+            >
+              <p className="text-sm font-medium text-zinc-900 dark:text-white">
+                &ldquo;{q.ask}&rdquo;
+              </p>
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                {q.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Claude Code:
+          </p>
+          <Snippet>{`/plugin install iamtrail --marketplace zoph-io/IAMTrail`}</Snippet>
+          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+            Before Claude Code 2.1.275, run{" "}
+            <code className="font-mono">/plugin marketplace add zoph-io/IAMTrail</code>{" "}
+            first, then{" "}
+            <code className="font-mono">/plugin install iamtrail@iamtrail</code>.
+          </p>
+        </div>
+
+        <div>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Codex, Cursor, Kiro and other agents that read skills:
+          </p>
+          <Snippet>{`npx skills add zoph-io/IAMTrail`}</Snippet>
+        </div>
+
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-3xl">
+          It covers AWS managed policies only. For the roles and policies in
+          your own account, and for which actions an API operation needs, use
+          the{" "}
+          <a
+            href="https://github.com/aws/agent-toolkit-for-aws"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-red-600 dark:text-red-400 hover:underline"
+          >
+            Agent Toolkit for AWS
+          </a>
+          ; the two work side by side.
+        </p>
       </section>
 
       <section className="space-y-3">
