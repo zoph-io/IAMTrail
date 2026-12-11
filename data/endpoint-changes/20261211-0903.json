@@ -1,0 +1,744 @@
+{
+  "detected_at": "2026-12-11T09:03:56.164Z",
+  "botocore_commit": "ffafc1c8faa105cd3aeba9e792c3d1df02521fd9",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/ffafc1c8faa105cd3aeba9e792c3d1df02521fd9",
+  "summary": "1 new region, 73 service expansions",
+  "changes": [
+    {
+      "type": "new_region",
+      "partition": "aws",
+      "id": "sa-west-1",
+      "description": "South America (Chile)"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "access-analyzer",
+      "id": "access-analyzer",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "access-analyzer expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "acm",
+      "id": "acm",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "acm expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "acm-pca",
+      "id": "acm-pca",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "acm-pca expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "api.ecr",
+      "id": "api.ecr",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "api.ecr expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "apigateway",
+      "id": "apigateway",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "apigateway expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "appconfig",
+      "id": "appconfig",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "appconfig expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "appconfigdata",
+      "id": "appconfigdata",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "appconfigdata expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "application-autoscaling",
+      "id": "application-autoscaling",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "application-autoscaling expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "arc-zonal-shift",
+      "id": "arc-zonal-shift",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "arc-zonal-shift expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "autoscaling",
+      "id": "autoscaling",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "autoscaling expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "backup",
+      "id": "backup",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "backup expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "batch",
+      "id": "batch",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "batch expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "cloudcontrolapi",
+      "id": "cloudcontrolapi",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "cloudcontrolapi expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "cloudformation",
+      "id": "cloudformation",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "cloudformation expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "cloudtrail",
+      "id": "cloudtrail",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "cloudtrail expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "codedeploy",
+      "id": "codedeploy",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "codedeploy expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "config",
+      "id": "config",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "config expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "datasync",
+      "id": "datasync",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "datasync expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "datazone",
+      "id": "datazone",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "datazone expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "directconnect",
+      "id": "directconnect",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "directconnect expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "dlm",
+      "id": "dlm",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "dlm expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "dms",
+      "id": "dms",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "dms expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "dynamodb",
+      "id": "dynamodb",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "dynamodb expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ebs",
+      "id": "ebs",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "ebs expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ec2",
+      "id": "ec2",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "ec2 expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ecs",
+      "id": "ecs",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "ecs expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "eks",
+      "id": "eks",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "eks expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "eks-auth",
+      "id": "eks-auth",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "eks-auth expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "elasticache",
+      "id": "elasticache",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "elasticache expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "elasticfilesystem",
+      "id": "elasticfilesystem",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "elasticfilesystem expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "elasticloadbalancing",
+      "id": "elasticloadbalancing",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "elasticloadbalancing expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "elasticmapreduce",
+      "id": "elasticmapreduce",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "elasticmapreduce expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "es",
+      "id": "es",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "es expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "events",
+      "id": "events",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "events expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "gameliftstreams",
+      "id": "gameliftstreams",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "gameliftstreams expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "identitystore",
+      "id": "identitystore",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "identitystore expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "internetmonitor",
+      "id": "internetmonitor",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "internetmonitor expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "kendra-ranking",
+      "id": "kendra-ranking",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "kendra-ranking expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "kinesis",
+      "id": "kinesis",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "kinesis expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "kms",
+      "id": "kms",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "kms expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "lambda",
+      "id": "lambda",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "lambda expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "license-manager-user-subscriptions",
+      "id": "license-manager-user-subscriptions",
+      "new_regions": [
+        "ap-southeast-6"
+      ],
+      "description": "license-manager-user-subscriptions expanded to ap-southeast-6"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "logs",
+      "id": "logs",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "logs expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "monitoring",
+      "id": "monitoring",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "monitoring expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "notifications",
+      "id": "notifications",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "notifications expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "oam",
+      "id": "oam",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "oam expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "pi",
+      "id": "pi",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "pi expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "qbusiness",
+      "id": "qbusiness",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "qbusiness expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ram",
+      "id": "ram",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "ram expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "rbin",
+      "id": "rbin",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "rbin expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "rds",
+      "id": "rds",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "rds expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "redshift",
+      "id": "redshift",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "redshift expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "redshift-serverless",
+      "id": "redshift-serverless",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "redshift-serverless expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "resource-explorer-2",
+      "id": "resource-explorer-2",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "resource-explorer-2 expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "resource-groups",
+      "id": "resource-groups",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "resource-groups expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "route53profiles",
+      "id": "route53profiles",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "route53profiles expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "route53resolver",
+      "id": "route53resolver",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "route53resolver expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "s3",
+      "id": "s3",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "s3 expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "scheduler",
+      "id": "scheduler",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "scheduler expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "secretsmanager",
+      "id": "secretsmanager",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "secretsmanager expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "servicediscovery",
+      "id": "servicediscovery",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "servicediscovery expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "servicequotas",
+      "id": "servicequotas",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "servicequotas expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "sns",
+      "id": "sns",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "sns expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "sqs",
+      "id": "sqs",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "sqs expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ssm",
+      "id": "ssm",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "ssm expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "states",
+      "id": "states",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "states expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "storagegateway",
+      "id": "storagegateway",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "storagegateway expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "streams.dynamodb",
+      "id": "streams.dynamodb",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "streams.dynamodb expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "sts",
+      "id": "sts",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "sts expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "swf",
+      "id": "swf",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "swf expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "synthetics",
+      "id": "synthetics",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "synthetics expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "tagging",
+      "id": "tagging",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "tagging expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "xray",
+      "id": "xray",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "xray expanded to sa-west-1"
+    }
+  ]
+}

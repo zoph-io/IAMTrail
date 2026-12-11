@@ -129,6 +129,9 @@
         "sa-east-1": {
           "description": "South America (Sao Paulo)"
         },
+        "sa-west-1": {
+          "description": "South America (Chile)"
+        },
         "us-east-1": {
           "description": "US East (N. Virginia)"
         },
@@ -495,6 +498,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -665,6 +669,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -832,6 +837,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -1858,6 +1864,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "credentialScope": {
                 "region": "us-east-1"
@@ -2663,6 +2670,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -2751,6 +2759,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -2789,6 +2798,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -2917,6 +2927,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -4342,6 +4353,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -4954,6 +4966,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -5060,6 +5073,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -5161,6 +5175,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -6577,6 +6592,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -6716,6 +6732,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -7156,6 +7173,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -7498,6 +7516,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -9060,6 +9079,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -10179,6 +10199,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -10373,6 +10394,7 @@
             "sa-east-1": {
               "hostname": "datazone.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "datazone.us-east-1.api.aws",
               "variants": [
@@ -10649,6 +10671,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -11000,6 +11023,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -11123,6 +11147,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -11594,6 +11619,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -11756,6 +11782,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -12037,6 +12064,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -12163,6 +12191,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -12289,6 +12318,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -12431,6 +12461,7 @@
             "sa-east-1": {
               "hostname": "eks-auth.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "eks-auth.us-east-1.api.aws"
             },
@@ -12484,6 +12515,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -13385,6 +13417,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -13492,6 +13525,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -13634,6 +13668,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "sslCommonName": "{service}.{region}.{dnsSuffix}",
               "variants": [
@@ -14340,6 +14375,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -14746,6 +14782,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -16144,6 +16181,7 @@
             "sa-east-1": {
               "hostname": "gameliftstreams.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "gameliftstreams.us-east-1.api.aws"
             },
@@ -17351,6 +17389,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -17927,6 +17966,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "internetmonitor.us-east-1.api.aws",
               "variants": [
@@ -18950,6 +18990,7 @@
             "sa-east-1": {
               "hostname": "kendra-ranking.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "kendra-ranking.us-east-1.api.aws",
               "variants": [
@@ -19048,6 +19089,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -19735,6 +19777,7 @@
               "deprecated": true,
               "hostname": "kms-fips.sa-east-1.amazonaws.com"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -20523,6 +20566,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -20808,6 +20852,7 @@
             "ap-southeast-3": {},
             "ap-southeast-4": {},
             "ap-southeast-5": {},
+            "ap-southeast-6": {},
             "ap-southeast-7": {},
             "ca-central-1": {},
             "ca-west-1": {},
@@ -21228,6 +21273,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -23141,6 +23187,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -23664,6 +23711,7 @@
             "sa-east-1": {
               "hostname": "notifications.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "notifications.us-east-1.api.aws"
             },
@@ -23727,6 +23775,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -24660,6 +24709,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "protocols": [
                 "https"
@@ -25588,6 +25638,7 @@
             "sa-east-1": {
               "hostname": "qbusiness.sa-east-1.api.aws"
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "qbusiness.us-east-1.api.aws"
             },
@@ -25965,6 +26016,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -26389,6 +26441,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -26673,6 +26726,7 @@
               ]
             },
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "sslCommonName": "{service}.{dnsSuffix}",
               "variants": [
@@ -26918,6 +26972,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -27035,6 +27090,7 @@
             "me-central-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -27749,6 +27805,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -27879,6 +27936,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -28336,6 +28394,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -28735,6 +28794,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -29500,6 +29560,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "hostname": "s3.us-east-1.amazonaws.com",
               "signatureVersions": [
@@ -30606,6 +30667,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -30948,6 +31010,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -32242,6 +32305,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -32401,6 +32465,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -34104,6 +34169,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -34515,6 +34581,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "sslCommonName": "queue.{dnsSuffix}",
               "variants": [
@@ -34674,6 +34741,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -35683,6 +35751,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -35789,6 +35858,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -35909,6 +35979,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -35953,6 +36024,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -36134,6 +36206,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -36528,6 +36601,7 @@
                 }
               ]
             },
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
@@ -36654,6 +36728,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {},
             "us-east-2": {},
             "us-west-1": {},
@@ -39775,6 +39850,7 @@
             "me-south-1": {},
             "mx-central-1": {},
             "sa-east-1": {},
+            "sa-west-1": {},
             "us-east-1": {
               "variants": [
                 {
