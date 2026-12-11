@@ -37,7 +37,9 @@
                         "dsql:GetStream",
                         "dsql:ListStreams",
                         "dsql:UpdateStream",
-                        "dsql:AllowVendedLogDeliveryForResource"
+                        "dsql:AllowVendedLogDeliveryForResource",
+                        "dsql:CreateClusterFromSource",
+                        "dsql:UpdateClusterRecoveryConfiguration"
                     ],
                     "Resource": "*"
                 },
@@ -104,8 +106,8 @@
                 }
             ]
         },
-        "VersionId": "v17",
+        "VersionId": "v18",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-18T17:57:11+00:00"
+        "CreateDate": "2026-12-10T23:57:07+00:00"
     }
 }
