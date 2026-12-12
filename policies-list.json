@@ -18857,12 +18857,12 @@
             "PolicyId": "ANPAZKAPJZG4PASQMIJJI",
             "Arn": "arn:aws:iam::aws:policy/CloudWatchOmniSpaceAccessPolicy",
             "Path": "/",
-            "DefaultVersionId": "v7",
+            "DefaultVersionId": "v8",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-09-22T01:47:07+00:00",
-            "UpdateDate": "2026-12-10T20:47:07+00:00"
+            "UpdateDate": "2026-12-11T23:27:08+00:00"
         },
         {
             "PolicyName": "CloudWatchOmniDomainAccessPolicy",
