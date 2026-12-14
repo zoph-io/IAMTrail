@@ -1256,7 +1256,8 @@
                     "Effect": "Allow",
                     "Action": [
                         "airflow-serverless:ListWorkflow*",
-                        "airflow-serverless:ListTask*"
+                        "airflow-serverless:ListTask*",
+                        "airflow-serverless:CreateAirflowUiUrl"
                     ],
                     "Resource": "*"
                 },
@@ -1614,8 +1615,8 @@
                 }
             ]
         },
-        "VersionId": "v48",
+        "VersionId": "v49",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-13T20:47:08+00:00"
+        "CreateDate": "2026-12-14T17:37:07+00:00"
     }
 }
