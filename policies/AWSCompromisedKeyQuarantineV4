@@ -219,7 +219,23 @@
                         "lambda:CreateWebFunction",
                         "lambda:CreateWebFunctionRevision",
                         "lambda:CreateWebFunctionEndpoint",
-                        "lambda:UpdateWebFunctionEndpoint"
+                        "lambda:UpdateWebFunctionEndpoint",
+                        "aws-marketplace:AcceptAgreementPaymentRequest",
+                        "aws-marketplace:UpdatePurchaseOrders",
+                        "aws-marketplace:CancelAgreement",
+                        "aws-marketplace:Unsubscribe",
+                        "aws-marketplace:AcceptAgreementCancellationRequest",
+                        "aws-marketplace:RejectAgreementPaymentRequest",
+                        "aws-marketplace:RejectAgreementCancellationRequest",
+                        "aws-external-anthropic:CreateInference",
+                        "aws-external-anthropic:CreateBatchInference",
+                        "aws-external-anthropic:CallWithBearerToken",
+                        "aws-external-anthropic:AssumeConsole",
+                        "bedrock-agentcore:InvokeHarness",
+                        "bedrock:InvokeAgent",
+                        "bedrock:InvokeFlow",
+                        "bedrock:StartFlowExecution",
+                        "bedrock:RetrieveAndGenerate"
                     ],
                     "Resource": [
                         "*"
@@ -239,8 +255,8 @@
                 }
             ]
         },
-        "VersionId": "v2",
+        "VersionId": "v3",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-09T22:27:07+00:00"
+        "CreateDate": "2026-12-15T18:07:08+00:00"
     }
 }
