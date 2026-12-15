@@ -391,6 +391,17 @@
                     }
                 },
                 {
+                    "Sid": "ActivateAdvancedServiceQuotasReadAccess",
+                    "Effect": "Allow",
+                    "Action": "servicequotas:GetServiceQuota",
+                    "Resource": "arn:aws:servicequotas:*:*:organizations/L-E619E033",
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:CalledViaLast": "account.amazonaws.com"
+                        }
+                    }
+                },
+                {
                     "Sid": "AllowAWSServiceAccessForCostOptimizationHub",
                     "Effect": "Allow",
                     "Action": [
@@ -454,8 +465,8 @@
                 }
             ]
         },
-        "VersionId": "v10",
+        "VersionId": "v11",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-18T18:57:08+00:00"
+        "CreateDate": "2026-12-15T20:27:07+00:00"
     }
 }
