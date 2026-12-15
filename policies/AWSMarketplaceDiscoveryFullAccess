@@ -15,20 +15,23 @@
                         "aws-marketplace:ListFulfillmentOptions",
                         "aws-marketplace:SearchListings",
                         "aws-marketplace:SearchFacets",
-                        "aws-marketplace:ListListingAttributes"
+                        "aws-marketplace:ListListingAttributes",
+                        "aws-marketplace:GetPrincipalOffer",
+                        "aws-marketplace:GetPrincipalOfferTerms"
                     ],
                     "Resource": [
                         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
                         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
                         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
                         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
-                        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+                        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+                        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
                     ]
                 }
             ]
         },
-        "VersionId": "v2",
+        "VersionId": "v3",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-12-04T18:27:07+00:00"
+        "CreateDate": "2026-12-15T21:07:07+00:00"
     }
 }
