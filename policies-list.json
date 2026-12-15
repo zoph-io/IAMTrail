@@ -941,12 +941,12 @@
             "PolicyId": "ANPAIGALS5RCDLZLB3PGS",
             "Arn": "arn:aws:iam::aws:policy/service-role/AmazonElasticMapReduceforEC2Role",
             "Path": "/service-role/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-02-06T18:41:21+00:00",
-            "UpdateDate": "2017-08-11T23:57:30+00:00"
+            "UpdateDate": "2026-12-14T20:07:07+00:00"
         },
         {
             "PolicyName": "AutoScalingNotificationAccessRole",
@@ -15125,12 +15125,12 @@
             "PolicyId": "ANPAZKAPJZG4NSSEENOX7",
             "Arn": "arn:aws:iam::aws:policy/SageMakerStudioProjectRoleMachineLearningPolicy",
             "Path": "/",
-            "DefaultVersionId": "v48",
+            "DefaultVersionId": "v49",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2024-11-20T21:55:27+00:00",
-            "UpdateDate": "2026-11-13T20:47:08+00:00"
+            "UpdateDate": "2026-12-14T17:37:07+00:00"
         },
         {
             "PolicyName": "SageMakerStudioDomainServiceRolePolicy",
@@ -16361,12 +16361,12 @@
             "PolicyId": "ANPAZKAPJZG4ABS5BMRXG",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSObservabilityAdminTelemetryEnablementServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v18",
+            "DefaultVersionId": "v19",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-08-01T18:04:06+00:00",
-            "UpdateDate": "2026-11-19T22:07:08+00:00"
+            "UpdateDate": "2026-12-14T19:07:08+00:00"
         },
         {
             "PolicyName": "AWSQuickSetupStartStopInstancesExecutionPolicy",
