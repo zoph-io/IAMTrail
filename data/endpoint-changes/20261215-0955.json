@@ -1,0 +1,35 @@
+{
+  "detected_at": "2026-12-15T09:55:10.687Z",
+  "botocore_commit": "",
+  "botocore_commit_url": null,
+  "summary": "1 new service, 2 service expansions",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "drs",
+      "id": "drs",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "drs expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "globalaccelerator",
+      "id": "globalaccelerator",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "globalaccelerator expanded to sa-west-1"
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-cn",
+      "id": "ssm-quicksetup",
+      "description": "ssm-quicksetup (2 endpoints)",
+      "endpoint_count": 2
+    }
+  ]
+}
