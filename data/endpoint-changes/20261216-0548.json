@@ -1,0 +1,28 @@
+{
+  "detected_at": "2026-12-16T05:48:27.041Z",
+  "botocore_commit": "094476ddae184bcfdb5e1ff68586887b737db710",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/094476ddae184bcfdb5e1ff68586887b737db710",
+  "summary": "2 service expansions",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "oidc",
+      "id": "oidc",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "oidc expanded to sa-west-1"
+    },
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "portal.sso",
+      "id": "portal.sso",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "portal.sso expanded to sa-west-1"
+    }
+  ]
+}
