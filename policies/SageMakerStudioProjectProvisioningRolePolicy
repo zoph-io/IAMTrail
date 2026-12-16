@@ -137,7 +137,7 @@
                     "Resource": "arn:aws:s3:::amazon-sagemaker-cf-templates*/*"
                 },
                 {
-                    "Sid": "DataZoneEnvironmentResources",
+                    "Sid": "DZEnvResources",
                     "Effect": "Allow",
                     "Action": [
                         "datazone:*Connection",
@@ -1314,6 +1314,7 @@
                         "redshift-serverless:ListTagsForResource",
                         "redshift-serverless:ListSnapshotCopyConfigurations",
                         "redshift-serverless:GetNamespace",
+                        "redshift-serverless:GetExpressConfiguration",
                         "redshift-serverless:GetWorkgroup"
                     ],
                     "Resource": [
@@ -1328,7 +1329,7 @@
                     }
                 },
                 {
-                    "Sid": "RedshiftDataShare",
+                    "Sid": "RSDataShare",
                     "Effect": "Allow",
                     "Action": [
                         "redshift:AssociateDataShareConsumer",
@@ -1472,7 +1473,10 @@
                         "ec2:DescribeRouteTables",
                         "ec2:DescribeSubnets",
                         "ec2:DescribeAccountAttributes",
-                        "ec2:DescribeAvailabilityZones"
+                        "ec2:DescribeAvailabilityZones",
+                        "ec2:DescribeNetworkInterfaces",
+                        "ec2:DetachNetworkInterface",
+                        "ec2:DeleteNetworkInterface"
                     ],
                     "Resource": "*"
                 },
@@ -1791,6 +1795,19 @@
                     }
                 },
                 {
+                    "Sid": "AthenaKms",
+                    "Effect": "Allow",
+                    "Action": [
+                        "kms:GenerateDataKey"
+                    ],
+                    "Resource": "*",
+                    "Condition": {
+                        "StringLike": {
+                            "kms:ViaService": "athena.*.amazonaws.com"
+                        }
+                    }
+                },
+                {
                     "Sid": "BRSecret",
                     "Effect": "Allow",
                     "Action": [
@@ -1986,13 +2003,18 @@
                     }
                 },
                 {
-                    "Sid": "EmrSMng",
+                    "Sid": "ProjectPermission",
                     "Effect": "Allow",
                     "Action": [
                         "emr-serverless:DeleteApplication",
                         "emr-serverless:GetApplication",
                         "emr-serverless:StopApplication",
-                        "emr-serverless:UpdateApplication"
+                        "emr-serverless:UpdateApplication",
+                        "aoss:CreateCollection",
+                        "aoss:UpdateCollection",
+                        "aoss:DeleteCollection",
+                        "aoss:TagResource",
+                        "aoss:ListTagsForResource"
                     ],
                     "Resource": "*",
                     "Condition": {
@@ -2085,7 +2107,7 @@
                     }
                 },
                 {
-                    "Sid": "MLFlowServerlessDescribeDelete",
+                    "Sid": "MLFlowSlsDescDel",
                     "Effect": "Allow",
                     "Action": [
                         "sagemaker:DeleteMlflowApp",
@@ -2137,25 +2159,6 @@
                     "Action": "aoss:BatchGetCollection",
                     "Resource": "*",
                     "Condition": {
-                        "StringEquals": {
-                            "aws:ResourceAccount": "${aws:PrincipalAccount}"
-                        }
-                    }
-                },
-                {
-                    "Sid": "AossCollections",
-                    "Effect": "Allow",
-                    "Action": [
-                        "aoss:CreateCollection",
-                        "aoss:UpdateCollection",
-                        "aoss:DeleteCollection",
-                        "aoss:TagResource"
-                    ],
-                    "Resource": "*",
-                    "Condition": {
-                        "Null": {
-                            "aws:ResourceTag/AmazonDataZoneProject": "false"
-                        },
                         "StringEquals": {
                             "aws:ResourceAccount": "${aws:PrincipalAccount}"
                         }
@@ -2717,7 +2720,7 @@
                     }
                 },
                 {
-                    "Sid": "QuickSightResources",
+                    "Sid": "QSResources",
                     "Effect": "Allow",
                     "Action": [
                         "quicksight:DescribeAccountSubscription",
@@ -2852,7 +2855,7 @@
                     }
                 },
                 {
-                    "Sid": "ResourceTagsUnTagPermissions",
+                    "Sid": "UntagRes",
                     "Effect": "Allow",
                     "Action": [
                         "bedrock:UntagResource",
@@ -3038,8 +3041,8 @@
                 }
             ]
         },
-        "VersionId": "v86",
+        "VersionId": "v87",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-17T21:17:09+00:00"
+        "CreateDate": "2026-12-16T22:27:07+00:00"
     }
 }
