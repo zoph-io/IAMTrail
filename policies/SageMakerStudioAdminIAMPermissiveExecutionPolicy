@@ -665,6 +665,19 @@
                     }
                 },
                 {
+                    "Sid": "AthenaKms",
+                    "Effect": "Allow",
+                    "Action": [
+                        "kms:GenerateDataKey"
+                    ],
+                    "Resource": "*",
+                    "Condition": {
+                        "StringLike": {
+                            "kms:ViaService": "athena.*.amazonaws.com"
+                        }
+                    }
+                },
+                {
                     "Sid": "BedrockKms",
                     "Effect": "Allow",
                     "Action": [
@@ -935,8 +948,8 @@
                 }
             ]
         },
-        "VersionId": "v27",
+        "VersionId": "v28",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-17T18:07:08+00:00"
+        "CreateDate": "2026-12-16T22:32:11+00:00"
     }
 }
