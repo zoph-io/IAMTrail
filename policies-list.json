@@ -401,24 +401,24 @@
             "PolicyId": "ANPAJOOM6LETKURTJ3XZ2",
             "Arn": "arn:aws:iam::aws:policy/AWSMarketplaceRead-only",
             "Path": "/",
-            "DefaultVersionId": "v15",
+            "DefaultVersionId": "v16",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-02-06T18:40:31+00:00",
-            "UpdateDate": "2026-12-04T19:27:07+00:00"
+            "UpdateDate": "2026-12-15T22:27:07+00:00"
         },
         {
             "PolicyName": "AWSMarketplaceManageSubscriptions",
             "PolicyId": "ANPAJRDW2WIFN7QLUAKBQ",
             "Arn": "arn:aws:iam::aws:policy/AWSMarketplaceManageSubscriptions",
             "Path": "/",
-            "DefaultVersionId": "v11",
+            "DefaultVersionId": "v12",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2015-02-06T18:40:32+00:00",
-            "UpdateDate": "2026-12-04T19:27:07+00:00"
+            "UpdateDate": "2026-12-15T22:27:06+00:00"
         },
         {
             "PolicyName": "AmazonMobileAnalyticsFullAccess",
@@ -13109,12 +13109,12 @@
             "PolicyId": "ANPAZKAPJZG4BVNZXUELJ",
             "Arn": "arn:aws:iam::aws:policy/AmazonLaunchWizardFullAccessV2",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-09-01T17:14:56+00:00",
-            "UpdateDate": "2026-11-23T20:37:07+00:00"
+            "UpdateDate": "2026-12-15T18:07:07+00:00"
         },
         {
             "PolicyName": "AWSServiceRoleForCloudWatchMetrics_DbPerfInsightsServiceRolePolicy",
@@ -17741,12 +17741,12 @@
             "PolicyId": "ANPAZKAPJZG4MFWQRCCR6",
             "Arn": "arn:aws:iam::aws:policy/AWSMarketplaceDiscoveryFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-05-07T17:12:10+00:00",
-            "UpdateDate": "2026-12-04T18:27:07+00:00"
+            "UpdateDate": "2026-12-15T21:07:07+00:00"
         },
         {
             "PolicyName": "CloudWatchAPIKeyAccess",
@@ -18341,12 +18341,12 @@
             "PolicyId": "ANPAZKAPJZG4GA3LE2K77",
             "Arn": "arn:aws:iam::aws:policy/AWSManagedSettingsAdminAccess",
             "Path": "/",
-            "DefaultVersionId": "v10",
+            "DefaultVersionId": "v11",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-07-22T01:27:25+00:00",
-            "UpdateDate": "2026-11-18T18:57:08+00:00"
+            "UpdateDate": "2026-12-15T20:27:07+00:00"
         },
         {
             "PolicyName": "AmazonODBFullAccess",
@@ -18749,12 +18749,12 @@
             "PolicyId": "ANPAZKAPJZG4LFYJ5QTSC",
             "Arn": "arn:aws:iam::aws:policy/service-role/AIDevOpsChannelAccessPolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-08-26T21:07:07+00:00",
-            "UpdateDate": "2026-10-26T22:17:07+00:00"
+            "UpdateDate": "2026-12-15T21:17:07+00:00"
         },
         {
             "PolicyName": "AssuranceServiceRolePolicy",
@@ -19145,12 +19145,12 @@
             "PolicyId": "ANPAZKAPJZG4NMVABALFW",
             "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
             "Path": "/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-11-06T00:37:07+00:00",
-            "UpdateDate": "2026-11-09T22:27:07+00:00"
+            "UpdateDate": "2026-12-15T18:07:08+00:00"
         },
         {
             "PolicyName": "AWSCODAPermissionsBoundary",
@@ -19775,6 +19775,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-09T18:07:07+00:00",
             "UpdateDate": "2026-12-09T18:07:07+00:00"
+        },
+        {
+            "PolicyName": "AWSMarketplaceStorefrontBuyerServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4BDPSSKYQQ",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplaceStorefrontBuyerServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-15T19:07:08+00:00",
+            "UpdateDate": "2026-12-15T19:07:08+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",

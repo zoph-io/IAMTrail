@@ -1,6 +1,6 @@
 [
   {
-    "findingDetails": "The 18500 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
+    "findingDetails": "The 18684 characters in the identity policy, excluding whitespace, exceed the 10240 character maximum for inline and managed policies. We recommend that you use multiple granular policies.",
     "findingType": "WARNING",
     "issueCode": "POLICY_SIZE_EXCEEDS_IDENTITY_POLICY_QUOTA",
     "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-general-warning-policy-size-exceeds-identity-policy-quota",
@@ -15,8 +15,8 @@
           },
           "end": {
             "line": 1,
-            "column": 19377,
-            "offset": 19377
+            "column": 19572,
+            "offset": 19572
           }
         }
       }
@@ -34,7 +34,7 @@
             "value": "Statement"
           },
           {
-            "index": 35
+            "index": 36
           },
           {
             "value": "Resource"
@@ -46,13 +46,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 13100,
-            "offset": 13100
+            "column": 13295,
+            "offset": 13295
           },
           "end": {
             "line": 1,
-            "column": 13128,
-            "offset": 13128
+            "column": 13323,
+            "offset": 13323
           }
         }
       },
@@ -62,7 +62,7 @@
             "value": "Statement"
           },
           {
-            "index": 35
+            "index": 36
           },
           {
             "value": "Resource"
@@ -74,13 +74,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 13130,
-            "offset": 13130
+            "column": 13325,
+            "offset": 13325
           },
           "end": {
             "line": 1,
-            "column": 13160,
-            "offset": 13160
+            "column": 13355,
+            "offset": 13355
           }
         }
       }
@@ -98,7 +98,7 @@
             "value": "Statement"
           },
           {
-            "index": 50
+            "index": 51
           },
           {
             "value": "Resource"
@@ -110,13 +110,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 17996,
-            "offset": 17996
+            "column": 18191,
+            "offset": 18191
           },
           "end": {
             "line": 1,
-            "column": 18038,
-            "offset": 18038
+            "column": 18233,
+            "offset": 18233
           }
         }
       },
@@ -126,7 +126,7 @@
             "value": "Statement"
           },
           {
-            "index": 50
+            "index": 51
           },
           {
             "value": "Resource"
@@ -138,13 +138,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 18040,
-            "offset": 18040
+            "column": 18235,
+            "offset": 18235
           },
           "end": {
             "line": 1,
-            "column": 18095,
-            "offset": 18095
+            "column": 18290,
+            "offset": 18290
           }
         }
       }
