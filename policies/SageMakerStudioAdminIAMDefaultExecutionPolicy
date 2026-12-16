@@ -560,7 +560,8 @@
                         "redshift:GetClusterCredentialsWithIAM",
                         "redshift:AuthorizeDataShare",
                         "redshift:AssociateDataShareConsumer",
-                        "redshift-serverless:GetCredentials"
+                        "redshift-serverless:GetCredentials",
+                        "redshift-serverless:GetExpressConfiguration"
                     ],
                     "Resource": "*"
                 },
@@ -597,6 +598,7 @@
                     "Action": [
                         "airflow-serverless:List*",
                         "airflow-serverless:Get*",
+                        "airflow-serverless:CreateAirflowUiUrl",
                         "airflow-serverless:CreateWorkflow",
                         "airflow-serverless:UpdateWorkflow",
                         "airflow-serverless:DeleteWorkflow",
@@ -880,6 +882,19 @@
                         },
                         "StringLike": {
                             "kms:ViaService": "glue.*.amazonaws.com"
+                        }
+                    }
+                },
+                {
+                    "Sid": "AthenaKms",
+                    "Effect": "Allow",
+                    "Action": [
+                        "kms:GenerateDataKey"
+                    ],
+                    "Resource": "*",
+                    "Condition": {
+                        "StringLike": {
+                            "kms:ViaService": "athena.*.amazonaws.com"
                         }
                     }
                 },
@@ -1458,8 +1473,8 @@
                 }
             ]
         },
-        "VersionId": "v30",
+        "VersionId": "v31",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-17T21:17:08+00:00"
+        "CreateDate": "2026-12-16T22:15:11+00:00"
     }
 }
