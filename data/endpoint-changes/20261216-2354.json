@@ -1,0 +1,18 @@
+{
+  "detected_at": "2026-12-16T23:54:50.251Z",
+  "botocore_commit": "898fd56a9f077d7b3b66bbb828bb771aae86e7cf",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/898fd56a9f077d7b3b66bbb828bb771aae86e7cf",
+  "summary": "1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws-iso-b",
+      "service": "guardduty",
+      "id": "guardduty",
+      "new_regions": [
+        "us-isob-west-1"
+      ],
+      "description": "guardduty expanded to us-isob-west-1"
+    }
+  ]
+}
