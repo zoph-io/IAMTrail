@@ -47,6 +47,11 @@ diff <(curl -s https://raw.githubusercontent.com/zoph-io/IAMTrail/$A/policies/$N
      <(curl -s https://raw.githubusercontent.com/zoph-io/IAMTrail/$B/policies/$N | jq -S .PolicyVersion.Document)
 ```
 
+A text diff shows a wildcard change (`gamelift:Get*` removed) but not which actions it
+stopped granting. `iamtrail.py diff` reports that as `wildcardEffect`, by expanding
+both versions against the service's action list in the AWS Service Reference
+(`https://servicereference.us-east-1.amazonaws.com/`).
+
 Policies granting an action literally. Keys keep each policy's own spelling, so
 match case-insensitively:
 

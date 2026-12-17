@@ -36,6 +36,7 @@ from pathlib import Path
 API = "https://iamtrail.com/api/v1"
 SITE = "https://iamtrail.com"
 RAW = "https://raw.githubusercontent.com/zoph-io/IAMTrail"
+SERVICE_REFERENCE = "https://servicereference.us-east-1.amazonaws.com/"
 USER_AGENT = "iamtrail-skill/1.0"
 CACHE_TTL = 3600
 CACHE_DIR = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "iamtrail"
@@ -236,6 +237,79 @@ def resolve(history, ref):
     raise SystemExit(json.dumps({"error": f"no version, date or commit matches {ref!r}"}))
 
 
+def pattern_regex(pattern):
+    body = "".join(".*" if c == "*" else "." if c == "?" else re.escape(c) for c in pattern)
+    return re.compile(f"^{body}$", re.IGNORECASE)
+
+
+def is_pattern(action):
+    return "*" in action or "?" in action
+
+
+def service_actions(prefix):
+    """Every action AWS documents for a service prefix, from the AWS Service
+    Reference, or None when AWS publishes no file for it."""
+    index = fetch_json(SERVICE_REFERENCE)
+    entry = next((e for e in index if e.get("service", "").lower() == prefix), None)
+    if not entry:
+        return None
+    data = fetch_json(entry["url"])
+    return [f"{prefix}:{a['Name']}" for a in data.get("Actions", []) if a.get("Name")]
+
+
+def wildcard_effect(old_allow, new_allow):
+    """Which actions a changed wildcard grants or stops granting.
+
+    "gamelift:Get* removed" says nothing a reader can act on: the policy stopped
+    granting every gamelift Get action it does not also list by name. Expanding
+    both versions against AWS's action list for the affected services turns the
+    pattern change into the actions that were actually lost or gained.
+    """
+    changed = {a for a in old_allow ^ new_allow if is_pattern(a)}
+    if not changed:
+        return None
+    prefixes, unexpanded = set(), []
+    for pattern in sorted(changed):
+        prefix = pattern.split(":", 1)[0].lower() if ":" in pattern else ""
+        if not prefix or is_pattern(prefix):
+            unexpanded.append(pattern)
+        else:
+            prefixes.add(prefix)
+
+    lost, gained, unknown = [], [], []
+    for prefix in sorted(prefixes):
+        catalog = service_actions(prefix)
+        if catalog is None:
+            unknown.append(prefix)
+            continue
+
+        def granted(allow):
+            # "*" and "*:Get*" cover this service too, so they count here even
+            # though they belong to no prefix of their own.
+            mine = [a for a in allow if a.lower().startswith(prefix + ":")
+                    or is_pattern(a.split(":", 1)[0])]
+            literal = {a.lower() for a in mine if not is_pattern(a)}
+            regexes = [pattern_regex(a) for a in mine if is_pattern(a)]
+            return {a for a in catalog
+                    if a.lower() in literal or any(r.match(a) for r in regexes)}
+
+        before, after = granted(old_allow), granted(new_allow)
+        lost += sorted(before - after)
+        gained += sorted(after - before)
+
+    out = {
+        "noLongerGranted": lost,
+        "newlyGranted": gained,
+        "basis": "Allow statements' Action lists, expanded against AWS's current action list "
+                 "(AWS Service Reference). Ignores Deny, NotAction, Resource and Condition.",
+    }
+    if unexpanded:
+        out["notExpanded"] = unexpanded
+    if unknown:
+        out["noServiceReference"] = unknown
+    return out
+
+
 def cmd_diff(args):
     p = load_policy(args.name)
     history = [h for h in p.get("history", []) if h.get("hash")]
@@ -281,15 +355,13 @@ def cmd_diff(args):
         "allowActionsRemoved": sorted(old_allow - new_allow),
         "denyActionsAdded": sorted(new_deny - old_deny),
         "denyActionsRemoved": sorted(old_deny - new_deny),
+        "wildcardEffect": wildcard_effect(old_allow, new_allow),
         "unifiedDiff": text[:400] + (["... (truncated)"] if len(text) > 400 else []),
         "url": policy_url(p["name"]),
         "githubCompare": f"https://github.com/zoph-io/IAMTrail/compare/{old['hash']}...{new['hash']}",
     })
 
 
-def pattern_regex(pattern):
-    body = "".join(".*" if c == "*" else "." if c == "?" else re.escape(c) for c in pattern)
-    return re.compile(f"^{body}$", re.IGNORECASE)
 
 
 def cmd_grants(args):

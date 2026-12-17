@@ -64,9 +64,11 @@ whole: filter it.
    gains new actions without a new version.
 
 **"What changed in policy X?"** `history X`, then `diff X` (or with `--from`/`--to`).
-Report the added and removed actions, any permissions-management actions, and any
-wildcard patterns added or removed: replacing `gamelift:Get*` with one action
-revokes every other `gamelift:Get*` action even though no action is "removed".
+Report the added and removed actions and any permissions-management actions. When a
+wildcard changed, report `wildcardEffect` from `diff`: the actions the policy actually
+stopped or started granting. A wildcard swap is never "nothing lost" without it:
+ReadOnlyAccess v193 replaced `gamelift:Get*` with one action, no action shows as
+removed, yet `wildcardEffect.noLongerGranted` lists 4 actions it no longer grants.
 
 **"Which AWS managed policies grant action A?"** `grants A`. Report literal grants
 and wildcard grants separately, with the pattern that matched (`s3:Get*`, `*`).
