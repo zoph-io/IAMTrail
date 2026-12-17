@@ -1,0 +1,32 @@
+{
+  "detected_at": "2026-12-17T21:56:00.315Z",
+  "botocore_commit": "c2d622c4835b01c9b9ce2a0cd69131874f9d770d",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/c2d622c4835b01c9b9ce2a0cd69131874f9d770d",
+  "summary": "2 new services, 1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "sso",
+      "id": "sso",
+      "new_regions": [
+        "sa-west-1"
+      ],
+      "description": "sso expanded to sa-west-1"
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-us-gov",
+      "id": "airflow",
+      "description": "airflow (2 endpoints)",
+      "endpoint_count": 2
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-eusc",
+      "id": "codestar-connections",
+      "description": "codestar-connections (1 endpoint)",
+      "endpoint_count": 1
+    }
+  ]
+}
