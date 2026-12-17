@@ -15173,24 +15173,24 @@
             "PolicyId": "ANPAZKAPJZG4NQZUIPVLH",
             "Arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioProjectProvisioningRolePolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v86",
+            "DefaultVersionId": "v87",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2024-11-20T21:58:39+00:00",
-            "UpdateDate": "2026-11-17T21:17:09+00:00"
+            "UpdateDate": "2026-12-16T22:27:07+00:00"
         },
         {
             "PolicyName": "SageMakerStudioProjectUserRolePolicy",
             "PolicyId": "ANPAZKAPJZG4L52FJ276H",
             "Arn": "arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePolicy",
             "Path": "/",
-            "DefaultVersionId": "v77",
+            "DefaultVersionId": "v78",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2024-11-20T21:59:23+00:00",
-            "UpdateDate": "2026-11-13T20:47:08+00:00"
+            "UpdateDate": "2026-12-16T21:50:49+00:00"
         },
         {
             "PolicyName": "AWSArtifactAgreementsFullAccess",
@@ -16457,24 +16457,24 @@
             "PolicyId": "ANPAZKAPJZG4DPB4UTXYO",
             "Arn": "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMPermissiveExecutionPolicy",
             "Path": "/",
-            "DefaultVersionId": "v27",
+            "DefaultVersionId": "v28",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-08-18T17:19:07+00:00",
-            "UpdateDate": "2026-11-17T18:07:08+00:00"
+            "UpdateDate": "2026-12-16T22:32:11+00:00"
         },
         {
             "PolicyName": "SageMakerStudioAdminIAMDefaultExecutionPolicy",
             "PolicyId": "ANPAZKAPJZG4NZY6YGCPE",
             "Arn": "arn:aws:iam::aws:policy/SageMakerStudioAdminIAMDefaultExecutionPolicy",
             "Path": "/",
-            "DefaultVersionId": "v30",
+            "DefaultVersionId": "v31",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-08-18T17:19:07+00:00",
-            "UpdateDate": "2026-11-17T21:17:08+00:00"
+            "UpdateDate": "2026-12-16T22:15:11+00:00"
         },
         {
             "PolicyName": "SageMakerStudioUserIAMPermissiveExecutionPolicy",
@@ -19441,18 +19441,6 @@
             "UpdateDate": "2026-11-19T20:47:08+00:00"
         },
         {
-            "PolicyName": "ConnectCampaignsInternalReserveRolePolicy",
-            "PolicyId": "ANPAZKAPJZG4BYHQX6E5M",
-            "Arn": "arn:aws:iam::aws:policy/service-role/ConnectCampaignsInternalReserveRolePolicy",
-            "Path": "/service-role/",
-            "DefaultVersionId": "v1",
-            "AttachmentCount": 0,
-            "PermissionsBoundaryUsageCount": 0,
-            "IsAttachable": true,
-            "CreateDate": "2026-11-19T23:27:08+00:00",
-            "UpdateDate": "2026-11-19T23:27:08+00:00"
-        },
-        {
             "PolicyName": "AWSBudgetsActionExecutionPolicy",
             "PolicyId": "ANPAZKAPJZG4I7CA7SNBP",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSBudgetsActionExecutionPolicy",
@@ -19787,6 +19775,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-15T19:07:08+00:00",
             "UpdateDate": "2026-12-15T19:07:08+00:00"
+        },
+        {
+            "PolicyName": "GlacierUsageMetricsServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4EZJFYQQ2T",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/GlacierUsageMetricsServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-16T17:47:07+00:00",
+            "UpdateDate": "2026-12-16T17:47:07+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",

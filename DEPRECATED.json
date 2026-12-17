@@ -72,6 +72,7 @@
   "AWSServiceRoleForSMS": "2026-11-10",
   "AWSServiceRoleForThorInternalDevPolicy": "2021-04-02",
   "CheesepuffsServiceRolePolicy": "2021-04-02",
+  "ConnectCampaignsInternalReserveRolePolicy": "2026-12-17",
   "GroundTruthSyntheticConsoleFullAccess": "2025-05-28",
   "GroundTruthSyntheticConsoleReadOnlyAccess": "2025-05-28",
   "NAPSPropagatorIntegTestManagedPolicy07": "2026-04-10",
