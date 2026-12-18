@@ -6341,12 +6341,12 @@
             "PolicyId": "ANPAZKAPJZG4CBGI56NFS",
             "Arn": "arn:aws:iam::aws:policy/AmazonEC2RolePolicyForLaunchWizard",
             "Path": "/",
-            "DefaultVersionId": "v12",
+            "DefaultVersionId": "v13",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2019-11-13T08:05:53+00:00",
-            "UpdateDate": "2026-08-18T19:27:15+00:00"
+            "UpdateDate": "2026-12-17T23:14:31+00:00"
         },
         {
             "PolicyName": "AWSDataExchangeReadOnly",
@@ -10817,12 +10817,12 @@
             "PolicyId": "ANPAZKAPJZG4IV6FHD2UE",
             "Arn": "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v15",
+            "DefaultVersionId": "v16",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2022-04-04T17:24:29+00:00",
-            "UpdateDate": "2026-05-13T17:42:22+00:00"
+            "UpdateDate": "2026-12-17T19:20:41+00:00"
         },
         {
             "PolicyName": "AmazonChimeSDKMediaPipelinesServiceLinkedRolePolicy",
@@ -17501,12 +17501,12 @@
             "PolicyId": "ANPAZKAPJZG4KEX6FTLTS",
             "Arn": "arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy",
             "Path": "/",
-            "DefaultVersionId": "v18",
+            "DefaultVersionId": "v19",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-03-26T03:42:09+00:00",
-            "UpdateDate": "2026-12-10T19:07:07+00:00"
+            "UpdateDate": "2026-12-17T18:07:48+00:00"
         },
         {
             "PolicyName": "AIDevOpsOperatorAppAccessPolicy",
@@ -17705,24 +17705,24 @@
             "PolicyId": "ANPAZKAPJZG4FFRTSYDTQ",
             "Arn": "arn:aws:iam::aws:policy/AmazonEBSCSIDriverPolicyV2",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-04-16T17:27:15+00:00",
-            "UpdateDate": "2026-04-16T17:27:15+00:00"
+            "UpdateDate": "2026-12-17T19:20:10+00:00"
         },
         {
             "PolicyName": "AmazonEBSCSIDriverEKSClusterScopedPolicy",
             "PolicyId": "ANPAZKAPJZG4KUWAGAMWF",
             "Arn": "arn:aws:iam::aws:policy/AmazonEBSCSIDriverEKSClusterScopedPolicy",
             "Path": "/",
-            "DefaultVersionId": "v2",
+            "DefaultVersionId": "v3",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-04-16T17:27:16+00:00",
-            "UpdateDate": "2026-05-28T17:27:10+00:00"
+            "UpdateDate": "2026-12-17T19:20:10+00:00"
         },
         {
             "PolicyName": "EC2ApplicationStatusChecksServiceRolePolicy",
@@ -19787,6 +19787,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-16T17:47:07+00:00",
             "UpdateDate": "2026-12-16T17:47:07+00:00"
+        },
+        {
+            "PolicyName": "AWSMarketplaceStorefrontSellerServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4CBB5OGU65",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSMarketplaceStorefrontSellerServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-17T14:41:30+00:00",
+            "UpdateDate": "2026-12-17T14:41:30+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",

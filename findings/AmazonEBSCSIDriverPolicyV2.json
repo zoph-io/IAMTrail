@@ -26,13 +26,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 986,
-            "offset": 986
+            "column": 1022,
+            "offset": 1022
           },
           "end": {
             "line": 1,
-            "column": 989,
-            "offset": 989
+            "column": 1025,
+            "offset": 1025
           }
         }
       }
@@ -65,13 +65,13 @@
         "span": {
           "start": {
             "line": 1,
-            "column": 1975,
-            "offset": 1975
+            "column": 2034,
+            "offset": 2034
           },
           "end": {
             "line": 1,
-            "column": 1978,
-            "offset": 1978
+            "column": 2037,
+            "offset": 2037
           }
         }
       }
