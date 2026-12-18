@@ -448,6 +448,7 @@
                     ],
                     "Resource": [
                         "arn:aws:ssm:*:*:automation-definition/AWS-CreateImage:$DEFAULT",
+                        "arn:aws:ssm:*:*:document/AWS-CreateImage",
                         "arn:aws:ssm:*:*:document/AWSMigration-ValidateNetworkConnectivity",
                         "arn:aws:ssm:*:*:document/AWSMigration-VerifyMountedVolumes",
                         "arn:aws:ssm:*:*:document/AWSMigration-ValidateHttpResponse",
@@ -675,8 +676,8 @@
                 }
             ]
         },
-        "VersionId": "v10",
+        "VersionId": "v11",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-06-18T22:57:18+00:00"
+        "CreateDate": "2026-12-18T20:28:38+00:00"
     }
 }
