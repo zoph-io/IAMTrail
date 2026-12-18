@@ -177,7 +177,8 @@
                     ],
                     "Resource": [
                         "arn:aws:ssm:*:*:document/AWSSAP-InstallBackint",
-                        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup"
+                        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup",
+                        "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage"
                     ]
                 },
                 {
@@ -196,8 +197,8 @@
                 }
             ]
         },
-        "VersionId": "v12",
+        "VersionId": "v13",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-08-18T19:27:15+00:00"
+        "CreateDate": "2026-12-17T23:14:31+00:00"
     }
 }
