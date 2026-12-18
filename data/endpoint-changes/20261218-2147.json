@@ -1,0 +1,15 @@
+{
+  "detected_at": "2026-12-18T21:47:31.289Z",
+  "botocore_commit": "9f8276057b3a55dae1eb5d9f968ee39c63acdf0d",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/9f8276057b3a55dae1eb5d9f968ee39c63acdf0d",
+  "summary": "1 new service",
+  "changes": [
+    {
+      "type": "new_service",
+      "partition": "aws-us-gov",
+      "id": "ssm-quicksetup",
+      "description": "ssm-quicksetup (2 endpoints)",
+      "endpoint_count": 2
+    }
+  ]
+}
