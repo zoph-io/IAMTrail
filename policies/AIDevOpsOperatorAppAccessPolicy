@@ -7,6 +7,7 @@
                     "Sid": "AllowOperatorAgentSpaceActions",
                     "Effect": "Allow",
                     "Action": [
+                        "aidevops:CompleteUserAssociation",
                         "aidevops:CreateAccessToken",
                         "aidevops:CreateAsset",
                         "aidevops:CreateAssetFile",
@@ -18,6 +19,7 @@
                         "aidevops:DeleteAssetFile",
                         "aidevops:DeleteKnowledgeItem",
                         "aidevops:DeleteTrigger",
+                        "aidevops:DeleteUserAssociation",
                         "aidevops:DescribeServices",
                         "aidevops:DescribeSupportLevel",
                         "aidevops:DiscoverTopology",
@@ -35,7 +37,9 @@
                         "aidevops:GetPlan",
                         "aidevops:GetRecommendation",
                         "aidevops:GetTrigger",
+                        "aidevops:GetUserAssociation",
                         "aidevops:InitiateChatForCase",
+                        "aidevops:InitiateUserAssociation",
                         "aidevops:ListAccessTokens",
                         "aidevops:ListAgentSpaceMetrics",
                         "aidevops:ListAssetChanges",
@@ -54,6 +58,7 @@
                         "aidevops:ListPendingMessages",
                         "aidevops:ListRecommendations",
                         "aidevops:ListTriggers",
+                        "aidevops:ListUserAssociations",
                         "aidevops:ListWebhooks",
                         "aidevops:RevokeAccessToken",
                         "aidevops:RotateAccessToken",
@@ -68,7 +73,8 @@
                         "aidevops:UpdateGoal",
                         "aidevops:UpdateKnowledgeItem",
                         "aidevops:UpdateRecommendation",
-                        "aidevops:UpdateTrigger"
+                        "aidevops:UpdateTrigger",
+                        "aidevops:UpdateUserAssociation"
                     ],
                     "Resource": [
                         "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
@@ -145,8 +151,8 @@
                 }
             ]
         },
-        "VersionId": "v14",
+        "VersionId": "v15",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-12-10T19:17:07+00:00"
+        "CreateDate": "2026-12-19T20:15:22+00:00"
     }
 }
