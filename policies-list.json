@@ -3365,12 +3365,12 @@
             "PolicyId": "ANPAJZ5IWYMXO5QDB4QOG",
             "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess",
             "Path": "/",
-            "DefaultVersionId": "v29",
+            "DefaultVersionId": "v30",
             "AttachmentCount": 1,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2017-11-29T13:07:59+00:00",
-            "UpdateDate": "2026-02-12T17:58:32+00:00"
+            "UpdateDate": "2026-12-18T23:51:50+00:00"
         },
         {
             "PolicyName": "AmazonFreeRTOSFullAccess",
@@ -13493,12 +13493,12 @@
             "PolicyId": "ANPAZKAPJZG4GNEJEKJLM",
             "Arn": "arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryConsoleFullAccess_v2",
             "Path": "/",
-            "DefaultVersionId": "v10",
+            "DefaultVersionId": "v11",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2023-11-27T13:35:19+00:00",
-            "UpdateDate": "2026-06-18T22:57:18+00:00"
+            "UpdateDate": "2026-12-18T20:28:38+00:00"
         },
         {
             "PolicyName": "AmazonOneEnterpriseFullAccess",
@@ -19577,12 +19577,12 @@
             "PolicyId": "ANPAZKAPJZG4BSKSZNF34",
             "Arn": "arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-11-29T19:07:08+00:00",
-            "UpdateDate": "2026-11-29T19:07:08+00:00"
+            "UpdateDate": "2026-12-18T23:54:22+00:00"
         },
         {
             "PolicyName": "AmazonSageMakerAIModelMonitoringAccess",
