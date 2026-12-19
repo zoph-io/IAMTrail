@@ -302,7 +302,8 @@
                         "glue:GetGlossaryTerm",
                         "glue:ListGlossaryTerms",
                         "glue:GetFormType",
-                        "glue:ListFormTypes"
+                        "glue:ListFormTypes",
+                        "aws-catalog:GetCatalogDiscovery"
                     ],
                     "Resource": "*",
                     "Condition": {
@@ -530,11 +531,25 @@
                             "aws:ResourceAccount": "${aws:PrincipalAccount}"
                         }
                     }
+                },
+                {
+                    "Sid": "BedrockMarketplace",
+                    "Effect": "Allow",
+                    "Action": [
+                        "aws-marketplace:Subscribe",
+                        "aws-marketplace:ViewSubscriptions"
+                    ],
+                    "Resource": "*",
+                    "Condition": {
+                        "StringEquals": {
+                            "aws:CalledViaLast": "bedrock.amazonaws.com"
+                        }
+                    }
                 }
             ]
         },
-        "VersionId": "v1",
+        "VersionId": "v2",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-29T19:07:08+00:00"
+        "CreateDate": "2026-12-18T23:54:22+00:00"
     }
 }
