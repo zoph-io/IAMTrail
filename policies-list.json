@@ -17513,12 +17513,12 @@
             "PolicyId": "ANPAZKAPJZG4ELWEUAH5T",
             "Arn": "arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy",
             "Path": "/",
-            "DefaultVersionId": "v14",
+            "DefaultVersionId": "v15",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-03-26T03:42:13+00:00",
-            "UpdateDate": "2026-12-10T19:17:07+00:00"
+            "UpdateDate": "2026-12-19T20:15:22+00:00"
         },
         {
             "PolicyName": "AIDevOpsAgentFullAccess",

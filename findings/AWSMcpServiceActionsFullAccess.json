@@ -58,6 +58,64 @@
     ]
   },
   {
+    "findingDetails": "Using iam:AttachGroupPolicy, iam:AttachRolePolicy, iam:AttachUserPolicy, iam:CreatePolicyVersion, iam:PutGroupPolicy, iam:PutRolePolicy, iam:PutUserPolicy with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.",
+    "findingType": "SECURITY_WARNING",
+    "issueCode": "IAM_PERMISSIONS_MANAGEMENT_WITH_STAR_IN_RESOURCE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-security-warning-iam-permissions-management-with-star-in-resource",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 0
+          },
+          {
+            "value": "Action"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 106,
+            "offset": 106
+          },
+          "end": {
+            "line": 1,
+            "column": 109,
+            "offset": 109
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 0
+          },
+          {
+            "value": "Resource"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 123,
+            "offset": 123
+          },
+          "end": {
+            "line": 1,
+            "column": 126,
+            "offset": 126
+          }
+        }
+      }
+    ]
+  },
+  {
     "findingDetails": "Using wildcards (*) in the action and the resource can be overly permissive because it allows iam:PassRole permissions on all resources. We recommend that you specify resource ARNs or add the iam:PassedToService condition key to your statement.",
     "findingType": "SECURITY_WARNING",
     "issueCode": "PASS_ROLE_WITH_STAR_IN_ACTION_AND_RESOURCE",

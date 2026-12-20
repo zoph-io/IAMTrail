@@ -23,6 +23,123 @@
     ]
   },
   {
+    "findingDetails": "Using iam:AttachRolePolicy, iam:CreatePolicyVersion, iam:PutRolePolicy with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.",
+    "findingType": "SECURITY_WARNING",
+    "issueCode": "IAM_PERMISSIONS_MANAGEMENT_WITH_STAR_IN_RESOURCE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-security-warning-iam-permissions-management-with-star-in-resource",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 1
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 2
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 871,
+            "offset": 871
+          },
+          "end": {
+            "line": 1,
+            "column": 893,
+            "offset": 893
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 1
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 8
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 1001,
+            "offset": 1001
+          },
+          "end": {
+            "line": 1,
+            "column": 1020,
+            "offset": 1020
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 1
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 16
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 1152,
+            "offset": 1152
+          },
+          "end": {
+            "line": 1,
+            "column": 1177,
+            "offset": 1177
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 1
+          },
+          {
+            "value": "Resource"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 5456,
+            "offset": 5456
+          },
+          "end": {
+            "line": 1,
+            "column": 5459,
+            "offset": 5459
+          }
+        }
+      }
+    ]
+  },
+  {
     "findingDetails": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs or add the iam:PassedToService condition key to your statement.",
     "findingType": "SECURITY_WARNING",
     "issueCode": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
@@ -84,6 +201,123 @@
     ]
   },
   {
+    "findingDetails": "Using iam:AttachRolePolicy, iam:CreatePolicyVersion, iam:PutRolePolicy with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.",
+    "findingType": "SECURITY_WARNING",
+    "issueCode": "IAM_PERMISSIONS_MANAGEMENT_WITH_STAR_IN_RESOURCE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-security-warning-iam-permissions-management-with-star-in-resource",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 2
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 54
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 7261,
+            "offset": 7261
+          },
+          "end": {
+            "line": 1,
+            "column": 7280,
+            "offset": 7280
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 2
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 56
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 7302,
+            "offset": 7302
+          },
+          "end": {
+            "line": 1,
+            "column": 7324,
+            "offset": 7324
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 2
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 63
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 7466,
+            "offset": 7466
+          },
+          "end": {
+            "line": 1,
+            "column": 7491,
+            "offset": 7491
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 2
+          },
+          {
+            "value": "Resource"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 8197,
+            "offset": 8197
+          },
+          "end": {
+            "line": 1,
+            "column": 8200,
+            "offset": 8200
+          }
+        }
+      }
+    ]
+  },
+  {
     "findingDetails": "Using the iam:PassRole action with wildcards (*) in the resource can be overly permissive because it allows iam:PassRole permissions on multiple resources. We recommend that you specify resource ARNs or add the iam:PassedToService condition key to your statement.",
     "findingType": "SECURITY_WARNING",
     "issueCode": "PASS_ROLE_WITH_STAR_IN_RESOURCE",
@@ -139,6 +373,95 @@
             "line": 1,
             "column": 8200,
             "offset": 8200
+          }
+        }
+      }
+    ]
+  },
+  {
+    "findingDetails": "Using iam:AttachRolePolicy, iam:PutRolePolicy with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.",
+    "findingType": "SECURITY_WARNING",
+    "issueCode": "IAM_PERMISSIONS_MANAGEMENT_WITH_STAR_IN_RESOURCE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-security-warning-iam-permissions-management-with-star-in-resource",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 7
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 19
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 9959,
+            "offset": 9959
+          },
+          "end": {
+            "line": 1,
+            "column": 9981,
+            "offset": 9981
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 7
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 23
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 10047,
+            "offset": 10047
+          },
+          "end": {
+            "line": 1,
+            "column": 10066,
+            "offset": 10066
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 7
+          },
+          {
+            "value": "Resource"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 10991,
+            "offset": 10991
+          },
+          "end": {
+            "line": 1,
+            "column": 10994,
+            "offset": 10994
           }
         }
       }

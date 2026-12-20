@@ -1,0 +1,63 @@
+[
+  {
+    "findingDetails": "Using iam:AttachUserPolicy with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.",
+    "findingType": "SECURITY_WARNING",
+    "issueCode": "IAM_PERMISSIONS_MANAGEMENT_WITH_STAR_IN_RESOURCE",
+    "learnMoreLink": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html#access-analyzer-reference-policy-checks-security-warning-iam-permissions-management-with-star-in-resource",
+    "locations": [
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 8
+          },
+          {
+            "value": "Action"
+          },
+          {
+            "index": 0
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 2633,
+            "offset": 2633
+          },
+          "end": {
+            "line": 1,
+            "column": 2655,
+            "offset": 2655
+          }
+        }
+      },
+      {
+        "path": [
+          {
+            "value": "Statement"
+          },
+          {
+            "index": 8
+          },
+          {
+            "value": "Resource"
+          }
+        ],
+        "span": {
+          "start": {
+            "line": 1,
+            "column": 2694,
+            "offset": 2694
+          },
+          "end": {
+            "line": 1,
+            "column": 2697,
+            "offset": 2697
+          }
+        }
+      }
+    ]
+  }
+]
