@@ -1,0 +1,46 @@
+{
+  "detected_at": "2026-12-22T22:53:42.325Z",
+  "botocore_commit": "5c6dd691cc12bce7879ce57e073966d357b8e836",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/5c6dd691cc12bce7879ce57e073966d357b8e836",
+  "summary": "2 new services, 1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "ssm-quicksetup",
+      "id": "ssm-quicksetup",
+      "new_regions": [
+        "af-south-1",
+        "ap-east-1",
+        "ap-east-2",
+        "ap-south-2",
+        "ap-southeast-3",
+        "ap-southeast-4",
+        "ap-southeast-5",
+        "ap-southeast-6",
+        "ap-southeast-7",
+        "ca-west-1",
+        "eu-central-2",
+        "eu-south-1",
+        "eu-south-2",
+        "il-central-1",
+        "mx-central-1"
+      ],
+      "description": "ssm-quicksetup expanded to af-south-1, ap-east-1, ap-east-2, ap-south-2, ap-southeast-3, ap-southeast-4, ap-southeast-5, ap-southeast-6, ap-southeast-7, ca-west-1, eu-central-2, eu-south-1, eu-south-2, il-central-1, mx-central-1"
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-iso-b",
+      "id": "vpc-lattice",
+      "description": "vpc-lattice (1 endpoint)",
+      "endpoint_count": 1
+    },
+    {
+      "type": "new_service",
+      "partition": "aws-iso-f",
+      "id": "emr-serverless",
+      "description": "emr-serverless (2 endpoints)",
+      "endpoint_count": 2
+    }
+  ]
+}
