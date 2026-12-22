@@ -218,7 +218,8 @@
                         "ec2:GetCoipPoolUsage",
                         "ec2:GetSecurityGroupsForVpc",
                         "ec2:DescribeVpcPeeringConnections",
-                        "ec2:DescribeIpamPools"
+                        "ec2:DescribeIpamPools",
+                        "ec2:ValidateSecurityGroupQuotasForInterface"
                     ],
                     "Resource": "*"
                 },
@@ -236,8 +237,8 @@
                 }
             ]
         },
-        "VersionId": "v10",
+        "VersionId": "v11",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-08-20T23:07:13+00:00"
+        "CreateDate": "2026-12-22T19:20:20+00:00"
     }
 }
