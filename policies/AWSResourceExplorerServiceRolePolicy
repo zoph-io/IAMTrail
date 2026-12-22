@@ -767,7 +767,10 @@
                         "servicecatalog:DescribeRecord",
                         "servicecatalog:ScanProvisionedProducts",
                         "servicediscovery:GetServiceAttributes",
-                        "uxc:GetAccountCustomizations"
+                        "uxc:GetAccountCustomizations",
+                        "kinesisanalytics:DescribeSnapshot",
+                        "kinesisanalytics:ListSnapshots",
+                        "s3vectors:GetVectorBucketLogging"
                     ],
                     "Resource": "*"
                 },
@@ -802,7 +805,21 @@
                         "arn:aws:apigateway:*::/apis/*/routes/*",
                         "arn:aws:apigateway:*::/apis/*/stages/*",
                         "arn:aws:apigateway:*::/apis/*/integrations",
-                        "arn:aws:apigateway:*::/apis/*/integrations/*"
+                        "arn:aws:apigateway:*::/apis/*/integrations/*",
+                        "arn:aws:apigateway:*::/account",
+                        "arn:aws:apigateway:*::/domainnames",
+                        "arn:aws:apigateway:*::/domainnames/*",
+                        "arn:aws:apigateway:*::/clientcertificates",
+                        "arn:aws:apigateway:*::/clientcertificates/*",
+                        "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*/integration",
+                        "arn:aws:apigateway:*::/usageplans",
+                        "arn:aws:apigateway:*::/usageplans/*",
+                        "arn:aws:apigateway:*::/v2/apis/*/routes",
+                        "arn:aws:apigateway:*::/v2/apis/*/routes/*",
+                        "arn:aws:apigateway:*::/v2/apis",
+                        "arn:aws:apigateway:*::/v2/apis/*",
+                        "arn:aws:apigateway:*::/v2/apis/*/integrations",
+                        "arn:aws:apigateway:*::/v2/apis/*/integrations/*"
                     ]
                 },
                 {
@@ -4154,8 +4171,8 @@
                 }
             ]
         },
-        "VersionId": "v63",
+        "VersionId": "v64",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-12-10T18:57:07+00:00"
+        "CreateDate": "2026-12-22T00:34:42+00:00"
     }
 }
