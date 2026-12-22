@@ -1,0 +1,18 @@
+{
+  "detected_at": "2026-12-22T00:18:18.573Z",
+  "botocore_commit": "65120e480706a1d8268482015975f6d0724c9882",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/65120e480706a1d8268482015975f6d0724c9882",
+  "summary": "1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "eventsv2",
+      "id": "eventsv2",
+      "new_regions": [
+        "eu-west-2"
+      ],
+      "description": "eventsv2 expanded to eu-west-2"
+    }
+  ]
+}
