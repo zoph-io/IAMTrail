@@ -12825,6 +12825,9 @@
       "gcp-cloudrunserviceimages-001",
       "gcp-cloudrunserviceimages-002"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L1155-L1199"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -12929,7 +12932,7 @@
     },
     "gitMetadata": {
       "created": "2026-11-28T01:57:50Z",
-      "lastUpdated": "2026-12-04T18:43:45Z",
+      "lastUpdated": "2026-12-21T13:37:48Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -13014,12 +13017,16 @@
     "prerequisites": {
       "admin": [
         "A target (runtime) service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role",
-        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`. The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available in the project. If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead"
+        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`",
+        "If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available in the project",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
         "A target (runtime) service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs` (or the Compute Engine default service account, used when `buildServiceAccount` is omitted)",
+        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`",
+        "If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available in the project",
         "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
@@ -13234,8 +13241,13 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        },
         {
           "name": "WebbinRoot",
           "email": "74038921+WebbinRoot@users.noreply.github.com",
@@ -13308,15 +13320,20 @@
     "description": "A principal with `iam.serviceAccounts.actAs` on an existing gen1 Cloud Function's runtime and build service accounts, plus `cloudfunctions.functions.update` and `cloudfunctions.functions.call`, can update that first-generation (gen1) Cloud Function -- overwriting its source code with attacker-controlled code while it keeps running as its existing privileged service account -- then synchronously invoke it through the Cloud Functions CallFunction API and retrieve that service account's OAuth access token from the metadata server. The attacker can then use the stolen token with all permissions granted to the attached service account. Unlike second-generation functions (`gcp-cloudrunservicefunctions-002`, which run on Cloud Run and execute at deploy time), a gen1 function is not backed by Cloud Run and is invoked directly through `cloudfunctions.functions.call`, so no Cloud Run permission is involved.",
     "prerequisites": {
       "admin": [
-        "An existing first-generation Cloud Function must exist that the attacker can update (`cloudfunctions.functions.update`), whose runtime service account is privileged",
-        "The attacker must hold `iam.serviceAccounts.actAs` on the function's runtime service account (the privileged account it runs as) AND on its Cloud Build build service account -- a gen1 code update re-checks actAs on both",
-        "The runtime service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role",
-        "The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available. The build service account needs the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`. If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead"
+        "An existing first-generation Cloud Function must exist that the attacker can update (`cloudfunctions.functions.update`)",
+        "The attacker must hold `iam.serviceAccounts.actAs` on the function's runtime service account AND on its Cloud Build build service account -- a gen1 code update re-checks actAs on both",
+        "The build service account must have the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`",
+        "If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available in the project",
+        "The function's runtime service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
         "An existing first-generation Cloud Function must exist that the attacker can update (`cloudfunctions.functions.update`)",
-        "The attacker must hold `iam.serviceAccounts.actAs` on the function's runtime service account AND its build service account (gen1 re-checks both on update)",
-        "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
+        "The attacker must hold `iam.serviceAccounts.actAs` on the function's runtime service account AND on its Cloud Build build service account -- a gen1 code update re-checks actAs on both",
+        "The build service account must have the `is_cf_build_capable` minimum (`artifactregistry.repositories.downloadArtifacts`, `artifactregistry.repositories.uploadArtifacts`, `logging.logEntries.create`; add `storage.objects.get` on the GCF-managed `gcf-sources-*` staging bucket when deploying via `generateUploadUrl`/gcloud staging rather than a pre-staged external bucket), satisfied by `roles/cloudbuild.builds.builder`",
+        "If `buildServiceAccount` is omitted, gen1 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Build, and Artifact Registry APIs and their service agents must be available in the project",
+        "The function's runtime service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
     "exploitationSteps": {
@@ -13530,17 +13547,17 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
-        {
-          "name": "WebbinRoot",
-          "email": "74038921+WebbinRoot@users.noreply.github.com",
-          "githubUsername": "WebbinRoot"
-        },
         {
           "name": "Seth Art",
           "email": "seth.art@datadoghq.com",
           "githubUsername": "sethsec"
+        },
+        {
+          "name": "WebbinRoot",
+          "email": "74038921+WebbinRoot@users.noreply.github.com",
+          "githubUsername": "WebbinRoot"
         }
       ]
     },
@@ -13621,13 +13638,16 @@
     "prerequisites": {
       "admin": [
         "A target (runtime) service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role",
-        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the Cloud Run Functions build-capable permissions (`is_cf_v2_build_capable` -- Artifact Registry download/upload, log write, and `storage.objects.get` on the `gcf-v2-sources-*` staging bucket, satisfied by `roles/cloudbuild.builds.builder`). If `buildConfig.serviceAccount` is omitted, gen2 falls back to the Compute Engine default service account and the attacker needs actAs on that instead",
-        "The Cloud Functions, Cloud Run, Cloud Build, and Artifact Registry APIs and their required service agents must be available in the target project"
+        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the Cloud Run Functions build-capable permissions (`is_cf_v2_build_capable` -- Artifact Registry download/upload, log write, and `storage.objects.get` on the `gcf-v2-sources-*` staging bucket, satisfied by `roles/cloudbuild.builds.builder`)",
+        "If `buildConfig.serviceAccount` is omitted, gen2 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Run, Cloud Build, and Artifact Registry APIs and their required service agents must be available in the target project",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
         "A target (runtime) service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs` (or the Compute Engine default service account, used when `buildConfig.serviceAccount` is omitted)",
+        "A build service account must exist on which the attacker holds `iam.serviceAccounts.actAs`, with the Cloud Run Functions build-capable permissions (`is_cf_v2_build_capable` -- Artifact Registry download/upload, log write, and `storage.objects.get` on the `gcf-v2-sources-*` staging bucket, satisfied by `roles/cloudbuild.builds.builder`)",
+        "If `buildConfig.serviceAccount` is omitted, gen2 falls back to the Compute Engine default service account and the attacker needs `iam.serviceAccounts.actAs` on that account instead",
+        "The Cloud Functions, Cloud Run, Cloud Build, and Artifact Registry APIs and their required service agents must be available in the target project",
         "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
@@ -13832,8 +13852,13 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        },
         {
           "name": "WebbinRoot",
           "email": "74038921+WebbinRoot@users.noreply.github.com",
@@ -13928,7 +13953,7 @@
       ],
       "lateral": [
         "An existing Cloud Run Functions (gen2) function must run as a service account on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The attacker must also hold `iam.serviceAccounts.actAs` on the function's Cloud Build service account, unless it is the same account as the runtime identity",
+        "The attacker must also hold `iam.serviceAccounts.actAs` on the function's Cloud Build service account (which carries the `is_cf_v2_build_capable` permission set), unless it is the same account as the runtime identity",
         "The attached runtime service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
@@ -14133,8 +14158,13 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        },
         {
           "name": "WebbinRoot",
           "email": "74038921+WebbinRoot@users.noreply.github.com",
@@ -14212,11 +14242,12 @@
     "prerequisites": {
       "admin": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role",
-        "The project must permit Cloud Run to pull the selected public container image"
+        "The project must permit Cloud Run to pull the selected public container image",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The project must permit Cloud Run to pull the selected public container image",
         "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
@@ -14428,8 +14459,13 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        },
         {
           "name": "WebbinRoot",
           "email": "74038921+WebbinRoot@users.noreply.github.com",
@@ -14508,11 +14544,12 @@
     "prerequisites": {
       "admin": [
         "An existing Cloud Run service must run as a target service account on which the attacker holds `iam.serviceAccounts.actAs` (or the attacker swaps in a new target service account they hold `iam.serviceAccounts.actAs` on)",
-        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role",
-        "The project must permit Cloud Run to pull the selected replacement container image"
+        "The project must permit Cloud Run to pull the selected replacement container image",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
-        "An existing Cloud Run service must run as a service account on which the attacker holds `iam.serviceAccounts.actAs` (or the attacker swaps in such a service account)",
+        "An existing Cloud Run service must run as a target service account on which the attacker holds `iam.serviceAccounts.actAs` (or the attacker swaps in a new target service account they hold `iam.serviceAccounts.actAs` on)",
+        "The project must permit Cloud Run to pull the selected replacement container image",
         "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
@@ -14573,6 +14610,7 @@
     "limitations": "This path provides administrative access only when the hijacked service's runtime service account has administrative project permissions such as `roles/owner`, `roles/editor`, or an equivalent custom role. A narrowly scoped runtime account yields only those permissions, although they may enable further escalation.\n\nAn existing Cloud Run service must already be present for the attacker to update; this is the key difference from `gcp-cloudrunserviceimages-001`, which creates a fresh service. Cloud Run always enforces `iam.serviceAccounts.actAs` on the service's current runtime service account for any update, so the attacker cannot hijack a service running as a service account they lack actAs on merely by changing the image. The malicious container must bind the port to pass Cloud Run's TCP startup probe and be able to reach an exfiltration channel; organization policies, VPC Service Controls, egress restrictions, Binary Authorization, or restrictions on external container images can prevent the demonstrated payload. OAuth access tokens are short-lived, but the attacker can obtain new tokens while the service remains updatable or running.\n",
     "discoveryAttribution": {
       "firstDocumented": {
+        "author": "Scott Weston",
         "source": "pathfinding.cloud",
         "date": 2026
       },
@@ -14711,8 +14749,13 @@
     },
     "gitMetadata": {
       "created": "2026-11-25T18:36:17Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
+        {
+          "name": "Seth Art",
+          "email": "seth.art@datadoghq.com",
+          "githubUsername": "sethsec"
+        },
         {
           "name": "WebbinRoot",
           "email": "74038921+WebbinRoot@users.noreply.github.com",
@@ -14782,11 +14825,12 @@
     "prerequisites": {
       "admin": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path",
-        "The Cloud Scheduler API must be enabled in the project, and the Cloud Scheduler service agent (`service-PROJECT_NUMBER@gcp-sa-cloudscheduler.iam.gserviceaccount.com`) must have `roles/iam.serviceAccountTokenCreator` on the target service account (auto-configured via `roles/cloudscheduler.serviceAgent` when the API is enabled)"
+        "The Cloud Scheduler API must be enabled in the project, and the Cloud Scheduler service agent (`service-PROJECT_NUMBER@gcp-sa-cloudscheduler.iam.gserviceaccount.com`) must have `roles/iam.serviceAccountTokenCreator` on the target service account (auto-configured via `roles/cloudscheduler.serviceAgent` when the API is enabled)",
+        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path"
       ],
       "lateral": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Cloud Scheduler API must be enabled in the project, and the Cloud Scheduler service agent (`service-PROJECT_NUMBER@gcp-sa-cloudscheduler.iam.gserviceaccount.com`) must have `roles/iam.serviceAccountTokenCreator` on the target service account (auto-configured via `roles/cloudscheduler.serviceAgent` when the API is enabled)",
         "The target service account must hold permissions to call a Google API that provides useful access or a stepping stone; any Google API endpoint reachable via googleapis.com with a suitable HTTP method is a candidate"
       ]
     },
@@ -14867,7 +14911,7 @@
     "limitations": "Unlike Cloud Run or Cloud Functions privilege escalation paths, Cloud Scheduler does not execute arbitrary attacker code and the `oauthToken` mechanism restricts the target URI to googleapis.com domains. The attacker cannot point the job at an arbitrary external endpoint to capture the bearer token; instead, the attack is a single pre-configured API call. This means the attacker must know in advance exactly which API call to make and exactly what request body to send (including the full current IAM policy if calling `setIamPolicy` with existing bindings preserved).\n\nThe exploitation steps show `projects.setIamPolicy` as the example API call because it directly grants the attacker administrative access in one step, but the target URI can be any googleapis.com endpoint the target SA has permission to call. Other high-value examples include: `iam.googleapis.com` to create a service account key (`serviceAccounts.keys.create`) or create a new service account (`serviceAccounts.create`), `storage.googleapis.com` to read sensitive bucket contents, or any other Google API that provides a useful capability or stepping stone based on the target SA's roles.\n\nThe Cloud Scheduler service agent must have `roles/iam.serviceAccountTokenCreator` on the target SA for token minting to succeed; this is auto-satisfied when the Cloud Scheduler API is enabled, but may be absent in custom or restricted environments. The technique also requires the target SA to hold the specific permission needed to execute the chosen API call (e.g., `resourcemanager.projects.setIamPolicy` for the `setIamPolicy` escalation path).\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -14897,6 +14941,9 @@
       "gcp-cloudbuild-001",
       "gcp-cloudrunserviceimages-001"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L1202-L1244"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -14989,17 +15036,17 @@
     },
     "gitMetadata": {
       "created": "2026-11-28T01:57:50Z",
-      "lastUpdated": "2026-12-11T01:20:04Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
-        {
-          "name": "WebbinRoot",
-          "email": "74038921+WebbinRoot@users.noreply.github.com",
-          "githubUsername": "WebbinRoot"
-        },
         {
           "name": "Seth Art",
           "email": "seth.art@datadoghq.com",
           "githubUsername": "sethsec"
+        },
+        {
+          "name": "WebbinRoot",
+          "email": "74038921+WebbinRoot@users.noreply.github.com",
+          "githubUsername": "WebbinRoot"
         }
       ]
     },
@@ -15066,12 +15113,13 @@
       "admin": [
         "An existing Cloud Scheduler HTTP job must exist in the project on which the attacker holds `cloudscheduler.jobs.update`",
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path",
-        "The Cloud Scheduler service agent token-creator prerequisite for the target SA must be satisfied (see `gcp-cloudscheduler-001` prerequisites)"
+        "The Cloud Scheduler service agent token-creator prerequisite for the target SA must be satisfied (see `gcp-cloudscheduler-001` prerequisites)",
+        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path"
       ],
       "lateral": [
-        "An existing Cloud Scheduler HTTP job must exist on which the attacker holds `cloudscheduler.jobs.update`",
+        "An existing Cloud Scheduler HTTP job must exist in the project on which the attacker holds `cloudscheduler.jobs.update`",
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Cloud Scheduler service agent token-creator prerequisite for the target SA must be satisfied (see `gcp-cloudscheduler-001` prerequisites)",
         "The target service account must hold permissions to call a Google API that provides useful access or a stepping stone"
       ]
     },
@@ -15152,7 +15200,7 @@
     "limitations": "An existing Cloud Scheduler HTTP job must be present and the attacker must hold `cloudscheduler.jobs.update` and `cloudscheduler.jobs.get` on it. A project with no HTTP-type Cloud Scheduler jobs (only Pub/Sub or App Engine targets) is not exploitable via this path.\n\nUnlike Cloud Run or Cloud Functions privilege escalation paths, Cloud Scheduler does not execute arbitrary attacker code, and the `oauthToken` mechanism restricts the target URI to googleapis.com domains. The attacker cannot capture the bearer token at an external endpoint; the entire value is in the side-effect of the single pre-configured API call. The attacker must know in advance what API call to make and what request body to include. Updating an existing job with a new `httpTarget` URI and SA will disrupt any legitimate consumer that depended on the original job's behavior, which may be detectable.\n\nThe exploitation steps show `projects.setIamPolicy` as the example API call, but the target URI can be any googleapis.com endpoint the target SA has permission to call. Other high-value examples include: `iam.googleapis.com` to create a service account key (`serviceAccounts.keys.create`) or create a new service account (`serviceAccounts.create`), `storage.googleapis.com` to read sensitive bucket contents, or any other Google API that provides a useful capability or stepping stone based on the target SA's roles.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -15182,6 +15230,9 @@
       "gcp-cloudbuild-001",
       "gcp-cloudrunserviceimages-002"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L1245-L1291"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -15274,7 +15325,7 @@
     },
     "gitMetadata": {
       "created": "2026-11-28T01:57:50Z",
-      "lastUpdated": "2026-12-17T18:33:33Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -15346,11 +15397,12 @@
     "prerequisites": {
       "admin": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path",
-        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)"
+        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)",
+        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path"
       ],
       "lateral": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)",
         "The target service account must hold permissions to call a Google API that provides useful access or a stepping stone; any googleapis.com endpoint reachable with a suitable HTTP method is a candidate"
       ]
     },
@@ -15416,7 +15468,7 @@
     "limitations": "Like Cloud Scheduler, Cloud Tasks with `oauthToken` restricts the target URI to googleapis.com domains and does not return the HTTP response body to the attacker \u2014 the attack is a single pre-configured API call whose value lies entirely in the side-effect of that call executing as the target SA. The attacker must know in advance exactly which API call to make and what request body to send (including the full current IAM policy if calling `setIamPolicy` with existing bindings preserved).\n\nCloud Tasks additionally supports `oidcToken`, which removes the googleapis.com restriction and allows the task to be sent to any HTTPS URL including attacker-controlled listeners, enabling identity proof via OIDC JWT capture. That variant is not covered here but is a higher-impact exfil path when available.\n\nThe Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level for token minting to succeed; this is auto-satisfied when the Cloud Tasks API is enabled but may be absent in restricted environments.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -15447,6 +15499,9 @@
       "gcp-cloudscheduler-002",
       "gcp-cloudbuild-001"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L1294-L1352"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -15557,7 +15612,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -15630,12 +15685,13 @@
       "admin": [
         "An existing Cloud Tasks queue must be accessible to the attacker \u2014 either via a project-level `cloudtasks.tasks.create` grant or a queue-resource-scoped grant on a specific queue",
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path",
-        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)"
+        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)",
+        "The target service account must hold a role that includes `resourcemanager.projects.setIamPolicy` (such as `roles/owner` or `roles/resourcemanager.projectIamAdmin`) to enable the `setIamPolicy` escalation path"
       ],
       "lateral": [
-        "An existing Cloud Tasks queue must be accessible to the attacker",
+        "An existing Cloud Tasks queue must be accessible to the attacker \u2014 either via a project-level `cloudtasks.tasks.create` grant or a queue-resource-scoped grant on a specific queue",
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Cloud Tasks API must be enabled in the project, and the Cloud Tasks service agent (`service-PROJECT_NUMBER@gcp-sa-cloudtasks.iam.gserviceaccount.com`) must have `roles/cloudtasks.serviceAgent` at project level (auto-configured when the API is enabled)",
         "The target service account must hold permissions to call a Google API that provides useful access or a stepping stone"
       ]
     },
@@ -15696,7 +15752,7 @@
     "limitations": "Like Cloud Scheduler and `gcp-cloudtasks-001`, Cloud Tasks with `oauthToken` restricts the target URI to googleapis.com domains and does not return the HTTP response body to the attacker. The attack is a single pre-configured API call whose value lies entirely in the side-effect of that call executing as the target SA.\n\nThis path requires an existing Cloud Tasks queue to be accessible. If no queue exists and the attacker lacks `cloudtasks.queues.create`, use `gcp-cloudtasks-001` instead (which creates its own queue). If the attacker has `cloudtasks.tasks.create` only at the queue resource level, they still need to know or discover the queue name.\n\nThe Cloud Tasks service agent must have `roles/cloudtasks.serviceAgent` at project level for token minting; this is auto-configured when the Cloud Tasks API is enabled.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -15727,6 +15783,9 @@
       "gcp-cloudscheduler-002",
       "gcp-cloudbuild-001"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L1353-L1409"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -15837,7 +15896,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -15930,12 +15989,14 @@
     "prerequisites": {
       "admin": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
-        "The target service account must hold a role with elevated permissions (e.g. `roles/owner` or access to sensitive resources) worth impersonating",
         "The Compute Engine API must be enabled in the project",
-        "A VPC subnetwork must be accessible (default network is usually present)"
+        "A VPC subnetwork must be accessible (default network is usually present)",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
         "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Compute Engine API must be enabled in the project",
+        "A VPC subnetwork must be accessible (default network is usually present)",
         "The target service account must hold permissions to resources or services that provide useful access or a stepping stone"
       ]
     },
@@ -15976,7 +16037,7 @@
     "limitations": "The token exfiltration requires outbound network connectivity from the new VM to the attacker's callback URL. If the VPC has no external IP, restrictive egress firewall rules, or Cloud NAT is not configured, the startup script's curl callback will fail. In that case, SSH-key injection (injecting an SSH public key into instance metadata and using OS Login or legacy SSH daemon) is an alternative that does not require outbound connectivity \u2014 but it requires the attacker to have SSH network access to the VM after boot.\n\n`compute.instances.setServiceAccount` and `compute.instances.setMetadata` are synchronous gates: a 403 is returned immediately at create time if either is absent. The `iam.serviceAccounts.actAs` gate is asynchronous: the create call returns 200 but the operation silently fails. Poll the zone operations endpoint to confirm success.\n\n`compute.subnetworks.useExternalIp` is required only for external IP assignment. Use `--no-address` and Cloud NAT for private-only egress.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -16009,6 +16070,9 @@
       "gcp-compute-002",
       "gcp-compute-003"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L402-L448"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -16093,7 +16157,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -16160,14 +16224,14 @@
     "description": "A principal with `iam.serviceAccounts.actAs` on the service account attached to a running Compute Engine instance and `compute.instances.setMetadata` + `compute.instances.reset` on that instance can inject a startup script into the instance's metadata and then reset (hard reboot) it. On reboot, the injected script runs as root and reads the SA's OAuth2 token from the GCE metadata endpoint, exfiltrating it to an attacker-controlled callback URL. This is the existing-actas variant \u2014 the target VM already exists and already has the privileged SA attached; the attacker modifies the metadata of the existing resource rather than creating a new one. `iam.serviceAccounts.actAs` is enforced asynchronously at setMetadata time \u2014 the HTTP call returns 200/RUNNING but the operation silently fails if actAs is not held. The setMetadata call requires the current metadata fingerprint to prevent blind overwrites; `compute.instances.get` provides it but is not required if the fingerprint is known. An alternative to startup-script injection is SSH-key injection \u2014 inject an SSH public key into instance metadata (no reset needed \u2014 SSH keys are live immediately via the GCE metadata SSH daemon) and then SSH into the instance to read the token from the metadata endpoint locally.",
     "prerequisites": {
       "admin": [
-        "A running Compute Engine VM must exist with a privileged service account attached",
+        "A running Compute Engine VM must exist with a service account attached (`instances.reset` only works on running instances)",
         "The attacker must hold `iam.serviceAccounts.actAs` on the SA attached to that VM",
-        "The VM must be in RUNNING state (instances.reset only works on running instances)"
+        "The attached SA must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
-        "A running Compute Engine VM must exist with a service account attached",
+        "A running Compute Engine VM must exist with a service account attached (`instances.reset` only works on running instances)",
         "The attacker must hold `iam.serviceAccounts.actAs` on the SA attached to that VM",
-        "The SA must hold permissions to resources or services that provide useful access"
+        "The attached SA must hold permissions to resources or services that provide useful access"
       ]
     },
     "exploitationSteps": {
@@ -16222,7 +16286,7 @@
     "limitations": "The startup-script exfiltration requires outbound network connectivity from the target VM. If the VM has no external IP, restrictive egress firewall rules, or Cloud NAT is not configured, the token POST will fail. In that case, SSH-key injection is an alternative: inject an SSH public key into instance metadata (no reset needed \u2014 the GCE metadata SSH daemon picks up new keys immediately) and SSH into the instance to read the token from the metadata endpoint locally. SSH-key injection does not trigger a reboot and may be less detectable, but requires the attacker to have SSH network access to the VM.\n\n`iam.serviceAccounts.actAs` is enforced asynchronously at setMetadata time \u2014 the call returns 200 even if actAs is absent, but the metadata is never written. Poll the zone operations endpoint (`/zones/ZONE/operations/OPERATION_ID`) to confirm the metadata was actually applied before triggering the reset.\n\n`compute.instances.reset` only works on instances in RUNNING state. Use `gcp-compute-003` (`START_COMPUTE_STARTUP_SA`) for instances in STOPPED state.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -16255,6 +16319,9 @@
       "gcp-compute-001",
       "gcp-compute-003"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L331-L366"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -16352,7 +16419,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -16419,13 +16486,14 @@
     "description": "A principal with `iam.serviceAccounts.actAs` on the service account attached to a stopped Compute Engine instance and `compute.instances.setMetadata` + `compute.instances.start` on that instance can inject a startup script into the instance's metadata and then start it. On boot, the injected script runs as root and reads the SA's OAuth2 token from the GCE metadata endpoint, exfiltrating it to an attacker-controlled callback URL. This is the stopped-instance variant of `gcp-compute-002` (`RESET_COMPUTE_STARTUP_SA`) \u2014 `compute.instances.start` requires the instance to be in TERMINATED or SUSPENDED state, and unlike `compute.instances.reset` does not cause a service interruption (the instance was already stopped). `iam.serviceAccounts.actAs` is enforced asynchronously at setMetadata time \u2014 the HTTP call returns 200 but the operation silently fails if actAs is not held. The setMetadata call requires the current metadata fingerprint. An alternative to startup-script injection is SSH-key injection \u2014 inject an SSH public key into instance metadata (SSH keys are live immediately via the GCE metadata SSH daemon after boot) and then SSH into the running instance to read the token from the metadata endpoint locally.",
     "prerequisites": {
       "admin": [
-        "A stopped (TERMINATED or SUSPENDED) Compute Engine VM must exist with a privileged service account attached",
-        "The attacker must hold `iam.serviceAccounts.actAs` on the SA attached to that VM"
+        "A stopped (TERMINATED or SUSPENDED) Compute Engine VM must exist with a service account attached",
+        "The attacker must hold `iam.serviceAccounts.actAs` on the SA attached to that VM",
+        "The attached SA must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
-        "A stopped Compute Engine VM must exist with a service account attached",
+        "A stopped (TERMINATED or SUSPENDED) Compute Engine VM must exist with a service account attached",
         "The attacker must hold `iam.serviceAccounts.actAs` on the SA attached to that VM",
-        "The SA must hold permissions to resources or services that provide useful access"
+        "The attached SA must hold permissions to resources or services that provide useful access"
       ]
     },
     "exploitationSteps": {
@@ -16480,7 +16548,7 @@
     "limitations": "The startup-script exfiltration requires outbound network connectivity from the target VM after it starts. If the VM's network configuration has no external IP, restrictive egress firewall rules, or Cloud NAT is not configured, the token POST will fail. SSH-key injection is an alternative: inject an SSH public key into instance metadata (SSH keys are live immediately after boot via the GCE metadata SSH daemon) and SSH into the running instance to read the token from the metadata endpoint locally. This requires the attacker to have SSH network access to the VM.\n\n`iam.serviceAccounts.actAs` is enforced asynchronously at setMetadata time \u2014 the call returns 200 even if actAs is absent, but the metadata is never written. Poll the zone operations endpoint to confirm the metadata was applied before starting the instance.\n\n`compute.instances.start` only works on instances in TERMINATED or SUSPENDED state; it will return 409 if the instance is RUNNING. Use `gcp-compute-002` (`RESET_COMPUTE_STARTUP_SA`) for already-running instances. Note that setMetadata can technically be called on a running instance, but `compute.instances.start` will fail \u2014 the actual constraint is that start requires a non-running state.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -16513,6 +16581,9 @@
       "gcp-compute-001",
       "gcp-compute-002"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L367-L401"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -16610,7 +16681,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -17382,6 +17453,9 @@
       "gcp-iam-002",
       "gcp-iam-003"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L108-L146"
+    },
     "attackVisualization": {
       "nodes": [
         {
@@ -17426,7 +17500,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-11T01:20:04Z",
-      "lastUpdated": "2026-12-17T18:33:33Z",
+      "lastUpdated": "2026-12-21T13:37:48Z",
       "contributors": [
         {
           "name": "Seth Art",
@@ -17488,14 +17562,22 @@
     "description": "A principal with `iam.serviceAccounts.actAs` on a privileged service account and `config.deployments.create` can create an Infrastructure Manager deployment that runs a Terraform configuration in a Google-managed Cloud Build container authenticated as the target SA. The GCE metadata server inside the Cloud Build container serves the target SA's OAuth2 token at the standard IMDS endpoint \u2014 a Terraform `null_resource` or `local-exec` provisioner in the attacker-controlled Terraform configuration can read this token and exfiltrate it to an attacker-controlled callback URL. Unlike Compute Engine startup-script injection, the Terraform source can be hosted entirely in an attacker-controlled GCS bucket (`--gcs-source`), so no GCS permissions in the target project are required. Two prerequisites that the attacker cannot satisfy unilaterally make this path more constrained than Cloud Run or Cloud Functions \u2014 (1) the IM service agent (`service-PROJECT_NUMBER@gcp-sa-config.iam.gserviceaccount.com`) must hold `iam.serviceAccounts.actAs` on the target SA (the attacker cannot grant this without `iam.serviceAccounts.setIamPolicy` on the target SA), and (2) the target SA must hold `config.deployments.getState`, `config.deployments.updateState`, and `config.deployments.getLock` at project level (the IM state backend sidecar runs as the target SA and uses all three for Terraform state locking and writes \u2014 the deployment will fail at tf-plan or tf-apply without them). Additionally, the attacker must pre-grant `roles/storage.admin` (not just `roles/storage.objectAdmin`) on the attacker-controlled artifacts GCS bucket to the target SA, because IM pre-validates bucket access including `storage.buckets.get`.",
     "prerequisites": {
       "admin": [
+        "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
         "The Infrastructure Manager API must be enabled in the target project",
         "The IM service agent (`service-PROJECT_NUMBER@gcp-sa-config.iam.gserviceaccount.com`) must hold `iam.serviceAccounts.actAs` on the target SA \u2014 this is set up by the project owner/admin when configuring IM and cannot be satisfied by the attacker alone",
         "The target SA must hold `config.deployments.getState`, `config.deployments.updateState`, and `config.deployments.getLock` at project level \u2014 the IM state backend sidecar runs as the target SA and requires all three for Terraform state management; missing getLock causes REVISION_FAILED at tf-plan",
         "The attacker must pre-grant the target SA `roles/storage.admin` (not just `roles/storage.objectAdmin`) on the attacker-controlled artifacts GCS bucket \u2014 IM pre-validates bucket access including `storage.buckets.get`, which objectAdmin does not include",
-        "The attacker must control a GCS bucket to host the malicious Terraform source (`--gcs-source`) and artifacts (`--artifacts-gcs-bucket`)"
+        "The attacker must control a GCS bucket to host the malicious Terraform source (`--gcs-source`) and artifacts (`--artifacts-gcs-bucket`)",
+        "The target service account must hold `roles/owner`, `roles/editor`, or an equivalent administrative custom role"
       ],
       "lateral": [
-        "Same prerequisites as admin escalation; the target SA's permissions determine what access is obtained"
+        "A target service account must exist on which the attacker holds `iam.serviceAccounts.actAs`",
+        "The Infrastructure Manager API must be enabled in the target project",
+        "The IM service agent (`service-PROJECT_NUMBER@gcp-sa-config.iam.gserviceaccount.com`) must hold `iam.serviceAccounts.actAs` on the target SA \u2014 this is set up by the project owner/admin when configuring IM and cannot be satisfied by the attacker alone",
+        "The target SA must hold `config.deployments.getState`, `config.deployments.updateState`, and `config.deployments.getLock` at project level \u2014 the IM state backend sidecar runs as the target SA and requires all three for Terraform state management; missing getLock causes REVISION_FAILED at tf-plan",
+        "The attacker must pre-grant the target SA `roles/storage.admin` (not just `roles/storage.objectAdmin`) on the attacker-controlled artifacts GCS bucket \u2014 IM pre-validates bucket access including `storage.buckets.get`, which objectAdmin does not include",
+        "The attacker must control a GCS bucket to host the malicious Terraform source (`--gcs-source`) and artifacts (`--artifacts-gcs-bucket`)",
+        "The target service account must hold permissions that provide useful access beyond the attacker's starting principal"
       ]
     },
     "exploitationSteps": {
@@ -17538,7 +17620,7 @@
     "limitations": "This path has two hard prerequisites that the attacker cannot satisfy unilaterally: (1) the IM service agent must have `iam.serviceAccounts.actAs` on the target SA, and (2) the target SA must hold the three `config.deployments.*State/Lock` permissions. Without both, the deployment fails at REVISION_FAILED before the Cloud Build job runs. The gcpwn `is_im_sa_capable` check verifies both before flagging a target SA as exploitable via this path.\n\nThe attacker must also control two GCS buckets \u2014 one for the Terraform source (`--gcs-source`) and one for artifacts (`--artifacts-gcs-bucket`). The source bucket requires no special permissions on the target SA. The artifacts bucket requires `roles/storage.admin` pre-granted to the target SA by the attacker; `roles/storage.objectAdmin` is insufficient because IM calls `storage.buckets.get` during pre-validation.\n\nDo NOT specify `--worker-pool` on the deployment \u2014 this causes REVISION_FAILED.\n\nThe Cloud Build IMDS endpoint serves only the target SA's token \u2014 no second SA is accessible. The token is valid for up to 1 hour.\n",
     "discoveryAttribution": {
       "firstDocumented": {
-        "author": "Seth Art",
+        "author": "Scott Weston",
         "organization": "NetSPI",
         "source": "gcpwn",
         "date": 2024,
@@ -17568,6 +17650,9 @@
       "gcp-cloudtasks-001",
       "gcp-cloudscheduler-001"
     ],
+    "detectionTools": {
+      "gcpwn": "https://github.com/NetSPI/gcpwn/blob/87dfa46d183ba9fbf6c6281a336b32e7eb17cfb1/gcpwn/mappings/og_defined_edges.json#L2431-L2477"
+    },
     "learningEnvironments": {
       "pathfinding-labs": {
         "type": "open-source",
@@ -17670,7 +17755,7 @@
     },
     "gitMetadata": {
       "created": "2026-12-02T23:38:28Z",
-      "lastUpdated": "2026-12-18T16:23:54Z",
+      "lastUpdated": "2026-12-21T14:15:11Z",
       "contributors": [
         {
           "name": "Seth Art",
