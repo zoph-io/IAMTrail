@@ -235,7 +235,23 @@
                         "bedrock:InvokeAgent",
                         "bedrock:InvokeFlow",
                         "bedrock:StartFlowExecution",
-                        "bedrock:RetrieveAndGenerate"
+                        "bedrock:RetrieveAndGenerate",
+                        "payments:*",
+                        "invoicing:*",
+                        "tax:GetTaxRegistration",
+                        "tax:ListTaxRegistrations",
+                        "tax:GetTaxRegistrationDocument",
+                        "tax:ListSupplementalTaxRegistrations",
+                        "tax:GetTaxInheritance",
+                        "tax:GetExemptions",
+                        "tax:PutTaxRegistration",
+                        "tax:BatchPutTaxRegistration",
+                        "tax:DeleteTaxRegistration",
+                        "tax:BatchDeleteTaxRegistration",
+                        "tax:PutSupplementalTaxRegistration",
+                        "tax:DeleteSupplementalTaxRegistration",
+                        "tax:PutTaxInheritance",
+                        "tax:UpdateExemptions"
                     ],
                     "Resource": [
                         "*"
@@ -255,8 +271,8 @@
                 }
             ]
         },
-        "VersionId": "v3",
-        "IsDefaultVersion": false,
-        "CreateDate": "2026-12-15T18:07:08+00:00"
+        "VersionId": "v4",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-12-23T03:03:13+00:00"
     }
 }
