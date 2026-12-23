@@ -42,7 +42,7 @@
             ]
         },
         "VersionId": "v1",
-        "IsDefaultVersion": true,
+        "IsDefaultVersion": false,
         "CreateDate": "2020-08-11T18:04:13+00:00"
     }
 }
