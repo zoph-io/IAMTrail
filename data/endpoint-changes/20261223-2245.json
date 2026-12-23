@@ -1,0 +1,27 @@
+{
+  "detected_at": "2026-12-23T22:45:22.104Z",
+  "botocore_commit": "b79e90b012df8138430dbd1f06268d0da350fcd8",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/b79e90b012df8138430dbd1f06268d0da350fcd8",
+  "summary": "1 new service, 2 removed services",
+  "changes": [
+    {
+      "type": "new_service",
+      "partition": "aws",
+      "id": "cloudextensions",
+      "description": "cloudextensions (32 endpoints)",
+      "endpoint_count": 32
+    },
+    {
+      "type": "removed_service",
+      "partition": "aws",
+      "id": "lookoutequipment",
+      "description": "lookoutequipment"
+    },
+    {
+      "type": "removed_service",
+      "partition": "aws",
+      "id": "proton",
+      "description": "proton"
+    }
+  ]
+}
