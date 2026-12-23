@@ -3329,12 +3329,12 @@
             "PolicyId": "ANPAIHZREZOWNSSA6FWQO",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v13",
+            "DefaultVersionId": "v14",
             "AttachmentCount": 1,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2017-11-28T20:12:59+00:00",
-            "UpdateDate": "2026-09-09T21:27:07+00:00"
+            "UpdateDate": "2026-12-22T18:30:31+00:00"
         },
         {
             "PolicyName": "AmazonGuardDutyReadOnlyAccess",
@@ -7817,12 +7817,12 @@
             "PolicyId": "ANPAZKAPJZG4PLD3NKX4L",
             "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantine",
             "Path": "/",
-            "DefaultVersionId": "v1",
+            "DefaultVersionId": "v2",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2020-08-11T18:04:13+00:00",
-            "UpdateDate": "2020-08-11T18:04:13+00:00"
+            "UpdateDate": "2026-12-23T03:01:31+00:00"
         },
         {
             "PolicyName": "AmazonEKSVPCResourceController",
@@ -9353,12 +9353,12 @@
             "PolicyId": "ANPAZKAPJZG4PFYMROIMI",
             "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV2",
             "Path": "/",
-            "DefaultVersionId": "v5",
+            "DefaultVersionId": "v6",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2021-04-21T22:30:59+00:00",
-            "UpdateDate": "2024-10-02T16:41:39+00:00"
+            "UpdateDate": "2026-12-23T03:03:02+00:00"
         },
         {
             "PolicyName": "AWSSystemsManagerOpsDataSyncServiceRolePolicy",
@@ -14453,12 +14453,12 @@
             "PolicyId": "ANPAZKAPJZG4JAJQG37HX",
             "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3",
             "Path": "/",
-            "DefaultVersionId": "v4",
+            "DefaultVersionId": "v5",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2024-08-21T17:36:49+00:00",
-            "UpdateDate": "2026-11-09T21:37:07+00:00"
+            "UpdateDate": "2026-12-23T03:03:02+00:00"
         },
         {
             "PolicyName": "AWSPCSServiceRolePolicy",
@@ -14717,12 +14717,12 @@
             "PolicyId": "ANPAZKAPJZG4BAR6P5E2F",
             "Arn": "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy",
             "Path": "/",
-            "DefaultVersionId": "v10",
+            "DefaultVersionId": "v11",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2024-10-30T20:18:06+00:00",
-            "UpdateDate": "2026-08-20T23:07:13+00:00"
+            "UpdateDate": "2026-12-22T19:20:20+00:00"
         },
         {
             "PolicyName": "AmazonEKSBlockStoragePolicy",
@@ -19145,12 +19145,12 @@
             "PolicyId": "ANPAZKAPJZG4NMVABALFW",
             "Arn": "arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4",
             "Path": "/",
-            "DefaultVersionId": "v3",
+            "DefaultVersionId": "v4",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-11-06T00:37:07+00:00",
-            "UpdateDate": "2026-12-15T18:07:08+00:00"
+            "UpdateDate": "2026-12-23T03:03:13+00:00"
         },
         {
             "PolicyName": "AWSCODAPermissionsBoundary",
@@ -19799,6 +19799,18 @@
             "IsAttachable": true,
             "CreateDate": "2026-12-17T14:41:30+00:00",
             "UpdateDate": "2026-12-17T14:41:30+00:00"
+        },
+        {
+            "PolicyName": "AWSContinuumIntegrationsServiceRolePolicy",
+            "PolicyId": "ANPAZKAPJZG4CVXOOBG4U",
+            "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSContinuumIntegrationsServiceRolePolicy",
+            "Path": "/aws-service-role/",
+            "DefaultVersionId": "v1",
+            "AttachmentCount": 0,
+            "PermissionsBoundaryUsageCount": 0,
+            "IsAttachable": true,
+            "CreateDate": "2026-12-22T18:53:22+00:00",
+            "UpdateDate": "2026-12-22T18:53:22+00:00"
         },
         {
             "PolicyName": "AWSConfigRole",
