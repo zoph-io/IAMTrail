@@ -33,6 +33,7 @@
                         "iam:UpdateAssumeRolePolicy",
                         "iam:UpdateLoginProfile",
                         "iam:UpdateUser",
+                        "invoicing:*",
                         "lambda:AddLayerVersionPermission",
                         "lambda:AddPermission",
                         "lambda:CreateFunction",
@@ -51,6 +52,7 @@
                         "organizations:CreateAccount",
                         "organizations:CreateOrganization",
                         "organizations:InviteAccountToOrganization",
+                        "payments:*",
                         "s3:DeleteBucket",
                         "s3:DeleteObject",
                         "s3:DeleteObjectVersion",
@@ -94,7 +96,21 @@
                         "iam:ListUsers",
                         "lambda:GetEventSourceMapping",
                         "sns:GetSMSAttributes",
-                        "mediapackagev2:CreateChannel"
+                        "mediapackagev2:CreateChannel",
+                        "tax:GetTaxRegistration",
+                        "tax:ListTaxRegistrations",
+                        "tax:GetTaxRegistrationDocument",
+                        "tax:ListSupplementalTaxRegistrations",
+                        "tax:GetTaxInheritance",
+                        "tax:GetExemptions",
+                        "tax:PutTaxRegistration",
+                        "tax:BatchPutTaxRegistration",
+                        "tax:DeleteTaxRegistration",
+                        "tax:BatchDeleteTaxRegistration",
+                        "tax:PutSupplementalTaxRegistration",
+                        "tax:DeleteSupplementalTaxRegistration",
+                        "tax:PutTaxInheritance",
+                        "tax:UpdateExemptions"
                     ],
                     "Resource": [
                         "*"
@@ -102,8 +118,8 @@
                 }
             ]
         },
-        "VersionId": "v5",
+        "VersionId": "v6",
         "IsDefaultVersion": true,
-        "CreateDate": "2024-10-02T16:41:39+00:00"
+        "CreateDate": "2026-12-23T03:03:02+00:00"
     }
 }
