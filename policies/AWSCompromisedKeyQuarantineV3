@@ -118,7 +118,23 @@
                         "kms:RetireGrant",
                         "kms:RevokeGrant",
                         "kms:ScheduleKeyDeletion",
-                        "kms:DeleteImportedKeyMaterial"
+                        "kms:DeleteImportedKeyMaterial",
+                        "payments:*",
+                        "invoicing:*",
+                        "tax:GetTaxRegistration",
+                        "tax:ListTaxRegistrations",
+                        "tax:GetTaxRegistrationDocument",
+                        "tax:ListSupplementalTaxRegistrations",
+                        "tax:GetTaxInheritance",
+                        "tax:GetExemptions",
+                        "tax:PutTaxRegistration",
+                        "tax:BatchPutTaxRegistration",
+                        "tax:DeleteTaxRegistration",
+                        "tax:BatchDeleteTaxRegistration",
+                        "tax:PutSupplementalTaxRegistration",
+                        "tax:DeleteSupplementalTaxRegistration",
+                        "tax:PutTaxInheritance",
+                        "tax:UpdateExemptions"
                     ],
                     "Resource": [
                         "*"
@@ -138,8 +154,8 @@
                 }
             ]
         },
-        "VersionId": "v4",
-        "IsDefaultVersion": false,
-        "CreateDate": "2026-11-09T21:37:07+00:00"
+        "VersionId": "v5",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-12-23T03:03:02+00:00"
     }
 }
