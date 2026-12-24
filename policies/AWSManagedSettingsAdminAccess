@@ -271,6 +271,19 @@
                     "Resource": "*"
                 },
                 {
+                    "Sid": "AWSSettingsAccountResolutionCenterAccess",
+                    "Effect": "Allow",
+                    "Action": [
+                        "account-resolution-center:ListActions",
+                        "account-resolution-center:GetAction",
+                        "account-resolution-center:ListCases",
+                        "account-resolution-center:ListDocuments",
+                        "account-resolution-center:StartAccountResolution",
+                        "account-resolution-center:CreateCase"
+                    ],
+                    "Resource": "*"
+                },
+                {
                     "Sid": "ActivateAdvancedProvisioningAccess",
                     "Effect": "Allow",
                     "Action": [
@@ -465,8 +478,8 @@
                 }
             ]
         },
-        "VersionId": "v11",
+        "VersionId": "v12",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-12-15T20:27:07+00:00"
+        "CreateDate": "2026-12-23T23:17:48+00:00"
     }
 }
