@@ -11429,12 +11429,12 @@
             "PolicyId": "ANPAZKAPJZG4K2H54PAUL",
             "Arn": "arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy",
             "Path": "/aws-service-role/",
-            "DefaultVersionId": "v64",
+            "DefaultVersionId": "v65",
             "AttachmentCount": 1,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2022-10-25T20:35:29+00:00",
-            "UpdateDate": "2026-12-22T00:34:42+00:00"
+            "UpdateDate": "2026-12-23T23:02:41+00:00"
         },
         {
             "PolicyName": "AWSFaultInjectionSimulatorSSMAccess",
@@ -18341,12 +18341,12 @@
             "PolicyId": "ANPAZKAPJZG4GA3LE2K77",
             "Arn": "arn:aws:iam::aws:policy/AWSManagedSettingsAdminAccess",
             "Path": "/",
-            "DefaultVersionId": "v11",
+            "DefaultVersionId": "v12",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2026-07-22T01:27:25+00:00",
-            "UpdateDate": "2026-12-15T20:27:07+00:00"
+            "UpdateDate": "2026-12-23T23:17:48+00:00"
         },
         {
             "PolicyName": "AmazonODBFullAccess",
