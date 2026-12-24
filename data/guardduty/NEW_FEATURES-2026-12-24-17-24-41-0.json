@@ -1,0 +1,18 @@
+{
+  "type": "NEW_FEATURES",
+  "detected_at": "2026-12-24T17:24:41Z",
+  "description": "Amazon GuardDuty Lambda Protection now supports processing VPC Flow Logs from AWS Lambda Web Functions, helping you detect potentially malicious network activity in your Web Function executions.",
+  "short_description": "Amazon GuardDuty Lambda Protection now supports processing VPC Flow Logs from AWS Lambda Web Functions, helping you detect potentially malicious netwo",
+  "link": "https://docs.aws.amazon.com/guardduty/latest/ug/lambda-protection.html",
+  "gist_url": "",
+  "raw_sns_message": {
+    "version": "1",
+    "type": "NEW_FEATURES",
+    "featureDetails": [
+      {
+        "featureLink": "https://docs.aws.amazon.com/guardduty/latest/ug/lambda-protection.html",
+        "featureDescription": "Amazon GuardDuty Lambda Protection now supports processing VPC Flow Logs from AWS Lambda Web Functions, helping you detect potentially malicious network activity in your Web Function executions."
+      }
+    ]
+  }
+}
