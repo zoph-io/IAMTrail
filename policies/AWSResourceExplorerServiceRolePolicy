@@ -388,8 +388,10 @@
                         "mediapackagev2:ListTagsForResource",
                         "mediatailor:DescribeProgram",
                         "mediatailor:GetChannelSchedule",
+                        "mediatailor:GetFunction",
                         "mediatailor:GetPrefetchSchedule",
                         "mediatailor:ListPrefetchSchedules",
+                        "mediatailor:ListFunctions",
                         "mediatailor:ListTagsForResource",
                         "medical-imaging:GetImageSet",
                         "medical-imaging:SearchImageSets",
@@ -1398,6 +1400,7 @@
                         "connect:ListAgentStatuses",
                         "connect:ListApprovedOrigins",
                         "connect:ListBots",
+                        "connect:ListChildHoursOfOperations",
                         "connect:ListContactFlowModules",
                         "connect:ListContactFlows",
                         "connect:ListEvaluationFormVersions",
@@ -1964,6 +1967,7 @@
                         "glue:GetDataQualityRuleset",
                         "glue:GetDatabases",
                         "glue:GetIntegrationResourceProperty",
+                        "glue:GetJob",
                         "glue:GetJobs",
                         "glue:GetRegistry",
                         "glue:GetSchema",
@@ -3003,6 +3007,7 @@
                         "iot:DescribeStream",
                         "iot:DescribeThing",
                         "iot:GetPolicy",
+                        "iot:GetTopicRule",
                         "iot:GetTopicRuleDestination",
                         "iot:ListDomainConfigurations",
                         "iot:ListSecurityProfilesForTarget",
@@ -4171,8 +4176,8 @@
                 }
             ]
         },
-        "VersionId": "v64",
-        "IsDefaultVersion": false,
-        "CreateDate": "2026-12-22T00:34:42+00:00"
+        "VersionId": "v65",
+        "IsDefaultVersion": true,
+        "CreateDate": "2026-12-23T23:02:41+00:00"
     }
 }
