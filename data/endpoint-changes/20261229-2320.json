@@ -1,0 +1,18 @@
+{
+  "detected_at": "2026-12-29T23:20:45.214Z",
+  "botocore_commit": "6c2f6c15a74c5340d7ee8689c0d876d23961dccc",
+  "botocore_commit_url": "https://github.com/boto/botocore/commit/6c2f6c15a74c5340d7ee8689c0d876d23961dccc",
+  "summary": "1 service expansion",
+  "changes": [
+    {
+      "type": "service_expansion",
+      "partition": "aws",
+      "service": "s3-outposts",
+      "id": "s3-outposts",
+      "new_regions": [
+        "eu-south-2"
+      ],
+      "description": "s3-outposts expanded to eu-south-2"
+    }
+  ]
+}
