@@ -89,11 +89,17 @@
                             ]
                         }
                     }
+                },
+                {
+                    "Sid": "EmrEksCert",
+                    "Effect": "Allow",
+                    "Action": "emr-containers:CreateCertificate",
+                    "Resource": "*"
                 }
             ]
         },
-        "VersionId": "v7",
+        "VersionId": "v8",
         "IsDefaultVersion": true,
-        "CreateDate": "2026-11-13T21:17:07+00:00"
+        "CreateDate": "2026-12-30T18:00:29+00:00"
     }
 }
