@@ -16697,12 +16697,12 @@
             "PolicyId": "ANPAZKAPJZG4OYAGQIVA2",
             "Arn": "arn:aws:iam::aws:policy/service-role/SageMakerStudioEMRContainersSystemNamespaceRolePolicy",
             "Path": "/service-role/",
-            "DefaultVersionId": "v7",
+            "DefaultVersionId": "v8",
             "AttachmentCount": 0,
             "PermissionsBoundaryUsageCount": 0,
             "IsAttachable": true,
             "CreateDate": "2025-10-23T18:34:06+00:00",
-            "UpdateDate": "2026-11-13T21:17:07+00:00"
+            "UpdateDate": "2026-12-30T18:00:29+00:00"
         },
         {
             "PolicyName": "AmazonApplicationRecoveryControllerRegionSwitchPlanExecutionPolicy",
